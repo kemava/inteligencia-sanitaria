@@ -1,0 +1,275 @@
+---
+title: "Análisis espacial: fichas por método"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  warning: false
+  message: false
+---
+
+Estas fichas acompañan el menú de análisis espaciales de la [S4](../sesiones/s04-territorial/index.qmd). Cada una indica qué pregunta responde el método, qué datos exige, el código mínimo y en qué falla. Los ejemplos usan el dengue de Piura 2019–2023 y se ejecutan con los datos del repositorio, salvo los que se indican como esquema.
+
+Elijan el método por la pregunta de su proyecto, no por la técnica. En el Avance 2 deberán justificar la elección y decir qué pregunta no pueden responder con él.
+
+```{r}
+#| label: preparar
+if (.Platform$OS.type == "windows") {
+  invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
+}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(sf)
+
+dir_datos <- if (dir.exists("datos")) "datos" else file.path("..", "datos")
+
+dengue <- read_csv(file.path(dir_datos, "procesados", "dengue_piura_semanal.csv"),
+                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+pob <- read_csv(file.path(dir_datos, "procesados", "poblacion_distrital.csv"),
+                col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+mapa <- st_read(file.path(dir_datos, "referencia", "distritos_piura.gpkg"), quiet = TRUE)
+
+anos <- 2019:2023
+piura <- mapa |>
+  left_join(pob |> filter(ano %in% anos) |> count(ubigeo, wt = poblacion, name = "py"),
+            by = "ubigeo") |>
+  left_join(dengue |> filter(ano %in% anos) |> count(ubigeo, wt = casos, name = "casos"),
+            by = "ubigeo") |>
+  mutate(casos = coalesce(casos, 0),
+         esperados = py * sum(casos) / sum(py),
+         rr = casos / esperados)
+```
+
+## Tasas, razón estandarizada y bayes empírico
+
+Pregunta: ¿dónde es mayor el riesgo?
+
+Datos: casos y población (o persona-años) por área.
+
+```{r}
+#| label: eb
+tasa_eb <- function(casos, py) {
+  r <- sum(casos) / sum(py); ti <- casos / py
+  A <- max(sum(py * (ti - r)^2) / sum(py) - r / mean(py), 0)
+  w <- A / (A + r / py)
+  w * ti + (1 - w) * r
+}
+piura <- piura |> mutate(tasa = casos / py * 1e5, tasa_eb = tasa_eb(casos, py) * 1e5)
+```
+
+Cómo leerlo: la razón estandarizada (RR) es 1 cuando el área tiene los casos que le corresponden por su población. El suavizamiento acerca las tasas de áreas pequeñas a la tasa global [@clayton1987; @marshall1991].
+
+Cuidado: el bayesiano empírico global suaviza hacia el promedio de toda la región, no hacia los vecinos. Si hay estructura espacial, BYM es más apropiado. Si los grupos de edad pesan en el evento (tos ferina en menores de 1 año), calculen los esperados por edad.
+
+## Autocorrelación global (Moran)
+
+Pregunta: ¿los valores de áreas vecinas se parecen más de lo esperado por azar?
+
+Datos: un valor por área y una definición de vecindad.
+
+```{r}
+#| label: moran
+library(spdep)
+vecinos <- poly2nb(piura, queen = TRUE)
+pesos <- nb2listw(vecinos, style = "W")
+set.seed(2023)
+moran.mc(log(piura$tasa_eb), pesos, nsim = 999)
+```
+
+Cómo leerlo: un índice positivo y significativo indica que valores altos se agrupan con valores altos y bajos con bajos [@moran1950].
+
+Cuidado: es un solo número para toda la región. En Piura lo arrastra el contraste costa-sierra. La vecindad es una decisión: contigüidad tipo reina, tipo torre, k vecinos más cercanos o distancia. Si un área no tiene vecinos (una isla), `poly2nb` avisa.
+
+## Conglomerados locales (LISA y Gi*)
+
+Pregunta: ¿dónde están los conglomerados de valores altos o bajos?
+
+Datos: los mismos que Moran.
+
+```{r}
+#| label: lisa-gi
+#| fig-width: 7
+#| fig-height: 5.5
+set.seed(2023)
+lisa <- localmoran_perm(log(piura$tasa_eb), pesos, nsim = 999)
+piura$lisa <- ifelse(lisa[, "Pr(z != E(Ii)) Sim"] < 0.05,
+                     as.character(attr(lisa, "quadr")$mean), "No significativo")
+
+# Gi*: incluye al propio distrito en su vecindario; devuelve un puntaje z
+piura$gi <- as.numeric(localG(log(piura$tasa_eb), nb2listw(include.self(vecinos))))
+
+ggplot(piura) +
+  geom_sf(aes(fill = lisa), colour = "white", linewidth = 0.15) +
+  scale_fill_manual(values = c("High-High" = "#b2182b", "Low-Low" = "#2166ac",
+                               "High-Low" = "#f4a582", "Low-High" = "#92c5de",
+                               "No significativo" = "grey88"), name = NULL) +
+  theme_void()
+```
+
+Cómo leerlo: Alto-Alto es un área con valor alto rodeada de áreas con valores altos. Alto-Bajo es un área alta aislada [@anselin1995]. En Gi*, un puntaje z mayor que 1,96 indica una zona caliente [@ord1995].
+
+Cuidado: se hacen tantas pruebas como áreas. Con 65 distritos y p < 0,05, se esperan unos 3 falsos positivos. Pueden corregir con `p.adjust(..., method = "fdr")`.
+
+## Estadístico de barrido de Kulldorff
+
+Pregunta: ¿hay una zona con más casos de lo esperado, y es improbable por azar?
+
+Datos: casos, población, casos esperados y centroides de las áreas.
+
+```{r}
+#| label: scan
+library(SpatialEpi)
+cen <- st_coordinates(st_centroid(st_geometry(st_transform(piura, 32717)))) / 1000
+set.seed(2023)
+barrido <- kulldorff(cen, piura$casos, piura$py, expected.cases = piura$esperados,
+                     pop.upper.bound = 0.2, n.simulations = 999,
+                     alpha.level = 0.05, plot = FALSE)
+piura$distrito[barrido$most.likely.cluster$location.IDs.included]
+```
+
+Cómo leerlo: el conglomerado más probable es el círculo con la mayor razón de verosimilitud. Los secundarios no se superponen con él [@kulldorff1997].
+
+Cuidado: con muchos casos, casi cualquier exceso es significativo. El tamaño máximo del círculo (`pop.upper.bound`) cambia los resultados; declárenlo. Los círculos no siguen la forma de un valle o una costa. La versión espacio-temporal, útil para vigilancia prospectiva, está en el programa SaTScan (gratuito), que se usa desde R con `rsatscan`.
+
+## Avance de la epidemia por áreas
+
+Pregunta: ¿en qué orden se afectaron las áreas?
+
+Datos: serie semanal por área y población.
+
+```{r}
+#| label: inicio
+umbral <- 20   # casos por 100 000 en una semana
+p23 <- filter(pob, ano == 2023)
+inicio <- dengue |>
+  filter(ano == 2023) |>
+  count(ubigeo, semana, wt = casos, name = "casos") |>
+  inner_join(p23, by = "ubigeo") |>
+  filter(casos / poblacion * 1e5 >= umbral) |>
+  group_by(ubigeo) |>
+  summarise(se_inicio = min(semana))
+```
+
+Cómo leerlo: un mapa de `se_inicio` muestra por dónde empezó la epidemia y hacia dónde avanzó. Es la base para ordenar la intervención en el tiempo.
+
+Cuidado: el umbral es arbitrario; prueben dos o tres. Las áreas pequeñas cruzan un umbral de incidencia con pocos casos. Pueden usar como alternativa la semana en que el área supera su propio canal endémico (S3).
+
+## Modelos bayesianos BYM y BYM2 (esquema)
+
+Pregunta: ¿cuánto de la variación del riesgo es real y cuánto es ruido, y qué parte tiene estructura espacial?
+
+Datos: casos, esperados y la vecindad. Opcionalmente, covariables.
+
+```{r}
+#| label: bym2
+#| eval: false
+# INLA se instala desde su propio repositorio:
+# install.packages("INLA", repos = c(getOption("repos"),
+#                  INLA = "https://inla.r-inla-download.org/R/stable"), dep = TRUE)
+library(INLA)
+nb2INLA("piura.adj", vecinos)
+grafo <- inla.read.graph("piura.adj")
+piura$id_area <- seq_len(nrow(piura))
+
+modelo <- inla(casos ~ 1 + f(id_area, model = "bym2", graph = grafo),
+               family = "poisson", E = esperados,
+               data = st_drop_geometry(piura),
+               control.predictor = list(compute = TRUE))
+
+piura$rr_bym2 <- modelo$summary.fitted.values$mean      # RR suavizado
+piura$rr_inf  <- modelo$summary.fitted.values$`0.025quant`
+piura$rr_sup  <- modelo$summary.fitted.values$`0.975quant`
+summary(modelo)   # phi: proporción de la variación con estructura espacial
+```
+
+Cómo leerlo: el RR posterior de cada área combina su información con la de sus vecinos. Además de la media, tienen un intervalo de credibilidad para cada área [@besag1991; @riebler2016]. @moraga2023 tiene ejemplos completos.
+
+Cuidado: exige entender las distribuciones previas. Con muy pocas áreas o casos, el resultado depende mucho de ellas.
+
+## Regresión ecológica y GWR (esquema)
+
+Pregunta: ¿qué características del territorio se asocian al riesgo? ¿La asociación cambia según la zona?
+
+Datos: casos, esperados y covariables **reales** por área.
+
+```{r}
+#| label: regresion
+#| eval: false
+# Regresión ecológica con efecto espacial: agregar covariables al BYM2
+modelo_cov <- inla(casos ~ pobreza + sin_agua + f(id_area, model = "bym2", graph = grafo),
+                   family = "poisson", E = esperados, data = st_drop_geometry(piura))
+
+# GWR: coeficientes que varían en el espacio
+library(GWmodel)
+datos_sp <- as(st_transform(piura, 32717), "Spatial")
+ancho <- bw.gwr(log(tasa_eb) ~ pobreza + sin_agua, data = datos_sp, adaptive = TRUE)
+gwr <- gwr.basic(log(tasa_eb) ~ pobreza + sin_agua, data = datos_sp,
+                 bw = ancho, adaptive = TRUE)
+gwr$SDF   # coeficientes locales por área
+```
+
+Cómo leerlo: los coeficientes de la regresión ecológica son razones de tasas por unidad de la covariable. En GWR, mapeen el coeficiente local para ver dónde la asociación es más fuerte [@fotheringham2002].
+
+Cuidado: la falacia ecológica [@robinson1950]. Con pocas áreas, GWR estima con muy poca información en cada zona. Con las covariables simuladas del curso, los resultados no tienen interpretación.
+
+## Accesibilidad: tiempos de viaje y 2SFCA (esquema)
+
+Pregunta: ¿quién llega a tiempo a un servicio? ¿Dónde hay menos oferta por habitante?
+
+Datos: ubicación de los establecimientos (RENIPRESS) con su oferta (camas, médicos) y población por área o por centro poblado.
+
+```{r}
+#| label: dos-pasos
+#| eval: false
+# eess: sf de puntos con la columna 'oferta'; demanda: sf de centroides con 'poblacion'
+d0 <- 30   # radio de captación en km (o en minutos, si tienen tiempos de viaje)
+D <- units::drop_units(units::set_units(st_distance(demanda, eess), "km"))
+dentro <- D <= d0
+
+# Paso 1: razón oferta/población en el área de captación de cada establecimiento
+razon <- eess$oferta / colSums(dentro * demanda$poblacion)
+# Paso 2: suma de las razones de los establecimientos alcanzables desde cada área
+demanda$acceso <- as.vector(dentro %*% razon)
+```
+
+Cómo leerlo: un valor de acceso más alto indica más oferta alcanzable por habitante [@luo2003].
+
+Cuidado: la distancia en línea recta subestima el tiempo real en la sierra y en la selva. En la Amazonía el acceso es fluvial. @weiss2020 publicó superficies de tiempo de viaje que pueden reemplazar la distancia.
+
+## Exposición ambiental: estadísticas zonales (esquema)
+
+Pregunta: ¿a qué lluvia, temperatura o vegetación está expuesta cada área?
+
+Datos: un ráster (CHIRPS, ERA5, MODIS) y los polígonos.
+
+```{r}
+#| label: zonal
+#| eval: false
+library(terra)
+library(exactextractr)
+lluvia <- rast("ruta/a/precipitacion_mensual.tif")   # una capa por mes
+piura_lluvia <- exact_extract(lluvia, piura, "mean")   # promedio ponderado por área
+```
+
+Cómo leerlo: cada columna es el promedio de la variable dentro del área. Así se construyen las covariables climáticas de la S5.
+
+Cuidado: el promedio de un distrito grande mezcla zonas muy distintas, por ejemplo costa y sierra. Revisen que el ráster y los polígonos usen el mismo sistema de coordenadas.
+
+## Métodos de puntos
+
+Pregunta: ¿los casos se agrupan en el espacio y en el tiempo a una escala menor que el distrito?
+
+Datos: coordenadas de cada caso y fecha de inicio.
+
+Métodos: densidad kernel, función K de Ripley y prueba de Knox para interacción espacio-tiempo [@knox1964]. En R, los paquetes `spatstat` y `surveillance` los implementan.
+
+Cuidado: NotiSP no trae coordenadas. Geocodificar direcciones exige proteger la confidencialidad: no publiquen puntos individuales y agreguen antes de mostrar.
+
+## Referencias
+
+::: {#refs}
+:::

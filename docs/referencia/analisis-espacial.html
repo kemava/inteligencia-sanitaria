@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Análisis espacial: fichas por método – Inteligencia Sanitaria</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Inteligencia Sanitaria</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../empezar.html"> 
+<span class="menu-text">Empezar</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sesiones" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sesiones</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sesiones">    
+        <li>
+    <a class="dropdown-item" href="../sesiones/s01-fundamentos/index.html">
+ <span class="dropdown-text">S1 · Fundamentos (9 nov)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sesiones/s02-datos/index.html">
+ <span class="dropdown-text">S2 · Fuentes y calidad de datos (16 nov)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sesiones/s03-temporal/index.html">
+ <span class="dropdown-text">S3 · Análisis temporal (23 nov)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sesiones/s04-territorial/index.html">
+ <span class="dropdown-text">S4 · Análisis territorial (30 nov)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sesiones/s05-anticipacion/index.html">
+ <span class="dropdown-text">S5 · Predicción y escenarios (7 dic)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sesiones/s06-comunicacion/index.html">
+ <span class="dropdown-text">S6 · Comunicación (14 dic)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proyecto" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proyecto</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proyecto">    
+        <li>
+    <a class="dropdown-item" href="../proyecto/index.html">
+ <span class="dropdown-text">Encargo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/avances.html">
+ <span class="dropdown-text">Avances</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/plantilla-pregunta.html">
+ <span class="dropdown-text">Plantilla de la pregunta</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/rubrica.html">
+ <span class="dropdown-text">Rúbricas</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-referencia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Referencia</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-referencia">    
+        <li>
+    <a class="dropdown-item" href="../referencia/bibliografia.html">
+ <span class="dropdown-text">Bibliografía</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../referencia/fuentes-datos.html">
+ <span class="dropdown-text">Fuentes de datos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../referencia/datos-simulados.html">
+ <span class="dropdown-text">Datos simulados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../referencia/analisis-espacial.html">
+ <span class="dropdown-text">Análisis espacial</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/kemava/inteligencia-sanitaria"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul class="collapse">
+  <li><a href="#tasas-razón-estandarizada-y-bayes-empírico" id="toc-tasas-razón-estandarizada-y-bayes-empírico" class="nav-link active" data-scroll-target="#tasas-razón-estandarizada-y-bayes-empírico">Tasas, razón estandarizada y bayes empírico</a></li>
+  <li><a href="#autocorrelación-global-moran" id="toc-autocorrelación-global-moran" class="nav-link" data-scroll-target="#autocorrelación-global-moran">Autocorrelación global (Moran)</a></li>
+  <li><a href="#conglomerados-locales-lisa-y-gi" id="toc-conglomerados-locales-lisa-y-gi" class="nav-link" data-scroll-target="#conglomerados-locales-lisa-y-gi">Conglomerados locales (LISA y Gi*)</a></li>
+  <li><a href="#estadístico-de-barrido-de-kulldorff" id="toc-estadístico-de-barrido-de-kulldorff" class="nav-link" data-scroll-target="#estadístico-de-barrido-de-kulldorff">Estadístico de barrido de Kulldorff</a></li>
+  <li><a href="#avance-de-la-epidemia-por-áreas" id="toc-avance-de-la-epidemia-por-áreas" class="nav-link" data-scroll-target="#avance-de-la-epidemia-por-áreas">Avance de la epidemia por áreas</a></li>
+  <li><a href="#modelos-bayesianos-bym-y-bym2-esquema" id="toc-modelos-bayesianos-bym-y-bym2-esquema" class="nav-link" data-scroll-target="#modelos-bayesianos-bym-y-bym2-esquema">Modelos bayesianos BYM y BYM2 (esquema)</a></li>
+  <li><a href="#regresión-ecológica-y-gwr-esquema" id="toc-regresión-ecológica-y-gwr-esquema" class="nav-link" data-scroll-target="#regresión-ecológica-y-gwr-esquema">Regresión ecológica y GWR (esquema)</a></li>
+  <li><a href="#accesibilidad-tiempos-de-viaje-y-2sfca-esquema" id="toc-accesibilidad-tiempos-de-viaje-y-2sfca-esquema" class="nav-link" data-scroll-target="#accesibilidad-tiempos-de-viaje-y-2sfca-esquema">Accesibilidad: tiempos de viaje y 2SFCA (esquema)</a></li>
+  <li><a href="#exposición-ambiental-estadísticas-zonales-esquema" id="toc-exposición-ambiental-estadísticas-zonales-esquema" class="nav-link" data-scroll-target="#exposición-ambiental-estadísticas-zonales-esquema">Exposición ambiental: estadísticas zonales (esquema)</a></li>
+  <li><a href="#métodos-de-puntos" id="toc-métodos-de-puntos" class="nav-link" data-scroll-target="#métodos-de-puntos">Métodos de puntos</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/kemava/inteligencia-sanitaria/blob/main/referencia/analisis-espacial.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/kemava/inteligencia-sanitaria/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Análisis espacial: fichas por método</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Estas fichas acompañan el menú de análisis espaciales de la <a href="../sesiones/s04-territorial/index.html">S4</a>. Cada una indica qué pregunta responde el método, qué datos exige, el código mínimo y en qué falla. Los ejemplos usan el dengue de Piura 2019–2023 y se ejecutan con los datos del repositorio, salvo los que se indican como esquema.</p>
+<p>Elijan el método por la pregunta de su proyecto, no por la técnica. En el Avance 2 deberán justificar la elección y decir qué pregunta no pueden responder con él.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (.Platform<span class="sc">$</span>OS.type <span class="sc">==</span> <span class="st">"windows"</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(<span class="fu">Sys.setlocale</span>(<span class="st">"LC_CTYPE"</span>, <span class="st">".UTF-8"</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>dir_datos <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">dir.exists</span>(<span class="st">"datos"</span>)) <span class="st">"datos"</span> <span class="cf">else</span> <span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"datos"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dengue <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(dir_datos, <span class="st">"procesados"</span>, <span class="st">"dengue_piura_semanal.csv"</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                   <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">ubigeo =</span> <span class="fu">col_character</span>()), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>pob <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(dir_datos, <span class="st">"procesados"</span>, <span class="st">"poblacion_distrital.csv"</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">ubigeo =</span> <span class="fu">col_character</span>()), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">file.path</span>(dir_datos, <span class="st">"referencia"</span>, <span class="st">"distritos_piura.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>anos <span class="ot">&lt;-</span> <span class="dv">2019</span><span class="sc">:</span><span class="dv">2023</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>piura <span class="ot">&lt;-</span> mapa <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pob <span class="sc">|&gt;</span> <span class="fu">filter</span>(ano <span class="sc">%in%</span> anos) <span class="sc">|&gt;</span> <span class="fu">count</span>(ubigeo, <span class="at">wt =</span> poblacion, <span class="at">name =</span> <span class="st">"py"</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"ubigeo"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(dengue <span class="sc">|&gt;</span> <span class="fu">filter</span>(ano <span class="sc">%in%</span> anos) <span class="sc">|&gt;</span> <span class="fu">count</span>(ubigeo, <span class="at">wt =</span> casos, <span class="at">name =</span> <span class="st">"casos"</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"ubigeo"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">casos =</span> <span class="fu">coalesce</span>(casos, <span class="dv">0</span>),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>         <span class="at">esperados =</span> py <span class="sc">*</span> <span class="fu">sum</span>(casos) <span class="sc">/</span> <span class="fu">sum</span>(py),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>         <span class="at">rr =</span> casos <span class="sc">/</span> esperados)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="tasas-razón-estandarizada-y-bayes-empírico" class="level2">
+<h2 class="anchored" data-anchor-id="tasas-razón-estandarizada-y-bayes-empírico">Tasas, razón estandarizada y bayes empírico</h2>
+<p>Pregunta: ¿dónde es mayor el riesgo?</p>
+<p>Datos: casos y población (o persona-años) por área.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tasa_eb <span class="ot">&lt;-</span> <span class="cf">function</span>(casos, py) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">sum</span>(casos) <span class="sc">/</span> <span class="fu">sum</span>(py); ti <span class="ot">&lt;-</span> casos <span class="sc">/</span> py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">sum</span>(py <span class="sc">*</span> (ti <span class="sc">-</span> r)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>(py) <span class="sc">-</span> r <span class="sc">/</span> <span class="fu">mean</span>(py), <span class="dv">0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> A <span class="sc">/</span> (A <span class="sc">+</span> r <span class="sc">/</span> py)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  w <span class="sc">*</span> ti <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> w) <span class="sc">*</span> r</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>piura <span class="ot">&lt;-</span> piura <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">tasa =</span> casos <span class="sc">/</span> py <span class="sc">*</span> <span class="fl">1e5</span>, <span class="at">tasa_eb =</span> <span class="fu">tasa_eb</span>(casos, py) <span class="sc">*</span> <span class="fl">1e5</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: la razón estandarizada (RR) es 1 cuando el área tiene los casos que le corresponden por su población. El suavizamiento acerca las tasas de áreas pequeñas a la tasa global <span class="citation" data-cites="clayton1987 marshall1991">(<a href="#ref-clayton1987" role="doc-biblioref">Clayton y Kaldor 1987</a>; <a href="#ref-marshall1991" role="doc-biblioref">Marshall 1991</a>)</span>.</p>
+<p>Cuidado: el bayesiano empírico global suaviza hacia el promedio de toda la región, no hacia los vecinos. Si hay estructura espacial, BYM es más apropiado. Si los grupos de edad pesan en el evento (tos ferina en menores de 1 año), calculen los esperados por edad.</p>
+</section>
+<section id="autocorrelación-global-moran" class="level2">
+<h2 class="anchored" data-anchor-id="autocorrelación-global-moran">Autocorrelación global (Moran)</h2>
+<p>Pregunta: ¿los valores de áreas vecinas se parecen más de lo esperado por azar?</p>
+<p>Datos: un valor por área y una definición de vecindad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spdep)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>vecinos <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(piura, <span class="at">queen =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pesos <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(vecinos, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2023</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">moran.mc</span>(<span class="fu">log</span>(piura<span class="sc">$</span>tasa_eb), pesos, <span class="at">nsim =</span> <span class="dv">999</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Monte-Carlo simulation of Moran I
+
+data:  log(piura$tasa_eb) 
+weights: pesos  
+number of simulations + 1: 1000 
+
+statistic = 0.68977, observed rank = 1000, p-value = 0.001
+alternative hypothesis: greater</code></pre>
+</div>
+</div>
+<p>Cómo leerlo: un índice positivo y significativo indica que valores altos se agrupan con valores altos y bajos con bajos <span class="citation" data-cites="moran1950">(<a href="#ref-moran1950" role="doc-biblioref">Moran 1950</a>)</span>.</p>
+<p>Cuidado: es un solo número para toda la región. En Piura lo arrastra el contraste costa-sierra. La vecindad es una decisión: contigüidad tipo reina, tipo torre, k vecinos más cercanos o distancia. Si un área no tiene vecinos (una isla), <code>poly2nb</code> avisa.</p>
+</section>
+<section id="conglomerados-locales-lisa-y-gi" class="level2">
+<h2 class="anchored" data-anchor-id="conglomerados-locales-lisa-y-gi">Conglomerados locales (LISA y Gi*)</h2>
+<p>Pregunta: ¿dónde están los conglomerados de valores altos o bajos?</p>
+<p>Datos: los mismos que Moran.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2023</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>lisa <span class="ot">&lt;-</span> <span class="fu">localmoran_perm</span>(<span class="fu">log</span>(piura<span class="sc">$</span>tasa_eb), pesos, <span class="at">nsim =</span> <span class="dv">999</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>lisa <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(lisa[, <span class="st">"Pr(z != E(Ii)) Sim"</span>] <span class="sc">&lt;</span> <span class="fl">0.05</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">as.character</span>(<span class="fu">attr</span>(lisa, <span class="st">"quadr"</span>)<span class="sc">$</span>mean), <span class="st">"No significativo"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Gi*: incluye al propio distrito en su vecindario; devuelve un puntaje z</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>gi <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">localG</span>(<span class="fu">log</span>(piura<span class="sc">$</span>tasa_eb), <span class="fu">nb2listw</span>(<span class="fu">include.self</span>(vecinos))))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(piura) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> lisa), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"High-High"</span> <span class="ot">=</span> <span class="st">"#b2182b"</span>, <span class="st">"Low-Low"</span> <span class="ot">=</span> <span class="st">"#2166ac"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"High-Low"</span> <span class="ot">=</span> <span class="st">"#f4a582"</span>, <span class="st">"Low-High"</span> <span class="ot">=</span> <span class="st">"#92c5de"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"No significativo"</span> <span class="ot">=</span> <span class="st">"grey88"</span>), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analisis-espacial_files/figure-html/lisa-gi-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Cómo leerlo: Alto-Alto es un área con valor alto rodeada de áreas con valores altos. Alto-Bajo es un área alta aislada <span class="citation" data-cites="anselin1995">(<a href="#ref-anselin1995" role="doc-biblioref">Anselin 1995</a>)</span>. En Gi*, un puntaje z mayor que 1,96 indica una zona caliente <span class="citation" data-cites="ord1995">(<a href="#ref-ord1995" role="doc-biblioref">Ord y Getis 1995</a>)</span>.</p>
+<p>Cuidado: se hacen tantas pruebas como áreas. Con 65 distritos y p &lt; 0,05, se esperan unos 3 falsos positivos. Pueden corregir con <code>p.adjust(..., method = "fdr")</code>.</p>
+</section>
+<section id="estadístico-de-barrido-de-kulldorff" class="level2">
+<h2 class="anchored" data-anchor-id="estadístico-de-barrido-de-kulldorff">Estadístico de barrido de Kulldorff</h2>
+<p>Pregunta: ¿hay una zona con más casos de lo esperado, y es improbable por azar?</p>
+<p>Datos: casos, población, casos esperados y centroides de las áreas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(SpatialEpi)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cen <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(<span class="fu">st_transform</span>(piura, <span class="dv">32717</span>)))) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2023</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>barrido <span class="ot">&lt;-</span> <span class="fu">kulldorff</span>(cen, piura<span class="sc">$</span>casos, piura<span class="sc">$</span>py, <span class="at">expected.cases =</span> piura<span class="sc">$</span>esperados,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                     <span class="at">pop.upper.bound =</span> <span class="fl">0.2</span>, <span class="at">n.simulations =</span> <span class="dv">999</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">alpha.level =</span> <span class="fl">0.05</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>distrito[barrido<span class="sc">$</span>most.likely.cluster<span class="sc">$</span>location.IDs.included]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CASTILLA" "PIURA"   </code></pre>
+</div>
+</div>
+<p>Cómo leerlo: el conglomerado más probable es el círculo con la mayor razón de verosimilitud. Los secundarios no se superponen con él <span class="citation" data-cites="kulldorff1997">(<a href="#ref-kulldorff1997" role="doc-biblioref">Kulldorff 1997</a>)</span>.</p>
+<p>Cuidado: con muchos casos, casi cualquier exceso es significativo. El tamaño máximo del círculo (<code>pop.upper.bound</code>) cambia los resultados; declárenlo. Los círculos no siguen la forma de un valle o una costa. La versión espacio-temporal, útil para vigilancia prospectiva, está en el programa SaTScan (gratuito), que se usa desde R con <code>rsatscan</code>.</p>
+</section>
+<section id="avance-de-la-epidemia-por-áreas" class="level2">
+<h2 class="anchored" data-anchor-id="avance-de-la-epidemia-por-áreas">Avance de la epidemia por áreas</h2>
+<p>Pregunta: ¿en qué orden se afectaron las áreas?</p>
+<p>Datos: serie semanal por área y población.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>umbral <span class="ot">&lt;-</span> <span class="dv">20</span>   <span class="co"># casos por 100 000 en una semana</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>p23 <span class="ot">&lt;-</span> <span class="fu">filter</span>(pob, ano <span class="sc">==</span> <span class="dv">2023</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>inicio <span class="ot">&lt;-</span> dengue <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(ano <span class="sc">==</span> <span class="dv">2023</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(ubigeo, semana, <span class="at">wt =</span> casos, <span class="at">name =</span> <span class="st">"casos"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(p23, <span class="at">by =</span> <span class="st">"ubigeo"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span> <span class="sc">&gt;=</span> umbral) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ubigeo) <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">se_inicio =</span> <span class="fu">min</span>(semana))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: un mapa de <code>se_inicio</code> muestra por dónde empezó la epidemia y hacia dónde avanzó. Es la base para ordenar la intervención en el tiempo.</p>
+<p>Cuidado: el umbral es arbitrario; prueben dos o tres. Las áreas pequeñas cruzan un umbral de incidencia con pocos casos. Pueden usar como alternativa la semana en que el área supera su propio canal endémico (S3).</p>
+</section>
+<section id="modelos-bayesianos-bym-y-bym2-esquema" class="level2">
+<h2 class="anchored" data-anchor-id="modelos-bayesianos-bym-y-bym2-esquema">Modelos bayesianos BYM y BYM2 (esquema)</h2>
+<p>Pregunta: ¿cuánto de la variación del riesgo es real y cuánto es ruido, y qué parte tiene estructura espacial?</p>
+<p>Datos: casos, esperados y la vecindad. Opcionalmente, covariables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># INLA se instala desde su propio repositorio:</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("INLA", repos = c(getOption("repos"),</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#                  INLA = "https://inla.r-inla-download.org/R/stable"), dep = TRUE)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(INLA)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nb2INLA</span>(<span class="st">"piura.adj"</span>, vecinos)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>grafo <span class="ot">&lt;-</span> <span class="fu">inla.read.graph</span>(<span class="st">"piura.adj"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>id_area <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(piura))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">inla</span>(casos <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">f</span>(id_area, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph =</span> grafo),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">family =</span> <span class="st">"poisson"</span>, <span class="at">E =</span> esperados,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> <span class="fu">st_drop_geometry</span>(piura),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">control.predictor =</span> <span class="fu">list</span>(<span class="at">compute =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>rr_bym2 <span class="ot">&lt;-</span> modelo<span class="sc">$</span>summary.fitted.values<span class="sc">$</span>mean      <span class="co"># RR suavizado</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>rr_inf  <span class="ot">&lt;-</span> modelo<span class="sc">$</span>summary.fitted.values<span class="sc">$</span><span class="st">`</span><span class="at">0.025quant</span><span class="st">`</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>piura<span class="sc">$</span>rr_sup  <span class="ot">&lt;-</span> modelo<span class="sc">$</span>summary.fitted.values<span class="sc">$</span><span class="st">`</span><span class="at">0.975quant</span><span class="st">`</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo)   <span class="co"># phi: proporción de la variación con estructura espacial</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: el RR posterior de cada área combina su información con la de sus vecinos. Además de la media, tienen un intervalo de credibilidad para cada área <span class="citation" data-cites="besag1991 riebler2016">(<a href="#ref-besag1991" role="doc-biblioref">Besag et&nbsp;al. 1991</a>; <a href="#ref-riebler2016" role="doc-biblioref">Riebler et&nbsp;al. 2016</a>)</span>. <span class="citation" data-cites="moraga2023">Moraga (<a href="#ref-moraga2023" role="doc-biblioref">2023</a>)</span> tiene ejemplos completos.</p>
+<p>Cuidado: exige entender las distribuciones previas. Con muy pocas áreas o casos, el resultado depende mucho de ellas.</p>
+</section>
+<section id="regresión-ecológica-y-gwr-esquema" class="level2">
+<h2 class="anchored" data-anchor-id="regresión-ecológica-y-gwr-esquema">Regresión ecológica y GWR (esquema)</h2>
+<p>Pregunta: ¿qué características del territorio se asocian al riesgo? ¿La asociación cambia según la zona?</p>
+<p>Datos: casos, esperados y covariables <strong>reales</strong> por área.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Regresión ecológica con efecto espacial: agregar covariables al BYM2</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>modelo_cov <span class="ot">&lt;-</span> <span class="fu">inla</span>(casos <span class="sc">~</span> pobreza <span class="sc">+</span> sin_agua <span class="sc">+</span> <span class="fu">f</span>(id_area, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph =</span> grafo),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">family =</span> <span class="st">"poisson"</span>, <span class="at">E =</span> esperados, <span class="at">data =</span> <span class="fu">st_drop_geometry</span>(piura))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># GWR: coeficientes que varían en el espacio</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GWmodel)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>datos_sp <span class="ot">&lt;-</span> <span class="fu">as</span>(<span class="fu">st_transform</span>(piura, <span class="dv">32717</span>), <span class="st">"Spatial"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>ancho <span class="ot">&lt;-</span> <span class="fu">bw.gwr</span>(<span class="fu">log</span>(tasa_eb) <span class="sc">~</span> pobreza <span class="sc">+</span> sin_agua, <span class="at">data =</span> datos_sp, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>gwr <span class="ot">&lt;-</span> <span class="fu">gwr.basic</span>(<span class="fu">log</span>(tasa_eb) <span class="sc">~</span> pobreza <span class="sc">+</span> sin_agua, <span class="at">data =</span> datos_sp,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bw =</span> ancho, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>gwr<span class="sc">$</span>SDF   <span class="co"># coeficientes locales por área</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: los coeficientes de la regresión ecológica son razones de tasas por unidad de la covariable. En GWR, mapeen el coeficiente local para ver dónde la asociación es más fuerte <span class="citation" data-cites="fotheringham2002">(<a href="#ref-fotheringham2002" role="doc-biblioref">Fotheringham et&nbsp;al. 2002</a>)</span>.</p>
+<p>Cuidado: la falacia ecológica <span class="citation" data-cites="robinson1950">(<a href="#ref-robinson1950" role="doc-biblioref">Robinson 1950</a>)</span>. Con pocas áreas, GWR estima con muy poca información en cada zona. Con las covariables simuladas del curso, los resultados no tienen interpretación.</p>
+</section>
+<section id="accesibilidad-tiempos-de-viaje-y-2sfca-esquema" class="level2">
+<h2 class="anchored" data-anchor-id="accesibilidad-tiempos-de-viaje-y-2sfca-esquema">Accesibilidad: tiempos de viaje y 2SFCA (esquema)</h2>
+<p>Pregunta: ¿quién llega a tiempo a un servicio? ¿Dónde hay menos oferta por habitante?</p>
+<p>Datos: ubicación de los establecimientos (RENIPRESS) con su oferta (camas, médicos) y población por área o por centro poblado.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># eess: sf de puntos con la columna 'oferta'; demanda: sf de centroides con 'poblacion'</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>d0 <span class="ot">&lt;-</span> <span class="dv">30</span>   <span class="co"># radio de captación en km (o en minutos, si tienen tiempos de viaje)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> units<span class="sc">::</span><span class="fu">drop_units</span>(units<span class="sc">::</span><span class="fu">set_units</span>(<span class="fu">st_distance</span>(demanda, eess), <span class="st">"km"</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>dentro <span class="ot">&lt;-</span> D <span class="sc">&lt;=</span> d0</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 1: razón oferta/población en el área de captación de cada establecimiento</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>razon <span class="ot">&lt;-</span> eess<span class="sc">$</span>oferta <span class="sc">/</span> <span class="fu">colSums</span>(dentro <span class="sc">*</span> demanda<span class="sc">$</span>poblacion)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 2: suma de las razones de los establecimientos alcanzables desde cada área</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>demanda<span class="sc">$</span>acceso <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(dentro <span class="sc">%*%</span> razon)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: un valor de acceso más alto indica más oferta alcanzable por habitante <span class="citation" data-cites="luo2003">(<a href="#ref-luo2003" role="doc-biblioref">Luo y Wang 2003</a>)</span>.</p>
+<p>Cuidado: la distancia en línea recta subestima el tiempo real en la sierra y en la selva. En la Amazonía el acceso es fluvial. <span class="citation" data-cites="weiss2020"><span class="nocase">Weiss et&nbsp;al.</span> (<a href="#ref-weiss2020" role="doc-biblioref">2020</a>)</span> publicó superficies de tiempo de viaje que pueden reemplazar la distancia.</p>
+</section>
+<section id="exposición-ambiental-estadísticas-zonales-esquema" class="level2">
+<h2 class="anchored" data-anchor-id="exposición-ambiental-estadísticas-zonales-esquema">Exposición ambiental: estadísticas zonales (esquema)</h2>
+<p>Pregunta: ¿a qué lluvia, temperatura o vegetación está expuesta cada área?</p>
+<p>Datos: un ráster (CHIRPS, ERA5, MODIS) y los polígonos.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(exactextractr)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>lluvia <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"ruta/a/precipitacion_mensual.tif"</span>)   <span class="co"># una capa por mes</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>piura_lluvia <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lluvia, piura, <span class="st">"mean"</span>)   <span class="co"># promedio ponderado por área</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cómo leerlo: cada columna es el promedio de la variable dentro del área. Así se construyen las covariables climáticas de la S5.</p>
+<p>Cuidado: el promedio de un distrito grande mezcla zonas muy distintas, por ejemplo costa y sierra. Revisen que el ráster y los polígonos usen el mismo sistema de coordenadas.</p>
+</section>
+<section id="métodos-de-puntos" class="level2">
+<h2 class="anchored" data-anchor-id="métodos-de-puntos">Métodos de puntos</h2>
+<p>Pregunta: ¿los casos se agrupan en el espacio y en el tiempo a una escala menor que el distrito?</p>
+<p>Datos: coordenadas de cada caso y fecha de inicio.</p>
+<p>Métodos: densidad kernel, función K de Ripley y prueba de Knox para interacción espacio-tiempo <span class="citation" data-cites="knox1964">(<a href="#ref-knox1964" role="doc-biblioref">Knox 1964</a>)</span>. En R, los paquetes <code>spatstat</code> y <code>surveillance</code> los implementan.</p>
+<p>Cuidado: NotiSP no trae coordenadas. Geocodificar direcciones exige proteger la confidencialidad: no publiquen puntos individuales y agreguen antes de mostrar.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-anselin1995" class="csl-entry" role="listitem">
+Anselin, Luc. 1995. <span>«Local indicators of spatial association—<span>LISA</span>»</span>. <em>Geographical Analysis</em> 27 (2): 93-115. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00338.x">https://doi.org/10.1111/j.1538-4632.1995.tb00338.x</a>.
+</div>
+<div id="ref-besag1991" class="csl-entry" role="listitem">
+Besag, Julian, Jeremy York, y Annie Mollié. 1991. <span>«Bayesian image restoration, with two applications in spatial statistics»</span>. <em>Annals of the Institute of Statistical Mathematics</em> 43 (1): 1-20. <a href="https://doi.org/10.1007/BF00116466">https://doi.org/10.1007/BF00116466</a>.
+</div>
+<div id="ref-clayton1987" class="csl-entry" role="listitem">
+Clayton, David, y John Kaldor. 1987. <span>«Empirical <span>Bayes</span> estimates of age-standardized relative risks for use in disease mapping»</span>. <em>Biometrics</em> 43 (3): 671-81.
+</div>
+<div id="ref-fotheringham2002" class="csl-entry" role="listitem">
+Fotheringham, A. Stewart, Chris Brunsdon, y Martin Charlton. 2002. <em>Geographically weighted regression: the analysis of spatially varying relationships</em>. Wiley.
+</div>
+<div id="ref-knox1964" class="csl-entry" role="listitem">
+Knox, E. G. 1964. <span>«The detection of space-time interactions»</span>. <em>Journal of the Royal Statistical Society. Series C (Applied Statistics)</em> 13 (1): 25-30. <a href="https://doi.org/10.2307/2985220">https://doi.org/10.2307/2985220</a>.
+</div>
+<div id="ref-kulldorff1997" class="csl-entry" role="listitem">
+Kulldorff, Martin. 1997. <span>«A spatial scan statistic»</span>. <em>Communications in Statistics - Theory and Methods</em> 26 (6): 1481-96. <a href="https://doi.org/10.1080/03610929708831995">https://doi.org/10.1080/03610929708831995</a>.
+</div>
+<div id="ref-luo2003" class="csl-entry" role="listitem">
+Luo, Wei, y Fahui Wang. 2003. <span>«Measures of spatial accessibility to health care in a <span>GIS</span> environment: synthesis and a case study in the <span>Chicago</span> region»</span>. <em>Environment and Planning B: Planning and Design</em> 30 (6): 865-84. <a href="https://doi.org/10.1068/b29120">https://doi.org/10.1068/b29120</a>.
+</div>
+<div id="ref-marshall1991" class="csl-entry" role="listitem">
+Marshall, Roger J. 1991. <span>«Mapping disease and mortality rates using empirical <span>Bayes</span> estimators»</span>. <em>Journal of the Royal Statistical Society. Series C (Applied Statistics)</em> 40 (2): 283-94. <a href="https://doi.org/10.2307/2347593">https://doi.org/10.2307/2347593</a>.
+</div>
+<div id="ref-moraga2023" class="csl-entry" role="listitem">
+Moraga, Paula. 2023. <em>Spatial Statistics for Data Science: Theory and Practice with <span>R</span></em>. CRC Press.
+</div>
+<div id="ref-moran1950" class="csl-entry" role="listitem">
+Moran, P. A. P. 1950. <span>«Notes on continuous stochastic phenomena»</span>. <em>Biometrika</em> 37 (1/2): 17-23. <a href="https://doi.org/10.2307/2332142">https://doi.org/10.2307/2332142</a>.
+</div>
+<div id="ref-ord1995" class="csl-entry" role="listitem">
+Ord, J. Keith, y Arthur Getis. 1995. <span>«Local spatial autocorrelation statistics: distributional issues and an application»</span>. <em>Geographical Analysis</em> 27 (4): 286-306. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00912.x">https://doi.org/10.1111/j.1538-4632.1995.tb00912.x</a>.
+</div>
+<div id="ref-riebler2016" class="csl-entry" role="listitem">
+Riebler, Andrea, Sigrunn H. Sørbye, Daniel Simpson, y Håvard Rue. 2016. <span>«An intuitive <span>Bayesian</span> spatial model for disease mapping that accounts for scaling»</span>. <em>Statistical Methods in Medical Research</em> 25 (4): 1145-65. <a href="https://doi.org/10.1177/0962280216660421">https://doi.org/10.1177/0962280216660421</a>.
+</div>
+<div id="ref-robinson1950" class="csl-entry" role="listitem">
+Robinson, W. S. 1950. <span>«Ecological correlations and the behavior of individuals»</span>. <em>American Sociological Review</em> 15 (3): 351-57. <a href="https://doi.org/10.2307/2087176">https://doi.org/10.2307/2087176</a>.
+</div>
+<div id="ref-weiss2020" class="csl-entry" role="listitem">
+<span class="nocase">Weiss, D. J., A. Nelson, C. A. Vargas-Ruiz, et&nbsp;al.</span> 2020. <span>«Global maps of travel time to healthcare facilities»</span>. <em>Nature Medicine</em> 26: 1835-38. <a href="https://doi.org/10.1038/s41591-020-1059-1">https://doi.org/10.1038/s41591-020-1059-1</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kemava\.github\.io\/inteligencia-sanitaria\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Inteligencia Sanitaria · DEAEA, FASPA-UPCH · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kemava/inteligencia-sanitaria/blob/main/referencia/analisis-espacial.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/kemava/inteligencia-sanitaria/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Contenido CC BY 4.0 · Código MIT</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -39,35 +39,35 @@
     "href": "sesiones/s04-territorial/index.html",
     "title": "S4 · Análisis territorial y priorización",
     "section": "",
-    "text": "Elaborar mapas de tasas correctos: clasificación, números pequeños y suavizamiento.\nIntegrar carga de enfermedad, vulnerabilidad, coberturas y capacidad de respuesta.\nConstruir una priorización multicriterio explícita y evaluar su sensibilidad a los pesos."
+    "text": "Al terminar la sesión, el estudiante podrá:\n\nCalcular tasas, casos esperados y razones estandarizadas por distrito, y reconocer cuándo una tasa es inestable.\nExplicar cómo la clasificación, la unidad de análisis y el denominador cambian lo que muestra un mapa.\nElegir un método de análisis espacial según la pregunta y conocer sus limitaciones.\nConstruir una priorización multicriterio con pesos explícitos y evaluar su sensibilidad."
   },
   {
     "objectID": "sesiones/s04-territorial/index.html#objetivos",
     "href": "sesiones/s04-territorial/index.html#objetivos",
     "title": "S4 · Análisis territorial y priorización",
     "section": "",
-    "text": "Elaborar mapas de tasas correctos: clasificación, números pequeños y suavizamiento.\nIntegrar carga de enfermedad, vulnerabilidad, coberturas y capacidad de respuesta.\nConstruir una priorización multicriterio explícita y evaluar su sensibilidad a los pesos."
+    "text": "Al terminar la sesión, el estudiante podrá:\n\nCalcular tasas, casos esperados y razones estandarizadas por distrito, y reconocer cuándo una tasa es inestable.\nExplicar cómo la clasificación, la unidad de análisis y el denominador cambian lo que muestra un mapa.\nElegir un método de análisis espacial según la pregunta y conocer sus limitaciones.\nConstruir una priorización multicriterio con pesos explícitos y evaluar su sensibilidad."
   },
   {
     "objectID": "sesiones/s04-territorial/index.html#contenidos",
     "href": "sesiones/s04-territorial/index.html#contenidos",
     "title": "S4 · Análisis territorial y priorización",
     "section": "Contenidos",
-    "text": "Contenidos\n\nCasos, tasas y riesgo relativo; suavizamiento bayesiano empírico (Clayton y Kaldor 1987).\nClasificación en mapas coropléticos (Brewer y Pickle 2002).\nFalacia ecológica y unidad de área modificable.\nAnálisis de decisión multicriterio (Thokala et al. 2016)."
+    "text": "Contenidos\n\nCasos, tasas, persona-años y razón estandarizada.\nNúmeros pequeños: gráfico de embudo y suavizamiento bayesiano empírico (Clayton y Kaldor 1987; Marshall 1991; Spiegelhalter 2005).\nClasificación en mapas coropléticos, unidad de área modificable y falacia ecológica (Brewer y Pickle 2002; Openshaw 1984; Robinson 1950).\nMenú de análisis espaciales: Moran, LISA y Gi*, barrido de Kulldorff, avance por distritos, BYM, regresión ecológica y GWR, accesibilidad, estadísticas zonales y métodos de puntos.\nVulnerabilidad y capacidad de respuesta.\nAnálisis de decisión multicriterio y análisis de sensibilidad (Thokala et al. 2016)."
   },
   {
     "objectID": "sesiones/s04-territorial/index.html#materiales",
     "href": "sesiones/s04-territorial/index.html#materiales",
     "title": "S4 · Análisis territorial y priorización",
     "section": "Materiales",
-    "text": "Materiales\nSe publican el 30 de noviembre."
+    "text": "Materiales\n\n\n\nMaterial\nEnlace\n\n\n\n\nDiapositivas\nVer en el navegador (pantalla completa: tecla F)\n\n\nPráctica 4\n¿A qué distritos de Piura deberían ir las brigadas?\n\n\nFichas\nAnálisis espacial: una ficha por método\n\n\nDatos\ndengue_piura_semanal.csv y poblacion_distrital.csv en datos/procesados/; distritos_piura.gpkg en datos/referencia/; vulnerabilidad_simulada.csv (simulado) en datos/simulados/"
   },
   {
     "objectID": "sesiones/s04-territorial/index.html#lecturas",
     "href": "sesiones/s04-territorial/index.html#lecturas",
     "title": "S4 · Análisis territorial y priorización",
     "section": "Lecturas",
-    "text": "Lecturas\n\nThokala et al. (2016). Multiple criteria decision analysis for health care decision making (Thokala et al. 2016)\nMoraga (2023). Spatial Statistics for Data Science (Moraga 2023)"
+    "text": "Lecturas\nPara la sesión:\n\n\nGuía de buenas prácticas para el análisis de decisión multicriterio en salud.\n\n\nComplementarias:\n\n\nCapítulos sobre mapeo de enfermedades, autocorrelación y modelos bayesianos con R.\n\n\nCompara métodos de clasificación para mapas epidemiológicos."
   },
   {
     "objectID": "sesiones/s02-datos/index.html",
@@ -116,21 +116,21 @@
     "href": "referencia/fuentes-datos.html",
     "title": "Fuentes de datos",
     "section": "",
-    "text": "Base\nContenido\nDisponibilidad\n\n\n\n\nNotiSP (metaxénicas, tos ferina, sarampión)\nNotificación individual por semana epidemiológica\nSe entregan a los equipos en clase. No se publican en este repositorio porque contienen registros individuales\n\n\nBases simuladas\nPoblación, clima, coberturas, vulnerabilidad\nEn datos/simulados/. Ver Datos simulados"
+    "text": "Base\nContenido\nDisponibilidad\n\n\n\n\nNotiSP (metaxénicas, tos ferina, sarampión)\nNotificación individual por semana epidemiológica\nSe entregan a los equipos en clase. No se publican en este repositorio porque contienen registros individuales\n\n\nPoblación por distrito\nPoblación estimada por distrito y año, 2014–2026 (MINSA)\ndatos/procesados/poblacion_distrital.csv\n\n\nLímites distritales\nPolígonos de los 65 distritos de Piura (MINSA-CDC), WGS84\ndatos/referencia/distritos_piura.gpkg. La capa nacional tiene 1874 distritos: faltan algunos creados en los últimos años\n\n\nBases simuladas\nPoblación, clima, coberturas, vulnerabilidad\nEn datos/simulados/. Ver Datos simulados"
   },
   {
     "objectID": "referencia/fuentes-datos.html#bases-del-curso",
     "href": "referencia/fuentes-datos.html#bases-del-curso",
     "title": "Fuentes de datos",
     "section": "",
-    "text": "Base\nContenido\nDisponibilidad\n\n\n\n\nNotiSP (metaxénicas, tos ferina, sarampión)\nNotificación individual por semana epidemiológica\nSe entregan a los equipos en clase. No se publican en este repositorio porque contienen registros individuales\n\n\nBases simuladas\nPoblación, clima, coberturas, vulnerabilidad\nEn datos/simulados/. Ver Datos simulados"
+    "text": "Base\nContenido\nDisponibilidad\n\n\n\n\nNotiSP (metaxénicas, tos ferina, sarampión)\nNotificación individual por semana epidemiológica\nSe entregan a los equipos en clase. No se publican en este repositorio porque contienen registros individuales\n\n\nPoblación por distrito\nPoblación estimada por distrito y año, 2014–2026 (MINSA)\ndatos/procesados/poblacion_distrital.csv\n\n\nLímites distritales\nPolígonos de los 65 distritos de Piura (MINSA-CDC), WGS84\ndatos/referencia/distritos_piura.gpkg. La capa nacional tiene 1874 distritos: faltan algunos creados en los últimos años\n\n\nBases simuladas\nPoblación, clima, coberturas, vulnerabilidad\nEn datos/simulados/. Ver Datos simulados"
   },
   {
     "objectID": "referencia/fuentes-datos.html#fuentes-oficiales-para-reemplazar-los-datos-simulados",
     "href": "referencia/fuentes-datos.html#fuentes-oficiales-para-reemplazar-los-datos-simulados",
     "title": "Fuentes de datos",
     "section": "Fuentes oficiales para reemplazar los datos simulados",
-    "text": "Fuentes oficiales para reemplazar los datos simulados\n\n\n\nInsumo\nFuente\n\n\n\n\nSituación epidemiológica por evento\nObservatorio del CDC Perú, https://app7.dge.gob.pe/maps2/shiny_observatorio_web/\n\n\nDatos abiertos de vigilancia\nPlataforma Nacional de Datos Abiertos, https://www.datosabiertos.gob.pe/\n\n\nPoblación y pobreza\nINEI, https://www.inei.gob.pe/\n\n\nClima\nSENAMHI, https://www.senamhi.gob.pe/; CHIRPS (Funk et al. 2015); ERA5 (Hersbach et al. 2020) vía Open-Meteo, https://open-meteo.com/ (usado en la S3, ver R/descargar_precipitacion.R)\n\n\nLímites distritales\nINEI o IGN\n\n\n\nAl descargar cualquier base, registren la fecha de descarga y el enlace en el diccionario."
+    "text": "Fuentes oficiales para reemplazar los datos simulados\n\n\n\nInsumo\nFuente\n\n\n\n\nSituación epidemiológica por evento\nObservatorio del CDC Perú, https://app7.dge.gob.pe/maps2/shiny_observatorio_web/\n\n\nDatos abiertos de vigilancia\nPlataforma Nacional de Datos Abiertos, https://www.datosabiertos.gob.pe/\n\n\nPoblación y pobreza\nINEI, https://www.inei.gob.pe/\n\n\nClima\nSENAMHI, https://www.senamhi.gob.pe/; CHIRPS (Funk et al. 2015); ERA5 (Hersbach et al. 2020) vía Open-Meteo, https://open-meteo.com/ (usado en la S3, ver R/descargar_precipitacion.R)\n\n\nLímites distritales\nMINSA-CDC (usada en el curso), INEI o IGN\n\n\n\nAl descargar cualquier base, registren la fecha de descarga y el enlace en el diccionario."
   },
   {
     "objectID": "referencia/bibliografia.html",
@@ -1433,5 +1433,432 @@
     "title": "Análisis temporal y detección de señales",
     "section": "La lluvia antecede al dengue unas 10 semanas",
     "text": "La lluvia antecede al dengue unas 10 semanas\n\nEntre 6 y 12 semanas (promedio: 9,6). Es la ventana que aprovecha una alerta temprana con clima; la usaremos en la S5. Compartir un ciclo no prueba causalidad (Cazelles et al. 2008).\n\nQue dengue y lluvia compartan un ciclo anual no prueba que la lluvia cause el dengue: la temperatura y otros factores estacionales varían juntos. Chowell et al. (2011) asociaron el momento de las epidemias en el Perú sobre todo al ciclo de la temperatura."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html",
+    "href": "sesiones/s04-territorial/slides.html",
+    "title": "Análisis territorial y priorización",
+    "section": "",
+    "text": "En la S3 vimos que en 2023 hubo señal desde las primeras semanas del año, aunque la fecha dependía del método. También vimos que la última semana reportada siempre está incompleta.\nLa S3 respondió cuándo. Hoy la pregunta es dónde.\nLa S2 nos dejó la base para hacerlo: casos por distrito, ceros explícitos y una población para unir."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#dónde-quedamos",
+    "href": "sesiones/s04-territorial/slides.html#dónde-quedamos",
+    "title": "Análisis territorial y priorización",
+    "section": "Dónde quedamos",
+    "text": "Dónde quedamos\nEn la S3 vimos que en 2023 hubo señal desde las primeras semanas del año, aunque la fecha dependía del método. También vimos que la última semana reportada siempre está incompleta.\nLa S3 respondió cuándo. Hoy la pregunta es dónde.\nLa S2 nos dejó la base para hacerlo: casos por distrito, ceros explícitos y una población para unir."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#la-pregunta-de-hoy",
+    "href": "sesiones/s04-territorial/slides.html#la-pregunta-de-hoy",
+    "title": "Análisis territorial y priorización",
+    "section": "La pregunta de hoy",
+    "text": "La pregunta de hoy\n\nLa DIRESA Piura prepara la temporada 2024. Solo puede enviar brigadas de control vectorial a 10 de sus 65 distritos. ¿A cuáles debería ir primero?\n\nPara responder usaremos la carga de 2019 a 2023. Son 95 721 casos y 10 264 516 persona-años.\nAntes de hacer mapas conviene pensar en dos cosas: qué criterio define la prioridad y quién tendría que defender esa decisión."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#dos-mapas-del-mismo-periodo",
+    "href": "sesiones/s04-territorial/slides.html#dos-mapas-del-mismo-periodo",
+    "title": "Análisis territorial y priorización",
+    "section": "Dos mapas del mismo periodo",
+    "text": "Dos mapas del mismo periodo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos casos se concentran en la ciudad de Piura y en Sullana. Las tasas más altas están en el valle del Alto Piura y en el Bajo Chira."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#dos-rankings-distintos",
+    "href": "sesiones/s04-territorial/slides.html#dos-rankings-distintos",
+    "title": "Análisis territorial y priorización",
+    "section": "Dos rankings distintos",
+    "text": "Dos rankings distintos\n\n\n\n\n\nPuesto\nPor casos\nCasos\nPor tasa\nTasa\n\n\n\n\n1\nCastilla\n13 699\nLa Huaca\n3 230\n\n\n2\nPiura\n13 177\nSan Juan de Bigote\n2 957\n\n\n3\nChulucanas\n8 524\nSalitral (Morropon)\n2 236\n\n\n4\nSullana\n8 177\nMorropon\n1 994\n\n\n5\nPariñas\n4 850\nChulucanas\n1 923\n\n\n6\nTambo Grande\n4 695\nSalitral (Sullana)\n1 865\n\n\n7\nVeintiseis de Octubre\n4 542\nEl Alto\n1 718\n\n\n8\nPaita\n4 473\nMiguel Checa\n1 653\n\n\n9\nCatacaos\n4 282\nBellavista de la Union\n1 621\n\n\n10\nLa Union\n2 607\nMarcavelica\n1 568\n\n\n\n\n\nSolo Chulucanas aparece en ambas listas. ¿Las brigadas deberían ir donde hay más casos o donde el riesgo individual es mayor?"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#del-conteo-al-riesgo-relativo",
+    "href": "sesiones/s04-territorial/slides.html#del-conteo-al-riesgo-relativo",
+    "title": "Análisis territorial y priorización",
+    "section": "Del conteo al riesgo relativo",
+    "text": "Del conteo al riesgo relativo\nLa tasa de Piura en 2019–2023 fue 932,5 por 100 000 persona-años.\nLos casos esperados de un distrito son los que tendría si se aplicara esa tasa a su población: \\(E_i = \\text{persona-años}_i \\times \\text{tasa global}\\).\nLa razón estandarizada compara lo observado con lo esperado: \\(RR_i = O_i / E_i\\). Un valor de 2 indica el doble de casos de lo esperado.\nCon un periodo de cinco años, el denominador debe sumar la población de cada año (persona-años) y no multiplicar la de un solo año por cinco.\nSi la estructura por edad difiere entre distritos, \\(E_i\\) se calcula por grupo de edad. Para dengue, que afecta a todas las edades, la diferencia suele ser pequeña."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#el-denominador-también-tiene-problemas",
+    "href": "sesiones/s04-territorial/slides.html#el-denominador-también-tiene-problemas",
+    "title": "Análisis territorial y priorización",
+    "section": "El denominador también tiene problemas",
+    "text": "El denominador también tiene problemas\n\nEntre 2019 y 2020 la población de Piura sube 7,7 %. Es un cambio en la base de estimación, no un crecimiento real. Las tasas anteriores a 2020 quedan algo infladas frente a las posteriores."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#un-año-con-70-casos",
+    "href": "sesiones/s04-territorial/slides.html#un-año-con-70-casos",
+    "title": "Análisis territorial y priorización",
+    "section": "2019: un año con 70 casos",
+    "text": "2019: un año con 70 casos\n\nLos Órganos tiene la tasa más alta de 2019 (51,5) con apenas 5 casos. Uno o dos casos más o menos cambian su puesto en el ranking (Spiegelhalter 2005)."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#bayes-empírico-acercar-las-tasas-inestables-al-promedio",
+    "href": "sesiones/s04-territorial/slides.html#bayes-empírico-acercar-las-tasas-inestables-al-promedio",
+    "title": "Análisis territorial y priorización",
+    "section": "Bayes empírico: acercar las tasas inestables al promedio",
+    "text": "Bayes empírico: acercar las tasas inestables al promedio\nCada tasa se reemplaza por un promedio ponderado entre la tasa del distrito y la tasa global:\n\\[\\tilde{t}_i = w_i \\, t_i + (1 - w_i)\\, \\bar{t}, \\qquad w_i = \\frac{A}{A + \\bar{t}/n_i}\\]\n\\(A\\) es la variabilidad real entre distritos y \\(\\bar{t}/n_i\\) la variabilidad por azar. Un distrito con poca población (\\(n_i\\) pequeño) recibe un \\(w_i\\) bajo y su tasa se acerca a la global. Un distrito grande conserva casi su tasa observada (Clayton y Kaldor 1987; Marshall 1991).\nEn 2019, la tasa de Los Órganos baja de 51,5 a 19,8 por 100 000. La de Sullana, con 24 casos y mucha más población, casi no cambia."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#en-20192023-el-suavizamiento-casi-no-cambia-nada",
+    "href": "sesiones/s04-territorial/slides.html#en-20192023-el-suavizamiento-casi-no-cambia-nada",
+    "title": "Análisis territorial y priorización",
+    "section": "En 2019–2023 el suavizamiento casi no cambia nada",
+    "text": "En 2019–2023 el suavizamiento casi no cambia nada\n\n\n\n\n\n\n\n\n\n\n\n\nCon 95 721 casos, casi todos los distritos tienen conteos grandes. La correlación entre la tasa cruda y la suavizada es 1,000 y el top 10 no cambia.\n56 de 65 distritos quedan fuera de los límites del 99,8 %. Las diferencias entre distritos son reales, no ruido de muestreo.\nSuavizar importa en tos ferina, sarampión, años con pocos casos o cuando se desagrega por edad o por semana."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#la-misma-tasa-dos-clasificaciones",
+    "href": "sesiones/s04-territorial/slides.html#la-misma-tasa-dos-clasificaciones",
+    "title": "Análisis territorial y priorización",
+    "section": "La misma tasa, dos clasificaciones",
+    "text": "La misma tasa, dos clasificaciones\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon quintiles, 13 distritos quedan en la clase más alta. Con intervalos iguales, solo 2. Ninguna de las dos clasificaciones es la correcta: la elección depende del mensaje y debe declararse (Brewer y Pickle 2002)."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#la-unidad-de-análisis-cambia-el-patrón",
+    "href": "sesiones/s04-territorial/slides.html#la-unidad-de-análisis-cambia-el-patrón",
+    "title": "Análisis territorial y priorización",
+    "section": "La unidad de análisis cambia el patrón",
+    "text": "La unidad de análisis cambia el patrón\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAgregar por provincia oculta los distritos con las tasas más altas. Es el problema de la unidad de área modificable (Openshaw 1984). A esto se suma la falacia ecológica: que un distrito pobre tenga una tasa alta no prueba que las personas pobres enfermen más (Robinson 1950)."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#dónde-se-notifica-no-es-dónde-se-infecta",
+    "href": "sesiones/s04-territorial/slides.html#dónde-se-notifica-no-es-dónde-se-infecta",
+    "title": "Análisis territorial y priorización",
+    "section": "Dónde se notifica no es dónde se infecta",
+    "text": "Dónde se notifica no es dónde se infecta\nEl caso se asigna al distrito de residencia o al del establecimiento que notifica, según la variable que se use. La infección pudo ocurrir en otro lugar: el trabajo, el colegio o un viaje.\nPara el control vectorial interesa el lugar probable de infección. Si la base lo trae, revisen su completitud antes de usarlo en lugar de la residencia.\nAntes de mapear, revisen qué variable de ubicación usarán y cuántos registros quedan sin ella."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#cada-método-responde-una-pregunta-distinta",
+    "href": "sesiones/s04-territorial/slides.html#cada-método-responde-una-pregunta-distinta",
+    "title": "Análisis territorial y priorización",
+    "section": "Cada método responde una pregunta distinta",
+    "text": "Cada método responde una pregunta distinta\n\n\n\n\n\n\n\nPregunta\nMétodos\n\n\n\n\n¿Los casos se agrupan o se reparten al azar?\nMoran global\n\n\n¿Dónde están los conglomerados?\nLISA, Getis-Ord Gi*\n\n\n¿Hay una zona con más casos de lo esperado?\nEstadístico de barrido (scan) de Kulldorff\n\n\n¿Cómo avanzó la epidemia por el territorio?\nSemana de inicio por distrito\n\n\n¿Cuánto del riesgo es real y cuánto es ruido?\nModelos BYM y BYM2\n\n\n¿Qué factores del territorio se asocian al riesgo?\nRegresión ecológica, GWR\n\n\n¿Quién llega a tiempo a un servicio?\nTiempos de viaje, 2SFCA\n\n\n¿A qué exposición ambiental está cada distrito?\nEstadísticas zonales\n\n\n\nHoy los veremos para conocerlos. Cada equipo elegirá uno para su proyecto."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#los-distritos-vecinos-se-parecen",
+    "href": "sesiones/s04-territorial/slides.html#los-distritos-vecinos-se-parecen",
+    "title": "Análisis territorial y priorización",
+    "section": "¿Los distritos vecinos se parecen?",
+    "text": "¿Los distritos vecinos se parecen?\n\n\n\n\n\n\n\n\n\n\n\n\nVecinos: distritos que comparten un límite (contigüidad tipo reina). Cada distrito tiene en promedio 5,2 vecinos.\nEl índice de Moran es 0,69, con p = 0,001 por permutaciones (Moran 1950).\nLa autocorrelación es positiva, pero miren el gráfico: la arrastran los distritos de sierra de Ayabaca y Huancabamba, con muy pocos casos y vecinos igual de bajos. Buena parte del patrón es costa frente a sierra, es decir, altitud. El índice es global y no dice dónde están las zonas."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#conglomerados-locales-lisa",
+    "href": "sesiones/s04-territorial/slides.html#conglomerados-locales-lisa",
+    "title": "Análisis territorial y priorización",
+    "section": "Conglomerados locales (LISA)",
+    "text": "Conglomerados locales (LISA)\n\n\n\n\n\n\n\n\n\n\n\n\nLISA descompone el índice de Moran por distrito y clasifica cada uno según su valor y el de sus vecinos (Anselin 1995).\nCon p &lt; 0,05 sin corregir, 19 distritos salen significativos. Con 65 pruebas, se esperan unos 3 por azar.\nGetis-Ord Gi* responde algo parecido: busca zonas donde el distrito y sus vecinos tienen valores altos (Ord y Getis 1995). En R ambos están en spdep."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#estadístico-de-barrido-de-kulldorff",
+    "href": "sesiones/s04-territorial/slides.html#estadístico-de-barrido-de-kulldorff",
+    "title": "Análisis territorial y priorización",
+    "section": "Estadístico de barrido de Kulldorff",
+    "text": "Estadístico de barrido de Kulldorff\n\n\n\n\n\n\n\n\n\n\n\n\nRecorre el territorio con círculos de tamaño creciente y compara los casos dentro y fuera de cada círculo (Kulldorff 1997). La significancia se obtiene por simulación.\nEl conglomerado más probable es Castilla y Piura, con 1,61 veces los casos esperados. Hay además 12 conglomerados secundarios significativos.\nCon casi 100 000 casos, casi cualquier exceso resulta significativo. Que sea significativo no quiere decir que sea relevante para decidir."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#cómo-avanzó-la-epidemia-de-2023",
+    "href": "sesiones/s04-territorial/slides.html#cómo-avanzó-la-epidemia-de-2023",
+    "title": "Análisis territorial y priorización",
+    "section": "¿Cómo avanzó la epidemia de 2023?",
+    "text": "¿Cómo avanzó la epidemia de 2023?\n\n\n\n\n\n\n\n\n\n\n\n\nPara cada distrito buscamos la primera semana de 2023 en que la incidencia semanal superó 20 por 100 000.\n9 distritos cruzaron el umbral antes de la SE 6 y 17 nunca lo cruzaron.\nEste mapa usa lo aprendido en la S3. Sirve para decidir el orden de la intervención y no solo el lugar. El umbral es arbitrario: con 10 o 50 por 100 000 el orden cambia."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#modelos-bayesianos-de-mapeo-bym-y-bym2",
+    "href": "sesiones/s04-territorial/slides.html#modelos-bayesianos-de-mapeo-bym-y-bym2",
+    "title": "Análisis territorial y priorización",
+    "section": "Modelos bayesianos de mapeo (BYM y BYM2)",
+    "text": "Modelos bayesianos de mapeo (BYM y BYM2)\nEl RR de cada distrito se modela como la suma de dos efectos aleatorios: uno estructurado, que comparte información con los vecinos, y otro no estructurado, propio del distrito (Besag et al. 1991).\nBYM2 reparametriza el modelo para que un solo parámetro indique qué proporción de la variación es espacial (Riebler et al. 2016).\nFrente al bayesiano empírico, suaviza hacia los vecinos y no hacia el promedio de la región. Además da intervalos de credibilidad para cada distrito y admite covariables.\nEn R se ajustan con INLA (se instala desde su propio repositorio, no desde CRAN) o con CARBayes. Moraga (2023) tiene ejemplos completos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#regresión-ecológica-y-gwr",
+    "href": "sesiones/s04-territorial/slides.html#regresión-ecológica-y-gwr",
+    "title": "Análisis territorial y priorización",
+    "section": "Regresión ecológica y GWR",
+    "text": "Regresión ecológica y GWR\nLa regresión ecológica relaciona el riesgo del distrito con características del territorio: pobreza, acceso a agua o altitud. Lo correcto es incluir un efecto espacial, como en BYM, para no subestimar la incertidumbre.\nLa regresión geográficamente ponderada (GWR) estima coeficientes distintos para cada zona. Muestra si la asociación con la pobreza es más fuerte en el Alto Piura que en la costa (Fotheringham et al. 2002).\nAmbos métodos están expuestos a la falacia ecológica. Con 65 distritos, GWR tiene poca información en cada ventana local.\nCon las covariables simuladas del curso, estos modelos sirven para practicar el código, pero no para sacar conclusiones."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#accesibilidad-y-capacidad-de-respuesta",
+    "href": "sesiones/s04-territorial/slides.html#accesibilidad-y-capacidad-de-respuesta",
+    "title": "Análisis territorial y priorización",
+    "section": "Accesibilidad y capacidad de respuesta",
+    "text": "Accesibilidad y capacidad de respuesta\nLas preguntas son quién llega a tiempo a un establecimiento y cuántos recursos hay por persona en cada zona.\nLos tiempos de viaje se calculan sobre la red vial o sobre una superficie de fricción. Weiss et al. (2020) publicó mapas mundiales de tiempo de viaje a establecimientos de salud.\nEl método de dos pasos de área de captación flotante (2SFCA) combina la oferta de cada establecimiento con la demanda de la población que puede llegar a él (Luo y Wang 2003).\nSe necesita la ubicación de los establecimientos. RENIPRESS registra coordenadas para muchos de ellos; hay que revisar su completitud."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#exposición-ambiental-y-métodos-de-puntos",
+    "href": "sesiones/s04-territorial/slides.html#exposición-ambiental-y-métodos-de-puntos",
+    "title": "Análisis territorial y priorización",
+    "section": "Exposición ambiental y métodos de puntos",
+    "text": "Exposición ambiental y métodos de puntos\nLas estadísticas zonales resumen un ráster (lluvia, temperatura, índice de vegetación) dentro de cada distrito: promedio, máximo o proporción del área sobre un umbral. Así la precipitación de ERA5 que vimos en la S3 se convierte en una covariable por distrito. Lo usaremos en la S5. En R: terra y exactextractr.\nLos métodos de puntos (densidad kernel, prueba de Knox, procesos puntuales) trabajan con la ubicación exacta de cada caso (Knox 1964). NotiSP no trae coordenadas, así que en este curso no se pueden aplicar. Si su equipo consigue direcciones geocodificadas, piensen primero en la confidencialidad."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#cómo-elegir",
+    "href": "sesiones/s04-territorial/slides.html#cómo-elegir",
+    "title": "Análisis territorial y priorización",
+    "section": "Cómo elegir",
+    "text": "Cómo elegir\n\n\n\n\n\n\n\n\n\n\n\nSi su pregunta es…\nUsen\nNecesitan\nEn R\n¿Viable con datos del curso?\n\n\n\n\n¿Dónde es mayor el riesgo?\nTasas, RR, bayes empírico\nCasos y población\nsf, dplyr\nSí\n\n\n¿Hay agrupamiento?\nMoran, LISA, Gi*\nCasos agregados y vecindad\nspdep\nSí\n\n\n¿Hay una zona con exceso?\nBarrido de Kulldorff\nCasos, población y centroides\nSpatialEpi\nSí\n\n\n¿Cómo avanzó?\nSemana de inicio\nSerie semanal por distrito\ndplyr, sf\nSí\n\n\n¿Cuánto es ruido?\nBYM, BYM2\nCasos, población y vecindad\nINLA, CARBayes\nSí, con más formación\n\n\n¿Qué se asocia al riesgo?\nRegresión ecológica, GWR\nCovariables reales\nINLA, GWmodel\nSolo con covariables reales\n\n\n¿Quién llega a tiempo?\nTiempos de viaje, 2SFCA\nEstablecimientos y red vial\nsf\nHay que conseguir los datos\n\n\n¿Qué exposición ambiental?\nEstadísticas zonales\nRásteres y polígonos\nterra, exactextractr\nSí\n\n\n\n\nEn el sitio del curso hay una ficha por método en Referencia → Análisis espacial."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#riesgo-no-es-lo-mismo-que-prioridad",
+    "href": "sesiones/s04-territorial/slides.html#riesgo-no-es-lo-mismo-que-prioridad",
+    "title": "Análisis territorial y priorización",
+    "section": "Riesgo no es lo mismo que prioridad",
+    "text": "Riesgo no es lo mismo que prioridad\nLa tasa dice dónde hubo más dengue. Para decidir dónde intervenir hacen falta otras dimensiones:\n\n\n\n\n\n\n\n\nDimensión\nIndicador del curso\nMás prioridad si…\n\n\n\n\nCarga\nCasos 2019–2023\nHay más casos\n\n\nRiesgo\nRR suavizado 2019–2023\nEl RR es mayor\n\n\nVulnerabilidad\nPobreza, hogares sin agua por red pública\nLos porcentajes son mayores\n\n\nAcceso\nHoras al hospital de referencia\nEl tiempo es mayor\n\n\nCapacidad\nEstablecimientos por 10 000 hab.\nHay menos establecimientos\n\n\n\nHay que fijar la dirección de cada indicador. Más establecimientos significa más capacidad, pero también más detección: un distrito con muchos establecimientos puede notificar más casos sin tener más transmisión."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#indicadores-de-vulnerabilidad-y-capacidad",
+    "href": "sesiones/s04-territorial/slides.html#indicadores-de-vulnerabilidad-y-capacidad",
+    "title": "Análisis territorial y priorización",
+    "section": "Indicadores de vulnerabilidad y capacidad",
+    "text": "Indicadores de vulnerabilidad y capacidad\n\nEstos cuatro indicadores son simulados. En su proyecto deben reemplazarlos por fuentes reales: el INEI para la pobreza, el censo para el acceso a agua y RENIPRESS para los establecimientos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#análisis-de-decisión-multicriterio",
+    "href": "sesiones/s04-territorial/slides.html#análisis-de-decisión-multicriterio",
+    "title": "Análisis territorial y priorización",
+    "section": "Análisis de decisión multicriterio",
+    "text": "Análisis de decisión multicriterio\nLos pasos que propone la guía de ISPOR (Thokala et al. 2016):\n\nDefinir el problema y quién decide.\nElegir criterios que no se superpongan.\nMedir cada criterio y llevarlo a una escala común (normalizar).\nAsignar pesos según la importancia relativa.\nAgregar: el puntaje es la suma de puntajes normalizados por sus pesos.\nAnalizar la sensibilidad: ¿cambia la decisión con otros pesos?\nComunicar el resultado con sus supuestos.\n\nLos pasos 2, 3 y 4 son decisiones de valor, no estadísticas. Por eso hay que declararlas."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#normalizar-y-ponderar",
+    "href": "sesiones/s04-territorial/slides.html#normalizar-y-ponderar",
+    "title": "Análisis territorial y priorización",
+    "section": "Normalizar y ponderar",
+    "text": "Normalizar y ponderar\nCada criterio se lleva a una escala de 0 a 1 con el mínimo y el máximo de los 65 distritos. Para la capacidad se invierte: 1 corresponde al distrito con menos establecimientos.\nLa normalización también es una decisión. Con los casos en escala lineal, Castilla y Piura quedan cerca de 1 y casi todos los demás cerca de 0. En escala logarítmica, la diferencia se reduce.\nProbamos cuatro conjuntos de pesos:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEscenario\nCarga\nRiesgo\nPobreza\nAgua\nAcceso\nCapacidad\n\n\n\n\nPesos iguales\n17%\n17%\n17%\n17%\n17%\n17%\n\n\nCarga primero\n40%\n20%\n10%\n10%\n10%\n10%\n\n\nRiesgo primero\n20%\n40%\n10%\n10%\n10%\n10%\n\n\nVulnerabilidad primero\n10%\n10%\n20%\n20%\n20%\n20%"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#el-top-10-cambia-con-los-pesos",
+    "href": "sesiones/s04-territorial/slides.html#el-top-10-cambia-con-los-pesos",
+    "title": "Análisis territorial y priorización",
+    "section": "El top 10 cambia con los pesos",
+    "text": "El top 10 cambia con los pesos\n\n17 distritos entran al top 10 en al menos uno de los escenarios. Solo 4 están en los cuatro."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#análisis-de-sensibilidad",
+    "href": "sesiones/s04-territorial/slides.html#análisis-de-sensibilidad",
+    "title": "Análisis territorial y priorización",
+    "section": "Análisis de sensibilidad",
+    "text": "Análisis de sensibilidad\n\n\n\n\n\n\n\n\n\n\n\n\nSimulamos 5 000 conjuntos de pesos al azar (distribución de Dirichlet) y contamos cuántas veces cada distrito entra al top 10.\n3 distritos están en el top 10 en más del 80 % de las simulaciones: son prioridad con casi cualquier ponderación.\nLos demás dependen de lo que se valore. Esa discusión le corresponde al decisor, pero el analista debe mostrarla."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#dos-trampas-del-índice-compuesto",
+    "href": "sesiones/s04-territorial/slides.html#dos-trampas-del-índice-compuesto",
+    "title": "Análisis territorial y priorización",
+    "section": "Dos trampas del índice compuesto",
+    "text": "Dos trampas del índice compuesto\nLa primera es el doble conteo. Pobreza y hogares sin agua miden en parte lo mismo (correlación de 0,73 en los datos simulados). Si ambos entran con 20 %, la vulnerabilidad pesa más de lo que parece.\nLa segunda es la compensación. En la suma ponderada, un puntaje muy bajo en un criterio se compensa con uno alto en otro. Un distrito con mucho dengue y buena capacidad puede quedar por debajo de uno con poco dengue y mala capacidad.\nEn nuestro índice, Montero, Pacaipampa, Sicchez entran al top 10 en algún escenario sin haber tenido un solo caso de dengue en 2019–2023. Su vulnerabilidad simulada compensa la ausencia de transmisión. Con brigadas de control vectorial, eso no tiene sentido.\nHay alternativas. Se puede exigir un mínimo en un criterio antes de puntuar (por ejemplo, RR &gt; 1). También se puede trabajar por dominancia: si un distrito supera a otro en todos los criterios, va antes con cualquier conjunto de pesos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#ejercicio-en-salas-10-minutos",
+    "href": "sesiones/s04-territorial/slides.html#ejercicio-en-salas-10-minutos",
+    "title": "Análisis territorial y priorización",
+    "section": "Ejercicio en salas (10 minutos)",
+    "text": "Ejercicio en salas (10 minutos)\nCada sala es un equipo técnico de la DIRESA Piura.\n\nSin ver los resultados, asignen pesos a los seis criterios (deben sumar 100 %).\nEscriban en una frase por qué el criterio con más peso merece ese peso.\nDecidan si usarán los casos en escala lineal o logarítmica.\n\nAl volver, comparamos los pesos de las salas y calculamos el top 10 de cada una.\nNo hay pesos correctos. Se evalúa si la justificación es coherente con la pregunta: brigadas de control vectorial para la temporada 2024."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#en-el-taller",
+    "href": "sesiones/s04-territorial/slides.html#en-el-taller",
+    "title": "Análisis territorial y priorización",
+    "section": "En el taller",
+    "text": "En el taller\nLa práctica 4 (40 minutos) une casos, población y polígonos; calcula tasas, RR y tasas suavizadas; hace los mapas y construye el índice con su análisis de sensibilidad.\nDespués, cada equipo elige un método del menú y lo aplica a su evento.\nEn el Avance 2 (7 de diciembre) deben explicar por qué eligieron ese método y qué pregunta no pueden responder con él.\nTos ferina y sarampión tienen pocos casos. Para esos equipos, suavizar es obligatorio, y en sarampión la priorización tiene que basarse en las coberturas y en los susceptibles acumulados, no en los casos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/slides.html#referencias",
+    "href": "sesiones/s04-territorial/slides.html#referencias",
+    "title": "Análisis territorial y priorización",
+    "section": "Referencias",
+    "text": "Referencias\n\n\nAnselin, Luc. 1995. «Local indicators of spatial association—LISA». Geographical Analysis 27 (2): 93-115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x.\n\n\nBesag, Julian, Jeremy York, y Annie Mollié. 1991. «Bayesian image restoration, with two applications in spatial statistics». Annals of the Institute of Statistical Mathematics 43 (1): 1-20. https://doi.org/10.1007/BF00116466.\n\n\nBrewer, Cynthia A., y Linda Pickle. 2002. «Evaluation of methods for classifying epidemiological data on choropleth maps in series». Annals of the Association of American Geographers 92 (4): 662-81.\n\n\nClayton, David, y John Kaldor. 1987. «Empirical Bayes estimates of age-standardized relative risks for use in disease mapping». Biometrics 43 (3): 671-81.\n\n\nFotheringham, A. Stewart, Chris Brunsdon, y Martin Charlton. 2002. Geographically weighted regression: the analysis of spatially varying relationships. Wiley.\n\n\nKnox, E. G. 1964. «The detection of space-time interactions». Journal of the Royal Statistical Society. Series C (Applied Statistics) 13 (1): 25-30. https://doi.org/10.2307/2985220.\n\n\nKulldorff, Martin. 1997. «A spatial scan statistic». Communications in Statistics - Theory and Methods 26 (6): 1481-96. https://doi.org/10.1080/03610929708831995.\n\n\nLuo, Wei, y Fahui Wang. 2003. «Measures of spatial accessibility to health care in a GIS environment: synthesis and a case study in the Chicago region». Environment and Planning B: Planning and Design 30 (6): 865-84. https://doi.org/10.1068/b29120.\n\n\nMarshall, Roger J. 1991. «Mapping disease and mortality rates using empirical Bayes estimators». Journal of the Royal Statistical Society. Series C (Applied Statistics) 40 (2): 283-94. https://doi.org/10.2307/2347593.\n\n\nMoraga, Paula. 2023. Spatial Statistics for Data Science: Theory and Practice with R. CRC Press.\n\n\nMoran, P. A. P. 1950. «Notes on continuous stochastic phenomena». Biometrika 37 (1/2): 17-23. https://doi.org/10.2307/2332142.\n\n\nOpenshaw, Stan. 1984. The modifiable areal unit problem. Concepts y Techniques en Modern Geography 38. Geo Books.\n\n\nOrd, J. Keith, y Arthur Getis. 1995. «Local spatial autocorrelation statistics: distributional issues and an application». Geographical Analysis 27 (4): 286-306. https://doi.org/10.1111/j.1538-4632.1995.tb00912.x.\n\n\nRiebler, Andrea, Sigrunn H. Sørbye, Daniel Simpson, y Håvard Rue. 2016. «An intuitive Bayesian spatial model for disease mapping that accounts for scaling». Statistical Methods in Medical Research 25 (4): 1145-65. https://doi.org/10.1177/0962280216660421.\n\n\nRobinson, W. S. 1950. «Ecological correlations and the behavior of individuals». American Sociological Review 15 (3): 351-57. https://doi.org/10.2307/2087176.\n\n\nSpiegelhalter, David J. 2005. «Funnel plots for comparing institutional performance». Statistics in Medicine 24 (8): 1185-202. https://doi.org/10.1002/sim.1970.\n\n\nThokala, Praveen, Nancy Devlin, Kevin Marsh, et al. 2016. «Multiple criteria decision analysis for health care decision making—an introduction: Report 1 of the ISPOR MCDA Emerging Good Practices Task Force». Value in Health 19 (1): 1-13. https://doi.org/10.1016/j.jval.2015.12.003.\n\n\nWeiss, D. J., A. Nelson, C. A. Vargas-Ruiz, et al. 2020. «Global maps of travel time to healthcare facilities». Nature Medicine 26: 1835-38. https://doi.org/10.1038/s41591-020-1059-1."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/index.html#pregunta-de-la-sesión",
+    "href": "sesiones/s04-territorial/index.html#pregunta-de-la-sesión",
+    "title": "S4 · Análisis territorial y priorización",
+    "section": "Pregunta de la sesión",
+    "text": "Pregunta de la sesión\n\nSi la DIRESA Piura solo puede enviar brigadas de control vectorial a 10 distritos en la temporada 2024, ¿a cuáles debería ir primero?"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/index.html#organización",
+    "href": "sesiones/s04-territorial/index.html#organización",
+    "title": "S4 · Análisis territorial y priorización",
+    "section": "Organización",
+    "text": "Organización\n\n\n\n\n\n\n\nHorario (Lima)\nActividad\n\n\n\n\n18:00–18:05\nDónde quedamos y pregunta de la sesión\n\n\n18:05–18:30\nCasos, tasas y números pequeños\n\n\n18:30–18:40\nCómo engaña un mapa\n\n\n18:40–19:15\nMenú de análisis espaciales\n\n\n19:15–19:50\nVulnerabilidad, capacidad y priorización multicriterio\n\n\n19:50–20:00\nEjercicio en salas: asignar pesos\n\n\n20:00–20:40\nTaller: práctica 4\n\n\n20:40–21:50\nTrabajo por equipos: aplicar un método del menú a su evento\n\n\n21:50–22:00\nCierre y pautas para el Avance 2"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/index.html#proyecto",
+    "href": "sesiones/s04-territorial/index.html#proyecto",
+    "title": "S4 · Análisis territorial y priorización",
+    "section": "Proyecto",
+    "text": "Proyecto\nCada equipo elige un método del menú y lo aplica a su evento. En el Avance 2 (7 de diciembre) presentan los resultados preliminares del análisis temporal y del territorial, explican por qué eligieron ese método y qué pregunta no pueden responder con él. Ver qué presentar.\nLos equipos de tos ferina y sarampión trabajan con pocos casos: suavizar las tasas es obligatorio. En sarampión, la priorización debe basarse en coberturas y susceptibles acumulados. Si usan la población de otros departamentos, revisen los distritos creados en los últimos años: algunos tienen población pero no polígono, y hay que sumarlos al distrito del que se separaron."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html",
+    "href": "referencia/analisis-espacial.html",
+    "title": "Análisis espacial: fichas por método",
+    "section": "",
+    "text": "Estas fichas acompañan el menú de análisis espaciales de la S4. Cada una indica qué pregunta responde el método, qué datos exige, el código mínimo y en qué falla. Los ejemplos usan el dengue de Piura 2019–2023 y se ejecutan con los datos del repositorio, salvo los que se indican como esquema.\nElijan el método por la pregunta de su proyecto, no por la técnica. En el Avance 2 deberán justificar la elección y decir qué pregunta no pueden responder con él.\nif (.Platform$OS.type == \"windows\") {\n  invisible(Sys.setlocale(\"LC_CTYPE\", \".UTF-8\"))\n}\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(sf)\n\ndir_datos &lt;- if (dir.exists(\"datos\")) \"datos\" else file.path(\"..\", \"datos\")\n\ndengue &lt;- read_csv(file.path(dir_datos, \"procesados\", \"dengue_piura_semanal.csv\"),\n                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)\npob &lt;- read_csv(file.path(dir_datos, \"procesados\", \"poblacion_distrital.csv\"),\n                col_types = cols(ubigeo = col_character()), show_col_types = FALSE)\nmapa &lt;- st_read(file.path(dir_datos, \"referencia\", \"distritos_piura.gpkg\"), quiet = TRUE)\n\nanos &lt;- 2019:2023\npiura &lt;- mapa |&gt;\n  left_join(pob |&gt; filter(ano %in% anos) |&gt; count(ubigeo, wt = poblacion, name = \"py\"),\n            by = \"ubigeo\") |&gt;\n  left_join(dengue |&gt; filter(ano %in% anos) |&gt; count(ubigeo, wt = casos, name = \"casos\"),\n            by = \"ubigeo\") |&gt;\n  mutate(casos = coalesce(casos, 0),\n         esperados = py * sum(casos) / sum(py),\n         rr = casos / esperados)"
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#tasas-razón-estandarizada-y-bayes-empírico",
+    "href": "referencia/analisis-espacial.html#tasas-razón-estandarizada-y-bayes-empírico",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Tasas, razón estandarizada y bayes empírico",
+    "text": "Tasas, razón estandarizada y bayes empírico\nPregunta: ¿dónde es mayor el riesgo?\nDatos: casos y población (o persona-años) por área.\n\ntasa_eb &lt;- function(casos, py) {\n  r &lt;- sum(casos) / sum(py); ti &lt;- casos / py\n  A &lt;- max(sum(py * (ti - r)^2) / sum(py) - r / mean(py), 0)\n  w &lt;- A / (A + r / py)\n  w * ti + (1 - w) * r\n}\npiura &lt;- piura |&gt; mutate(tasa = casos / py * 1e5, tasa_eb = tasa_eb(casos, py) * 1e5)\n\nCómo leerlo: la razón estandarizada (RR) es 1 cuando el área tiene los casos que le corresponden por su población. El suavizamiento acerca las tasas de áreas pequeñas a la tasa global (Clayton y Kaldor 1987; Marshall 1991).\nCuidado: el bayesiano empírico global suaviza hacia el promedio de toda la región, no hacia los vecinos. Si hay estructura espacial, BYM es más apropiado. Si los grupos de edad pesan en el evento (tos ferina en menores de 1 año), calculen los esperados por edad."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#autocorrelación-global-moran",
+    "href": "referencia/analisis-espacial.html#autocorrelación-global-moran",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Autocorrelación global (Moran)",
+    "text": "Autocorrelación global (Moran)\nPregunta: ¿los valores de áreas vecinas se parecen más de lo esperado por azar?\nDatos: un valor por área y una definición de vecindad.\n\nlibrary(spdep)\nvecinos &lt;- poly2nb(piura, queen = TRUE)\npesos &lt;- nb2listw(vecinos, style = \"W\")\nset.seed(2023)\nmoran.mc(log(piura$tasa_eb), pesos, nsim = 999)\n\n\n    Monte-Carlo simulation of Moran I\n\ndata:  log(piura$tasa_eb) \nweights: pesos  \nnumber of simulations + 1: 1000 \n\nstatistic = 0.68977, observed rank = 1000, p-value = 0.001\nalternative hypothesis: greater\n\n\nCómo leerlo: un índice positivo y significativo indica que valores altos se agrupan con valores altos y bajos con bajos (Moran 1950).\nCuidado: es un solo número para toda la región. En Piura lo arrastra el contraste costa-sierra. La vecindad es una decisión: contigüidad tipo reina, tipo torre, k vecinos más cercanos o distancia. Si un área no tiene vecinos (una isla), poly2nb avisa."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#conglomerados-locales-lisa-y-gi",
+    "href": "referencia/analisis-espacial.html#conglomerados-locales-lisa-y-gi",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Conglomerados locales (LISA y Gi*)",
+    "text": "Conglomerados locales (LISA y Gi*)\nPregunta: ¿dónde están los conglomerados de valores altos o bajos?\nDatos: los mismos que Moran.\n\nset.seed(2023)\nlisa &lt;- localmoran_perm(log(piura$tasa_eb), pesos, nsim = 999)\npiura$lisa &lt;- ifelse(lisa[, \"Pr(z != E(Ii)) Sim\"] &lt; 0.05,\n                     as.character(attr(lisa, \"quadr\")$mean), \"No significativo\")\n\n# Gi*: incluye al propio distrito en su vecindario; devuelve un puntaje z\npiura$gi &lt;- as.numeric(localG(log(piura$tasa_eb), nb2listw(include.self(vecinos))))\n\nggplot(piura) +\n  geom_sf(aes(fill = lisa), colour = \"white\", linewidth = 0.15) +\n  scale_fill_manual(values = c(\"High-High\" = \"#b2182b\", \"Low-Low\" = \"#2166ac\",\n                               \"High-Low\" = \"#f4a582\", \"Low-High\" = \"#92c5de\",\n                               \"No significativo\" = \"grey88\"), name = NULL) +\n  theme_void()\n\n\n\n\n\n\n\n\nCómo leerlo: Alto-Alto es un área con valor alto rodeada de áreas con valores altos. Alto-Bajo es un área alta aislada (Anselin 1995). En Gi*, un puntaje z mayor que 1,96 indica una zona caliente (Ord y Getis 1995).\nCuidado: se hacen tantas pruebas como áreas. Con 65 distritos y p &lt; 0,05, se esperan unos 3 falsos positivos. Pueden corregir con p.adjust(..., method = \"fdr\")."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#estadístico-de-barrido-de-kulldorff",
+    "href": "referencia/analisis-espacial.html#estadístico-de-barrido-de-kulldorff",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Estadístico de barrido de Kulldorff",
+    "text": "Estadístico de barrido de Kulldorff\nPregunta: ¿hay una zona con más casos de lo esperado, y es improbable por azar?\nDatos: casos, población, casos esperados y centroides de las áreas.\n\nlibrary(SpatialEpi)\ncen &lt;- st_coordinates(st_centroid(st_geometry(st_transform(piura, 32717)))) / 1000\nset.seed(2023)\nbarrido &lt;- kulldorff(cen, piura$casos, piura$py, expected.cases = piura$esperados,\n                     pop.upper.bound = 0.2, n.simulations = 999,\n                     alpha.level = 0.05, plot = FALSE)\npiura$distrito[barrido$most.likely.cluster$location.IDs.included]\n\n[1] \"CASTILLA\" \"PIURA\"   \n\n\nCómo leerlo: el conglomerado más probable es el círculo con la mayor razón de verosimilitud. Los secundarios no se superponen con él (Kulldorff 1997).\nCuidado: con muchos casos, casi cualquier exceso es significativo. El tamaño máximo del círculo (pop.upper.bound) cambia los resultados; declárenlo. Los círculos no siguen la forma de un valle o una costa. La versión espacio-temporal, útil para vigilancia prospectiva, está en el programa SaTScan (gratuito), que se usa desde R con rsatscan."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#avance-de-la-epidemia-por-áreas",
+    "href": "referencia/analisis-espacial.html#avance-de-la-epidemia-por-áreas",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Avance de la epidemia por áreas",
+    "text": "Avance de la epidemia por áreas\nPregunta: ¿en qué orden se afectaron las áreas?\nDatos: serie semanal por área y población.\n\numbral &lt;- 20   # casos por 100 000 en una semana\np23 &lt;- filter(pob, ano == 2023)\ninicio &lt;- dengue |&gt;\n  filter(ano == 2023) |&gt;\n  count(ubigeo, semana, wt = casos, name = \"casos\") |&gt;\n  inner_join(p23, by = \"ubigeo\") |&gt;\n  filter(casos / poblacion * 1e5 &gt;= umbral) |&gt;\n  group_by(ubigeo) |&gt;\n  summarise(se_inicio = min(semana))\n\nCómo leerlo: un mapa de se_inicio muestra por dónde empezó la epidemia y hacia dónde avanzó. Es la base para ordenar la intervención en el tiempo.\nCuidado: el umbral es arbitrario; prueben dos o tres. Las áreas pequeñas cruzan un umbral de incidencia con pocos casos. Pueden usar como alternativa la semana en que el área supera su propio canal endémico (S3)."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#modelos-bayesianos-bym-y-bym2-esquema",
+    "href": "referencia/analisis-espacial.html#modelos-bayesianos-bym-y-bym2-esquema",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Modelos bayesianos BYM y BYM2 (esquema)",
+    "text": "Modelos bayesianos BYM y BYM2 (esquema)\nPregunta: ¿cuánto de la variación del riesgo es real y cuánto es ruido, y qué parte tiene estructura espacial?\nDatos: casos, esperados y la vecindad. Opcionalmente, covariables.\n\n# INLA se instala desde su propio repositorio:\n# install.packages(\"INLA\", repos = c(getOption(\"repos\"),\n#                  INLA = \"https://inla.r-inla-download.org/R/stable\"), dep = TRUE)\nlibrary(INLA)\nnb2INLA(\"piura.adj\", vecinos)\ngrafo &lt;- inla.read.graph(\"piura.adj\")\npiura$id_area &lt;- seq_len(nrow(piura))\n\nmodelo &lt;- inla(casos ~ 1 + f(id_area, model = \"bym2\", graph = grafo),\n               family = \"poisson\", E = esperados,\n               data = st_drop_geometry(piura),\n               control.predictor = list(compute = TRUE))\n\npiura$rr_bym2 &lt;- modelo$summary.fitted.values$mean      # RR suavizado\npiura$rr_inf  &lt;- modelo$summary.fitted.values$`0.025quant`\npiura$rr_sup  &lt;- modelo$summary.fitted.values$`0.975quant`\nsummary(modelo)   # phi: proporción de la variación con estructura espacial\n\nCómo leerlo: el RR posterior de cada área combina su información con la de sus vecinos. Además de la media, tienen un intervalo de credibilidad para cada área (Besag et al. 1991; Riebler et al. 2016). Moraga (2023) tiene ejemplos completos.\nCuidado: exige entender las distribuciones previas. Con muy pocas áreas o casos, el resultado depende mucho de ellas."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#regresión-ecológica-y-gwr-esquema",
+    "href": "referencia/analisis-espacial.html#regresión-ecológica-y-gwr-esquema",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Regresión ecológica y GWR (esquema)",
+    "text": "Regresión ecológica y GWR (esquema)\nPregunta: ¿qué características del territorio se asocian al riesgo? ¿La asociación cambia según la zona?\nDatos: casos, esperados y covariables reales por área.\n\n# Regresión ecológica con efecto espacial: agregar covariables al BYM2\nmodelo_cov &lt;- inla(casos ~ pobreza + sin_agua + f(id_area, model = \"bym2\", graph = grafo),\n                   family = \"poisson\", E = esperados, data = st_drop_geometry(piura))\n\n# GWR: coeficientes que varían en el espacio\nlibrary(GWmodel)\ndatos_sp &lt;- as(st_transform(piura, 32717), \"Spatial\")\nancho &lt;- bw.gwr(log(tasa_eb) ~ pobreza + sin_agua, data = datos_sp, adaptive = TRUE)\ngwr &lt;- gwr.basic(log(tasa_eb) ~ pobreza + sin_agua, data = datos_sp,\n                 bw = ancho, adaptive = TRUE)\ngwr$SDF   # coeficientes locales por área\n\nCómo leerlo: los coeficientes de la regresión ecológica son razones de tasas por unidad de la covariable. En GWR, mapeen el coeficiente local para ver dónde la asociación es más fuerte (Fotheringham et al. 2002).\nCuidado: la falacia ecológica (Robinson 1950). Con pocas áreas, GWR estima con muy poca información en cada zona. Con las covariables simuladas del curso, los resultados no tienen interpretación."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#accesibilidad-tiempos-de-viaje-y-2sfca-esquema",
+    "href": "referencia/analisis-espacial.html#accesibilidad-tiempos-de-viaje-y-2sfca-esquema",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Accesibilidad: tiempos de viaje y 2SFCA (esquema)",
+    "text": "Accesibilidad: tiempos de viaje y 2SFCA (esquema)\nPregunta: ¿quién llega a tiempo a un servicio? ¿Dónde hay menos oferta por habitante?\nDatos: ubicación de los establecimientos (RENIPRESS) con su oferta (camas, médicos) y población por área o por centro poblado.\n\n# eess: sf de puntos con la columna 'oferta'; demanda: sf de centroides con 'poblacion'\nd0 &lt;- 30   # radio de captación en km (o en minutos, si tienen tiempos de viaje)\nD &lt;- units::drop_units(units::set_units(st_distance(demanda, eess), \"km\"))\ndentro &lt;- D &lt;= d0\n\n# Paso 1: razón oferta/población en el área de captación de cada establecimiento\nrazon &lt;- eess$oferta / colSums(dentro * demanda$poblacion)\n# Paso 2: suma de las razones de los establecimientos alcanzables desde cada área\ndemanda$acceso &lt;- as.vector(dentro %*% razon)\n\nCómo leerlo: un valor de acceso más alto indica más oferta alcanzable por habitante (Luo y Wang 2003).\nCuidado: la distancia en línea recta subestima el tiempo real en la sierra y en la selva. En la Amazonía el acceso es fluvial. Weiss et al. (2020) publicó superficies de tiempo de viaje que pueden reemplazar la distancia."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#exposición-ambiental-estadísticas-zonales-esquema",
+    "href": "referencia/analisis-espacial.html#exposición-ambiental-estadísticas-zonales-esquema",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Exposición ambiental: estadísticas zonales (esquema)",
+    "text": "Exposición ambiental: estadísticas zonales (esquema)\nPregunta: ¿a qué lluvia, temperatura o vegetación está expuesta cada área?\nDatos: un ráster (CHIRPS, ERA5, MODIS) y los polígonos.\n\nlibrary(terra)\nlibrary(exactextractr)\nlluvia &lt;- rast(\"ruta/a/precipitacion_mensual.tif\")   # una capa por mes\npiura_lluvia &lt;- exact_extract(lluvia, piura, \"mean\")   # promedio ponderado por área\n\nCómo leerlo: cada columna es el promedio de la variable dentro del área. Así se construyen las covariables climáticas de la S5.\nCuidado: el promedio de un distrito grande mezcla zonas muy distintas, por ejemplo costa y sierra. Revisen que el ráster y los polígonos usen el mismo sistema de coordenadas."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#métodos-de-puntos",
+    "href": "referencia/analisis-espacial.html#métodos-de-puntos",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Métodos de puntos",
+    "text": "Métodos de puntos\nPregunta: ¿los casos se agrupan en el espacio y en el tiempo a una escala menor que el distrito?\nDatos: coordenadas de cada caso y fecha de inicio.\nMétodos: densidad kernel, función K de Ripley y prueba de Knox para interacción espacio-tiempo (Knox 1964). En R, los paquetes spatstat y surveillance los implementan.\nCuidado: NotiSP no trae coordenadas. Geocodificar direcciones exige proteger la confidencialidad: no publiquen puntos individuales y agreguen antes de mostrar."
+  },
+  {
+    "objectID": "referencia/analisis-espacial.html#referencias",
+    "href": "referencia/analisis-espacial.html#referencias",
+    "title": "Análisis espacial: fichas por método",
+    "section": "Referencias",
+    "text": "Referencias\n\n\nAnselin, Luc. 1995. «Local indicators of spatial association—LISA». Geographical Analysis 27 (2): 93-115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x.\n\n\nBesag, Julian, Jeremy York, y Annie Mollié. 1991. «Bayesian image restoration, with two applications in spatial statistics». Annals of the Institute of Statistical Mathematics 43 (1): 1-20. https://doi.org/10.1007/BF00116466.\n\n\nClayton, David, y John Kaldor. 1987. «Empirical Bayes estimates of age-standardized relative risks for use in disease mapping». Biometrics 43 (3): 671-81.\n\n\nFotheringham, A. Stewart, Chris Brunsdon, y Martin Charlton. 2002. Geographically weighted regression: the analysis of spatially varying relationships. Wiley.\n\n\nKnox, E. G. 1964. «The detection of space-time interactions». Journal of the Royal Statistical Society. Series C (Applied Statistics) 13 (1): 25-30. https://doi.org/10.2307/2985220.\n\n\nKulldorff, Martin. 1997. «A spatial scan statistic». Communications in Statistics - Theory and Methods 26 (6): 1481-96. https://doi.org/10.1080/03610929708831995.\n\n\nLuo, Wei, y Fahui Wang. 2003. «Measures of spatial accessibility to health care in a GIS environment: synthesis and a case study in the Chicago region». Environment and Planning B: Planning and Design 30 (6): 865-84. https://doi.org/10.1068/b29120.\n\n\nMarshall, Roger J. 1991. «Mapping disease and mortality rates using empirical Bayes estimators». Journal of the Royal Statistical Society. Series C (Applied Statistics) 40 (2): 283-94. https://doi.org/10.2307/2347593.\n\n\nMoraga, Paula. 2023. Spatial Statistics for Data Science: Theory and Practice with R. CRC Press.\n\n\nMoran, P. A. P. 1950. «Notes on continuous stochastic phenomena». Biometrika 37 (1/2): 17-23. https://doi.org/10.2307/2332142.\n\n\nOrd, J. Keith, y Arthur Getis. 1995. «Local spatial autocorrelation statistics: distributional issues and an application». Geographical Analysis 27 (4): 286-306. https://doi.org/10.1111/j.1538-4632.1995.tb00912.x.\n\n\nRiebler, Andrea, Sigrunn H. Sørbye, Daniel Simpson, y Håvard Rue. 2016. «An intuitive Bayesian spatial model for disease mapping that accounts for scaling». Statistical Methods in Medical Research 25 (4): 1145-65. https://doi.org/10.1177/0962280216660421.\n\n\nRobinson, W. S. 1950. «Ecological correlations and the behavior of individuals». American Sociological Review 15 (3): 351-57. https://doi.org/10.2307/2087176.\n\n\nWeiss, D. J., A. Nelson, C. A. Vargas-Ruiz, et al. 2020. «Global maps of travel time to healthcare facilities». Nature Medicine 26: 1835-38. https://doi.org/10.1038/s41591-020-1059-1."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html",
+    "href": "sesiones/s04-territorial/practica.html",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "",
+    "text": "La DIRESA Piura prepara la temporada de dengue de 2024. Tiene brigadas de control vectorial para 10 de sus 65 distritos y pide una lista priorizada:\n\n¿A qué distritos deberían ir las brigadas primero y por qué?\n\nLa práctica dura unos 40 minutos. Después, cada equipo aplica a su evento un método del menú de análisis espaciales."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#pregunta",
+    "href": "sesiones/s04-territorial/practica.html#pregunta",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "",
+    "text": "La DIRESA Piura prepara la temporada de dengue de 2024. Tiene brigadas de control vectorial para 10 de sus 65 distritos y pide una lista priorizada:\n\n¿A qué distritos deberían ir las brigadas primero y por qué?\n\nLa práctica dura unos 40 minutos. Después, cada equipo aplica a su evento un método del menú de análisis espaciales."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#objetivos",
+    "href": "sesiones/s04-territorial/practica.html#objetivos",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Objetivos",
+    "text": "Objetivos\n\nUnir casos, población y polígonos distritales, y verificar la unión.\nCalcular tasas, casos esperados y razones estandarizadas, y suavizar las tasas inestables.\nConstruir un índice de priorización con pesos explícitos y medir cuánto depende de esos pesos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#datos",
+    "href": "sesiones/s04-territorial/practica.html#datos",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Datos",
+    "text": "Datos\n\n\n\n\n\n\n\nArchivo\nContenido\n\n\n\n\ndatos/procesados/dengue_piura_semanal.csv\nCasos de dengue de Piura por año, semana y distrito (NotiSP), agregados\n\n\ndatos/procesados/poblacion_distrital.csv\nPoblación estimada por distrito y año, 2014–2026 (MINSA), todo el país\n\n\ndatos/referencia/distritos_piura.gpkg\nLímites de los 65 distritos de Piura (MINSA-CDC), WGS84\n\n\ndatos/simulados/vulnerabilidad_simulada.csv\nPobreza, acceso a agua, horas al hospital y establecimientos por distrito. Datos simulados\n\n\n\nLos indicadores de vulnerabilidad son simulados. Sirven para practicar el método; los resultados del índice no describen la situación real de Piura.\n\n\n\n\n\n\nNotaPaquetes\n\n\n\nAdemás de los de sesiones anteriores, esta práctica usa sf. Los complementos opcionales usan spdep y SpatialEpi. Si faltan, ejecuten source(\"R/instalar_paquetes.R\")."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#unir-casos-población-y-polígonos",
+    "href": "sesiones/s04-territorial/practica.html#unir-casos-población-y-polígonos",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "1. Unir casos, población y polígonos",
+    "text": "1. Unir casos, población y polígonos\n\nif (.Platform$OS.type == \"windows\") {\n  invisible(Sys.setlocale(\"LC_CTYPE\", \".UTF-8\"))\n}\n\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(sf)\n\ndir_datos &lt;- if (dir.exists(\"datos\")) \"datos\" else file.path(\"..\", \"..\", \"datos\")\n\ndengue &lt;- read_csv(file.path(dir_datos, \"procesados\", \"dengue_piura_semanal.csv\"),\n                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)\npob &lt;- read_csv(file.path(dir_datos, \"procesados\", \"poblacion_distrital.csv\"),\n                col_types = cols(ubigeo = col_character()), show_col_types = FALSE)\nvuln &lt;- read_csv(file.path(dir_datos, \"simulados\", \"vulnerabilidad_simulada.csv\"),\n                 col_types = cols(ubigeo = col_character()), show_col_types = FALSE)\nmapa &lt;- st_read(file.path(dir_datos, \"referencia\", \"distritos_piura.gpkg\"), quiet = TRUE)\n\nnrow(mapa)\n\n[1] 65\n\nn_distinct(dengue$ubigeo)\n\n[1] 62\n\n\nEl mapa tiene 65 distritos y la base de dengue menos. Antes de unir, veamos cuáles faltan.\n\nmapa |&gt;\n  st_drop_geometry() |&gt;\n  filter(!ubigeo %in% dengue$ubigeo) |&gt;\n  select(ubigeo, provincia, distrito)\n\n\n  \n\n\n\nPregunta 1. ¿Estos distritos no tuvieron casos o no tienen información? ¿Qué características comparten que ayuden a decidirlo?\n\nRespuesta:\n\nAhora sumamos los casos de 2019–2023 y la población de esos cinco años (persona-años). Partimos del mapa para que ningún distrito se pierda.\n\nanos &lt;- 2019:2023\n\ncasos &lt;- dengue |&gt;\n  filter(ano %in% anos) |&gt;\n  group_by(ubigeo) |&gt;\n  summarise(casos = sum(casos), .groups = \"drop\")\n\npersona_anos &lt;- pob |&gt;\n  filter(ano %in% anos) |&gt;\n  group_by(ubigeo) |&gt;\n  summarise(py = sum(poblacion), .groups = \"drop\")\n\npiura &lt;- mapa |&gt;\n  left_join(persona_anos, by = \"ubigeo\") |&gt;\n  left_join(casos, by = \"ubigeo\") |&gt;\n  mutate(casos = coalesce(casos, 0))   # sin registro = cero casos (ver pregunta 1)\n\n# Verificaciones: ningún distrito sin población y el total de casos se conserva\nsum(is.na(piura$py))\n\n[1] 0\n\nsum(piura$casos) == sum(casos$casos)\n\n[1] TRUE"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#tasas-casos-esperados-y-riesgo-relativo",
+    "href": "sesiones/s04-territorial/practica.html#tasas-casos-esperados-y-riesgo-relativo",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "2. Tasas, casos esperados y riesgo relativo",
+    "text": "2. Tasas, casos esperados y riesgo relativo\n\ntasa_global &lt;- sum(piura$casos) / sum(piura$py)\n\npiura &lt;- piura |&gt;\n  mutate(\n    tasa = casos / py * 1e5,         # por 100 000 persona-años\n    esperados = py * tasa_global,    # casos con la tasa de todo Piura\n    rr = casos / esperados           # razón estandarizada\n  )\n\ntasa_global * 1e5\n\n[1] 932.5428\n\n\n\nggplot(piura) +\n  geom_sf(aes(fill = tasa), colour = \"white\", linewidth = 0.15) +\n  scale_fill_distiller(palette = \"OrRd\", direction = 1, name = \"Tasa por\\n100 000\") +\n  labs(title = \"Dengue, Piura 2019–2023\",\n       caption = \"Fuentes: NotiSP, MINSA y MINSA-CDC.\") +\n  theme_void()\n\n\n\n\n\n\n\n\n\npiura |&gt;\n  st_drop_geometry() |&gt;\n  mutate(puesto_casos = rank(-casos, ties.method = \"min\"),\n         puesto_tasa = rank(-tasa, ties.method = \"min\")) |&gt;\n  filter(puesto_casos &lt;= 10 | puesto_tasa &lt;= 10) |&gt;\n  select(distrito, provincia, casos, tasa, rr, puesto_casos, puesto_tasa) |&gt;\n  arrange(puesto_tasa)\n\n\n  \n\n\n\nPregunta 2. Si la DIRESA usara solo los casos, ¿qué distritos quedarían fuera del top 10 de la tasa? ¿Qué argumento daría a favor de cada criterio una brigada que trabaja casa por casa?\n\nRespuesta:"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#suavizar-las-tasas-inestables",
+    "href": "sesiones/s04-territorial/practica.html#suavizar-las-tasas-inestables",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "3. Suavizar las tasas inestables",
+    "text": "3. Suavizar las tasas inestables\nEscribimos el estimador bayesiano empírico de Marshall (1991). Acerca cada tasa a la tasa global según cuánta población tiene el distrito.\n\ntasa_eb &lt;- function(casos, py) {\n  r &lt;- sum(casos) / sum(py)                 # tasa global\n  ti &lt;- casos / py                          # tasas crudas\n  s2 &lt;- sum(py * (ti - r)^2) / sum(py)      # varianza ponderada observada\n  A &lt;- max(s2 - r / mean(py), 0)            # varianza \"real\" entre distritos\n  w &lt;- A / (A + r / py)                     # peso de la tasa propia\n  w * ti + (1 - w) * r\n}\n\npiura &lt;- piura |&gt; mutate(tasa_eb = tasa_eb(casos, py) * 1e5)\n\ncor(piura$tasa, piura$tasa_eb)\n\n[1] 0.9999842\n\n\nCon cinco años de datos, la tasa suavizada casi no cambia. Repitamos el cálculo solo para 2019, un año con muy pocos casos.\n\np2019 &lt;- mapa |&gt;\n  st_drop_geometry() |&gt;\n  left_join(filter(pob, ano == 2019) |&gt; select(ubigeo, py = poblacion), by = \"ubigeo\") |&gt;\n  left_join(dengue |&gt; filter(ano == 2019) |&gt; count(ubigeo, wt = casos, name = \"casos\"),\n            by = \"ubigeo\") |&gt;\n  mutate(casos = coalesce(casos, 0),\n         tasa = casos / py * 1e5,\n         tasa_eb = tasa_eb(casos, py) * 1e5)\n\np2019 |&gt;\n  filter(casos &gt; 0) |&gt;\n  ggplot(aes(y = reorder(distrito, tasa))) +\n  geom_segment(aes(x = tasa, xend = tasa_eb, yend = reorder(distrito, tasa)), colour = \"grey60\") +\n  geom_point(aes(x = tasa), colour = \"grey40\", size = 2.5) +\n  geom_point(aes(x = tasa_eb), colour = \"#b2182b\", size = 2.5) +\n  labs(x = \"Tasa por 100 000 (gris: cruda; rojo: suavizada)\", y = NULL,\n       title = \"Dengue 2019: distritos con al menos un caso\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nPregunta 3. ¿Qué distrito cambia más al suavizar y por qué? ¿En qué evento de su proyecto el suavizamiento cambiaría el ranking?\n\nRespuesta:\n\nEjercicio 1. Hagan el mapa de tasa de 2019–2023 con cortes por quintiles y luego con cortes fijos de 0, 500, 1000, 2000 y 3500. Usen cut() y scale_fill_brewer(). ¿Qué mapa elegirían para la DIRESA y por qué?\n\n# Escriban aquí su código"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#índice-de-priorización",
+    "href": "sesiones/s04-territorial/practica.html#índice-de-priorización",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "4. Índice de priorización",
+    "text": "4. Índice de priorización\nNormalizamos cada criterio entre 0 y 1. En la capacidad invertimos la escala: más establecimientos significa menos prioridad.\n\nnorm01 &lt;- function(x) (x - min(x)) / (max(x) - min(x))\n\ncriterios &lt;- piura |&gt;\n  st_drop_geometry() |&gt;\n  left_join(vuln, by = \"ubigeo\") |&gt;\n  transmute(\n    ubigeo, distrito, provincia, casos,\n    carga = norm01(casos),\n    riesgo = norm01(tasa_eb),\n    pobreza = norm01(pobreza_pct),        # SIMULADO\n    agua = norm01(sin_agua_red_pct),      # SIMULADO\n    acceso = norm01(horas_hospital),      # SIMULADO\n    capacidad = 1 - norm01(eess_por_10mil) # SIMULADO\n  )\n\nnombres_criterios &lt;- c(\"carga\", \"riesgo\", \"pobreza\", \"agua\", \"acceso\", \"capacidad\")\n\npriorizar &lt;- function(pesos) {\n  stopifnot(length(pesos) == 6, abs(sum(pesos) - 1) &lt; 1e-8)\n  m &lt;- as.matrix(criterios[, nombres_criterios])\n  criterios |&gt;\n    mutate(puntaje = as.vector(m %*% pesos),\n           puesto = rank(-puntaje, ties.method = \"first\")) |&gt;\n    arrange(puesto)\n}\n\nEscriban los pesos que definió su sala en el ejercicio de la clase. El orden es carga, riesgo, pobreza, agua, acceso y capacidad.\n\npesos_sala &lt;- c(carga = 0.25, riesgo = 0.25, pobreza = 0.125,\n                agua = 0.125, acceso = 0.125, capacidad = 0.125)   # reemplacen\n\nranking &lt;- priorizar(pesos_sala)\nranking |&gt; select(puesto, distrito, provincia, casos, puntaje) |&gt; head(10)\n\n\n  \n\n\n\n\nmapa |&gt;\n  left_join(select(ranking, ubigeo, puesto), by = \"ubigeo\") |&gt;\n  ggplot() +\n  geom_sf(aes(fill = puesto &lt;= 10), colour = \"white\", linewidth = 0.15) +\n  scale_fill_manual(values = c(`TRUE` = \"#d7301f\", `FALSE` = \"grey85\"),\n                    labels = c(`TRUE` = \"Top 10\", `FALSE` = \"Resto\"), name = NULL) +\n  labs(caption = \"Ilustrativo: vulnerabilidad, acceso y capacidad son datos simulados.\") +\n  theme_void()\n\n\n\n\n\n\n\n\nPregunta 4. ¿Aparece en su top 10 algún distrito con muy pocos casos de dengue? ¿Qué criterio lo llevó allí? ¿Tiene sentido enviarle una brigada de control vectorial?\n\nRespuesta:\n\nEjercicio 2. Modifiquen el índice para que un distrito solo pueda entrar al ranking si su razón estandarizada suavizada es mayor que 1 (filtro previo). Comparen el nuevo top 10 con el anterior.\n\n# Escriban aquí su código"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#cuánto-depende-el-resultado-de-los-pesos",
+    "href": "sesiones/s04-territorial/practica.html#cuánto-depende-el-resultado-de-los-pesos",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "5. ¿Cuánto depende el resultado de los pesos?",
+    "text": "5. ¿Cuánto depende el resultado de los pesos?\nSimulamos 5000 conjuntos de pesos al azar con una distribución de Dirichlet uniforme y contamos cuántas veces cada distrito entra al top 10.\n\nset.seed(2024)\nS &lt;- 5000\nW &lt;- matrix(rgamma(S * 6, shape = 1), ncol = 6)\nW &lt;- W / rowSums(W)                       # cada fila suma 1\n\nm &lt;- as.matrix(criterios[, nombres_criterios])\npuntajes &lt;- m %*% t(W)                    # 65 distritos × 5000 simulaciones\nen_top10 &lt;- apply(puntajes, 2, function(p) rank(-p, ties.method = \"first\") &lt;= 10)\n\nrobustez &lt;- criterios |&gt;\n  transmute(distrito, provincia, casos, prop_top10 = rowMeans(en_top10)) |&gt;\n  arrange(desc(prop_top10))\n\nrobustez |&gt;\n  slice_head(n = 20) |&gt;\n  ggplot(aes(prop_top10, reorder(distrito, prop_top10))) +\n  geom_col(fill = \"#fc8d59\") +\n  geom_vline(xintercept = 0.8, linetype = 2) +\n  scale_x_continuous(labels = scales::label_percent(), limits = c(0, 1)) +\n  labs(x = \"Proporción de simulaciones en el top 10\", y = NULL) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nPregunta 5. ¿Cuántos distritos de su top 10 están en el top 10 en más del 80 % de las simulaciones? Para los demás, ¿qué tendría que valorar el decisor para incluirlos?\n\nRespuesta:"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#para-entregar",
+    "href": "sesiones/s04-territorial/practica.html#para-entregar",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Para entregar",
+    "text": "Para entregar\nUna lista de 10 distritos con tres líneas de justificación: qué criterios y pesos usaron y por qué, qué distritos son prioridad con casi cualquier ponderación, y cuál es la principal limitación de su lista. Se evalúa la coherencia entre la pregunta (brigadas de control vectorial) y las decisiones, no que la lista coincida con la de otros equipos."
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#complemento-opcional-conglomerados-locales-lisa",
+    "href": "sesiones/s04-territorial/practica.html#complemento-opcional-conglomerados-locales-lisa",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Complemento opcional: conglomerados locales (LISA)",
+    "text": "Complemento opcional: conglomerados locales (LISA)\n\nlibrary(spdep)\n\nvecinos &lt;- poly2nb(piura, queen = TRUE)       # comparten al menos un punto del límite\npesos_esp &lt;- nb2listw(vecinos, style = \"W\")   # pesos estandarizados por fila\n\ny &lt;- log(piura$tasa_eb)\nset.seed(2023)\nmoran.mc(y, pesos_esp, nsim = 999)\n\n\n    Monte-Carlo simulation of Moran I\n\ndata:  y \nweights: pesos_esp  \nnumber of simulations + 1: 1000 \n\nstatistic = 0.68977, observed rank = 1000, p-value = 0.001\nalternative hypothesis: greater\n\nlisa &lt;- localmoran_perm(y, pesos_esp, nsim = 999)\npiura$lisa &lt;- ifelse(lisa[, \"Pr(z != E(Ii)) Sim\"] &lt; 0.05,\n                     as.character(attr(lisa, \"quadr\")$mean), \"No significativo\")\n\nggplot(piura) +\n  geom_sf(aes(fill = lisa), colour = \"white\", linewidth = 0.15) +\n  scale_fill_manual(values = c(\"High-High\" = \"#b2182b\", \"Low-Low\" = \"#2166ac\",\n                               \"High-Low\" = \"#f4a582\", \"Low-High\" = \"#92c5de\",\n                               \"No significativo\" = \"grey88\"), name = NULL) +\n  theme_void()\n\n\n\n\n\n\n\n\nPregunta 6. ¿Coinciden los distritos Alto-Alto con su top 10? Si no coinciden, ¿cuál de los dos resultados le presentarían a la DIRESA?\n\nRespuesta:"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#complemento-opcional-estadístico-de-barrido-de-kulldorff",
+    "href": "sesiones/s04-territorial/practica.html#complemento-opcional-estadístico-de-barrido-de-kulldorff",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Complemento opcional: estadístico de barrido de Kulldorff",
+    "text": "Complemento opcional: estadístico de barrido de Kulldorff\n\nlibrary(SpatialEpi)\n\n# Centroides en kilómetros (UTM zona 17 S)\ncentroides &lt;- st_coordinates(st_centroid(st_geometry(st_transform(piura, 32717)))) / 1000\n\nset.seed(2023)\nbarrido &lt;- kulldorff(centroides, piura$casos, piura$py,\n                     expected.cases = piura$esperados,\n                     pop.upper.bound = 0.2,   # círculos de hasta 20 % de la población\n                     n.simulations = 999, alpha.level = 0.05, plot = FALSE)\n\npiura$distrito[barrido$most.likely.cluster$location.IDs.included]\n\n[1] \"CASTILLA\" \"PIURA\"   \n\nbarrido$most.likely.cluster$SMR\n\n[1] 1.60985\n\nlength(barrido$secondary.clusters)\n\n[1] 12"
+  },
+  {
+    "objectID": "sesiones/s04-territorial/practica.html#limitaciones",
+    "href": "sesiones/s04-territorial/practica.html#limitaciones",
+    "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
+    "section": "Limitaciones",
+    "text": "Limitaciones\n\nLos casos se asignan al distrito de residencia, que puede no ser el lugar de infección.\nLa población tiene un salto entre 2019 y 2020 por un cambio en la base de estimación. Las tasas de 2019 quedan algo infladas frente a las de los años siguientes.\nLos criterios de vulnerabilidad, acceso y capacidad son simulados. Con datos reales, el top 10 puede cambiar por completo.\nLa carga de 2019–2023 está dominada por la epidemia de 2023. Que un distrito tuviera muchos casos en el pasado no garantiza que los tenga en 2024; en la S5 veremos cómo anticiparlo.\nEl índice aditivo permite que un criterio compense a otro. Revisen siempre los distritos que entran al top 10 sin transmisión."
   }
 ]

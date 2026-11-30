@@ -8,6 +8,8 @@ paquetes <- c(
   "lubridate",   # fechas y semanas epidemiológicas
   "janitor",     # limpieza de nombres y tablas de frecuencia
   "sf",          # datos espaciales (S4)
+  "spdep",       # vecindad, Moran y LISA (S4)
+  "SpatialEpi",  # estadístico de barrido de Kulldorff (S4)
   "surveillance",# detección de brotes (S3)
   "MASS",        # regresión binomial negativa (S5)
   "knitr",       # renderizado de Quarto

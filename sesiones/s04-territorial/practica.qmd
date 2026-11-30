@@ -1,0 +1,379 @@
+---
+title: "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?"
+subtitle: "Sesión 4 · Taller"
+lang: es
+format:
+  html:
+    toc: true
+    df-print: paged
+execute:
+  warning: false
+  message: false
+---
+
+## Pregunta
+
+La DIRESA Piura prepara la temporada de dengue de 2024. Tiene brigadas de control vectorial para 10 de sus 65 distritos y pide una lista priorizada:
+
+> ¿A qué distritos deberían ir las brigadas primero y por qué?
+
+La práctica dura unos 40 minutos. Después, cada equipo aplica a su evento un método del [menú de análisis espaciales](../../referencia/analisis-espacial.qmd).
+
+## Objetivos
+
+- Unir casos, población y polígonos distritales, y verificar la unión.
+- Calcular tasas, casos esperados y razones estandarizadas, y suavizar las tasas inestables.
+- Construir un índice de priorización con pesos explícitos y medir cuánto depende de esos pesos.
+
+## Datos
+
+| Archivo | Contenido |
+|---|---|
+| `datos/procesados/dengue_piura_semanal.csv` | Casos de dengue de Piura por año, semana y distrito (NotiSP), agregados |
+| `datos/procesados/poblacion_distrital.csv` | Población estimada por distrito y año, 2014–2026 (MINSA), todo el país |
+| `datos/referencia/distritos_piura.gpkg` | Límites de los 65 distritos de Piura (MINSA-CDC), WGS84 |
+| `datos/simulados/vulnerabilidad_simulada.csv` | Pobreza, acceso a agua, horas al hospital y establecimientos por distrito. **Datos simulados** |
+
+Los indicadores de vulnerabilidad son simulados. Sirven para practicar el método; los resultados del índice no describen la situación real de Piura.
+
+::: {.callout-note}
+## Paquetes
+Además de los de sesiones anteriores, esta práctica usa `sf`. Los complementos opcionales usan `spdep` y `SpatialEpi`. Si faltan, ejecuten `source("R/instalar_paquetes.R")`.
+:::
+
+## 1. Unir casos, población y polígonos
+
+```{r}
+#| label: preparar
+if (.Platform$OS.type == "windows") {
+  invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
+}
+
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(sf)
+
+dir_datos <- if (dir.exists("datos")) "datos" else file.path("..", "..", "datos")
+
+dengue <- read_csv(file.path(dir_datos, "procesados", "dengue_piura_semanal.csv"),
+                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+pob <- read_csv(file.path(dir_datos, "procesados", "poblacion_distrital.csv"),
+                col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+vuln <- read_csv(file.path(dir_datos, "simulados", "vulnerabilidad_simulada.csv"),
+                 col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+mapa <- st_read(file.path(dir_datos, "referencia", "distritos_piura.gpkg"), quiet = TRUE)
+
+nrow(mapa)
+n_distinct(dengue$ubigeo)
+```
+
+El mapa tiene 65 distritos y la base de dengue menos. Antes de unir, veamos cuáles faltan.
+
+```{r}
+#| label: faltantes
+mapa |>
+  st_drop_geometry() |>
+  filter(!ubigeo %in% dengue$ubigeo) |>
+  select(ubigeo, provincia, distrito)
+```
+
+**Pregunta 1.** ¿Estos distritos no tuvieron casos o no tienen información? ¿Qué características comparten que ayuden a decidirlo?
+
+> Respuesta:
+
+Ahora sumamos los casos de 2019–2023 y la población de esos cinco años (persona-años). Partimos del mapa para que ningún distrito se pierda.
+
+```{r}
+#| label: unir
+anos <- 2019:2023
+
+casos <- dengue |>
+  filter(ano %in% anos) |>
+  group_by(ubigeo) |>
+  summarise(casos = sum(casos), .groups = "drop")
+
+persona_anos <- pob |>
+  filter(ano %in% anos) |>
+  group_by(ubigeo) |>
+  summarise(py = sum(poblacion), .groups = "drop")
+
+piura <- mapa |>
+  left_join(persona_anos, by = "ubigeo") |>
+  left_join(casos, by = "ubigeo") |>
+  mutate(casos = coalesce(casos, 0))   # sin registro = cero casos (ver pregunta 1)
+
+# Verificaciones: ningún distrito sin población y el total de casos se conserva
+sum(is.na(piura$py))
+sum(piura$casos) == sum(casos$casos)
+```
+
+## 2. Tasas, casos esperados y riesgo relativo
+
+```{r}
+#| label: tasas
+tasa_global <- sum(piura$casos) / sum(piura$py)
+
+piura <- piura |>
+  mutate(
+    tasa = casos / py * 1e5,         # por 100 000 persona-años
+    esperados = py * tasa_global,    # casos con la tasa de todo Piura
+    rr = casos / esperados           # razón estandarizada
+  )
+
+tasa_global * 1e5
+```
+
+```{r}
+#| label: mapa-tasa
+#| fig-width: 7
+#| fig-height: 6
+ggplot(piura) +
+  geom_sf(aes(fill = tasa), colour = "white", linewidth = 0.15) +
+  scale_fill_distiller(palette = "OrRd", direction = 1, name = "Tasa por\n100 000") +
+  labs(title = "Dengue, Piura 2019–2023",
+       caption = "Fuentes: NotiSP, MINSA y MINSA-CDC.") +
+  theme_void()
+```
+
+```{r}
+#| label: top-casos-tasa
+piura |>
+  st_drop_geometry() |>
+  mutate(puesto_casos = rank(-casos, ties.method = "min"),
+         puesto_tasa = rank(-tasa, ties.method = "min")) |>
+  filter(puesto_casos <= 10 | puesto_tasa <= 10) |>
+  select(distrito, provincia, casos, tasa, rr, puesto_casos, puesto_tasa) |>
+  arrange(puesto_tasa)
+```
+
+**Pregunta 2.** Si la DIRESA usara solo los casos, ¿qué distritos quedarían fuera del top 10 de la tasa? ¿Qué argumento daría a favor de cada criterio una brigada que trabaja casa por casa?
+
+> Respuesta:
+
+## 3. Suavizar las tasas inestables
+
+Escribimos el estimador bayesiano empírico de Marshall (1991). Acerca cada tasa a la tasa global según cuánta población tiene el distrito.
+
+```{r}
+#| label: funcion-eb
+tasa_eb <- function(casos, py) {
+  r <- sum(casos) / sum(py)                 # tasa global
+  ti <- casos / py                          # tasas crudas
+  s2 <- sum(py * (ti - r)^2) / sum(py)      # varianza ponderada observada
+  A <- max(s2 - r / mean(py), 0)            # varianza "real" entre distritos
+  w <- A / (A + r / py)                     # peso de la tasa propia
+  w * ti + (1 - w) * r
+}
+
+piura <- piura |> mutate(tasa_eb = tasa_eb(casos, py) * 1e5)
+
+cor(piura$tasa, piura$tasa_eb)
+```
+
+Con cinco años de datos, la tasa suavizada casi no cambia. Repitamos el cálculo solo para 2019, un año con muy pocos casos.
+
+```{r}
+#| label: eb-2019
+#| fig-width: 7
+#| fig-height: 4.5
+p2019 <- mapa |>
+  st_drop_geometry() |>
+  left_join(filter(pob, ano == 2019) |> select(ubigeo, py = poblacion), by = "ubigeo") |>
+  left_join(dengue |> filter(ano == 2019) |> count(ubigeo, wt = casos, name = "casos"),
+            by = "ubigeo") |>
+  mutate(casos = coalesce(casos, 0),
+         tasa = casos / py * 1e5,
+         tasa_eb = tasa_eb(casos, py) * 1e5)
+
+p2019 |>
+  filter(casos > 0) |>
+  ggplot(aes(y = reorder(distrito, tasa))) +
+  geom_segment(aes(x = tasa, xend = tasa_eb, yend = reorder(distrito, tasa)), colour = "grey60") +
+  geom_point(aes(x = tasa), colour = "grey40", size = 2.5) +
+  geom_point(aes(x = tasa_eb), colour = "#b2182b", size = 2.5) +
+  labs(x = "Tasa por 100 000 (gris: cruda; rojo: suavizada)", y = NULL,
+       title = "Dengue 2019: distritos con al menos un caso") +
+  theme_minimal()
+```
+
+**Pregunta 3.** ¿Qué distrito cambia más al suavizar y por qué? ¿En qué evento de su proyecto el suavizamiento cambiaría el ranking?
+
+> Respuesta:
+
+**Ejercicio 1.** Hagan el mapa de `tasa` de 2019–2023 con cortes por quintiles y luego con cortes fijos de 0, 500, 1000, 2000 y 3500. Usen `cut()` y `scale_fill_brewer()`. ¿Qué mapa elegirían para la DIRESA y por qué?
+
+```{r}
+#| label: ejercicio-1
+# Escriban aquí su código
+
+```
+
+## 4. Índice de priorización
+
+Normalizamos cada criterio entre 0 y 1. En la capacidad invertimos la escala: más establecimientos significa menos prioridad.
+
+```{r}
+#| label: criterios
+norm01 <- function(x) (x - min(x)) / (max(x) - min(x))
+
+criterios <- piura |>
+  st_drop_geometry() |>
+  left_join(vuln, by = "ubigeo") |>
+  transmute(
+    ubigeo, distrito, provincia, casos,
+    carga = norm01(casos),
+    riesgo = norm01(tasa_eb),
+    pobreza = norm01(pobreza_pct),        # SIMULADO
+    agua = norm01(sin_agua_red_pct),      # SIMULADO
+    acceso = norm01(horas_hospital),      # SIMULADO
+    capacidad = 1 - norm01(eess_por_10mil) # SIMULADO
+  )
+
+nombres_criterios <- c("carga", "riesgo", "pobreza", "agua", "acceso", "capacidad")
+
+priorizar <- function(pesos) {
+  stopifnot(length(pesos) == 6, abs(sum(pesos) - 1) < 1e-8)
+  m <- as.matrix(criterios[, nombres_criterios])
+  criterios |>
+    mutate(puntaje = as.vector(m %*% pesos),
+           puesto = rank(-puntaje, ties.method = "first")) |>
+    arrange(puesto)
+}
+```
+
+Escriban los pesos que definió su sala en el ejercicio de la clase. El orden es carga, riesgo, pobreza, agua, acceso y capacidad.
+
+```{r}
+#| label: pesos-sala
+pesos_sala <- c(carga = 0.25, riesgo = 0.25, pobreza = 0.125,
+                agua = 0.125, acceso = 0.125, capacidad = 0.125)   # reemplacen
+
+ranking <- priorizar(pesos_sala)
+ranking |> select(puesto, distrito, provincia, casos, puntaje) |> head(10)
+```
+
+```{r}
+#| label: mapa-prioridad
+#| fig-width: 7
+#| fig-height: 6
+mapa |>
+  left_join(select(ranking, ubigeo, puesto), by = "ubigeo") |>
+  ggplot() +
+  geom_sf(aes(fill = puesto <= 10), colour = "white", linewidth = 0.15) +
+  scale_fill_manual(values = c(`TRUE` = "#d7301f", `FALSE` = "grey85"),
+                    labels = c(`TRUE` = "Top 10", `FALSE` = "Resto"), name = NULL) +
+  labs(caption = "Ilustrativo: vulnerabilidad, acceso y capacidad son datos simulados.") +
+  theme_void()
+```
+
+**Pregunta 4.** ¿Aparece en su top 10 algún distrito con muy pocos casos de dengue? ¿Qué criterio lo llevó allí? ¿Tiene sentido enviarle una brigada de control vectorial?
+
+> Respuesta:
+
+**Ejercicio 2.** Modifiquen el índice para que un distrito solo pueda entrar al ranking si su razón estandarizada suavizada es mayor que 1 (filtro previo). Comparen el nuevo top 10 con el anterior.
+
+```{r}
+#| label: ejercicio-2
+# Escriban aquí su código
+
+```
+
+## 5. ¿Cuánto depende el resultado de los pesos?
+
+Simulamos 5000 conjuntos de pesos al azar con una distribución de Dirichlet uniforme y contamos cuántas veces cada distrito entra al top 10.
+
+```{r}
+#| label: sensibilidad
+#| fig-width: 7
+#| fig-height: 5.5
+set.seed(2024)
+S <- 5000
+W <- matrix(rgamma(S * 6, shape = 1), ncol = 6)
+W <- W / rowSums(W)                       # cada fila suma 1
+
+m <- as.matrix(criterios[, nombres_criterios])
+puntajes <- m %*% t(W)                    # 65 distritos × 5000 simulaciones
+en_top10 <- apply(puntajes, 2, function(p) rank(-p, ties.method = "first") <= 10)
+
+robustez <- criterios |>
+  transmute(distrito, provincia, casos, prop_top10 = rowMeans(en_top10)) |>
+  arrange(desc(prop_top10))
+
+robustez |>
+  slice_head(n = 20) |>
+  ggplot(aes(prop_top10, reorder(distrito, prop_top10))) +
+  geom_col(fill = "#fc8d59") +
+  geom_vline(xintercept = 0.8, linetype = 2) +
+  scale_x_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  labs(x = "Proporción de simulaciones en el top 10", y = NULL) +
+  theme_minimal()
+```
+
+**Pregunta 5.** ¿Cuántos distritos de su top 10 están en el top 10 en más del 80 % de las simulaciones? Para los demás, ¿qué tendría que valorar el decisor para incluirlos?
+
+> Respuesta:
+
+## Para entregar
+
+Una lista de 10 distritos con tres líneas de justificación: qué criterios y pesos usaron y por qué, qué distritos son prioridad con casi cualquier ponderación, y cuál es la principal limitación de su lista. Se evalúa la coherencia entre la pregunta (brigadas de control vectorial) y las decisiones, no que la lista coincida con la de otros equipos.
+
+## Complemento opcional: conglomerados locales (LISA)
+
+```{r}
+#| label: lisa
+#| fig-width: 7
+#| fig-height: 6
+library(spdep)
+
+vecinos <- poly2nb(piura, queen = TRUE)       # comparten al menos un punto del límite
+pesos_esp <- nb2listw(vecinos, style = "W")   # pesos estandarizados por fila
+
+y <- log(piura$tasa_eb)
+set.seed(2023)
+moran.mc(y, pesos_esp, nsim = 999)
+
+lisa <- localmoran_perm(y, pesos_esp, nsim = 999)
+piura$lisa <- ifelse(lisa[, "Pr(z != E(Ii)) Sim"] < 0.05,
+                     as.character(attr(lisa, "quadr")$mean), "No significativo")
+
+ggplot(piura) +
+  geom_sf(aes(fill = lisa), colour = "white", linewidth = 0.15) +
+  scale_fill_manual(values = c("High-High" = "#b2182b", "Low-Low" = "#2166ac",
+                               "High-Low" = "#f4a582", "Low-High" = "#92c5de",
+                               "No significativo" = "grey88"), name = NULL) +
+  theme_void()
+```
+
+**Pregunta 6.** ¿Coinciden los distritos Alto-Alto con su top 10? Si no coinciden, ¿cuál de los dos resultados le presentarían a la DIRESA?
+
+> Respuesta:
+
+## Complemento opcional: estadístico de barrido de Kulldorff
+
+```{r}
+#| label: scan
+library(SpatialEpi)
+
+# Centroides en kilómetros (UTM zona 17 S)
+centroides <- st_coordinates(st_centroid(st_geometry(st_transform(piura, 32717)))) / 1000
+
+set.seed(2023)
+barrido <- kulldorff(centroides, piura$casos, piura$py,
+                     expected.cases = piura$esperados,
+                     pop.upper.bound = 0.2,   # círculos de hasta 20 % de la población
+                     n.simulations = 999, alpha.level = 0.05, plot = FALSE)
+
+piura$distrito[barrido$most.likely.cluster$location.IDs.included]
+barrido$most.likely.cluster$SMR
+length(barrido$secondary.clusters)
+```
+
+## Limitaciones
+
+- Los casos se asignan al distrito de residencia, que puede no ser el lugar de infección.
+- La población tiene un salto entre 2019 y 2020 por un cambio en la base de estimación. Las tasas de 2019 quedan algo infladas frente a las de los años siguientes.
+- Los criterios de vulnerabilidad, acceso y capacidad son simulados. Con datos reales, el top 10 puede cambiar por completo.
+- La carga de 2019–2023 está dominada por la epidemia de 2023. Que un distrito tuviera muchos casos en el pasado no garantiza que los tenga en 2024; en la S5 veremos cómo anticiparlo.
+- El índice aditivo permite que un criterio compense a otro. Revisen siempre los distritos que entran al top 10 sin transmisión.

@@ -57,6 +57,8 @@ website:
             text: Fuentes de datos
           - href: referencia/datos-simulados.qmd
             text: Datos simulados
+          - href: referencia/analisis-espacial.qmd
+            text: Análisis espacial
     right:
       - icon: github
         href: "https://github.com/kemava/inteligencia-sanitaria"

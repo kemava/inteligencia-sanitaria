@@ -1,0 +1,766 @@
+---
+title: "Análisis territorial y priorización"
+subtitle: "Inteligencia Sanitaria · Sesión 4"
+author: "Kevin Martel Vasquez"
+date: "2026-11-30"
+lang: es
+format:
+  revealjs:
+    slide-number: true
+    transition: none
+    width: 1280
+    height: 720
+    preview-links: auto
+    chalkboard: false
+    footer: "Inteligencia Sanitaria · DEAEA, FASPA-UPCH · S4"
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: ../../references.bib
+---
+
+```{r}
+#| label: datos
+if (.Platform$OS.type == "windows") {
+  invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
+}
+
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(sf)
+library(spdep)
+library(SpatialEpi)
+
+dir_datos <- if (dir.exists("datos")) "datos" else file.path("..", "..", "datos")
+
+dengue <- read_csv(file.path(dir_datos, "procesados", "dengue_piura_semanal.csv"),
+                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+pob <- read_csv(file.path(dir_datos, "procesados", "poblacion_distrital.csv"),
+                col_types = cols(ubigeo = col_character()), show_col_types = FALSE) |>
+  filter(substr(ubigeo, 1, 2) == "20")
+vuln <- read_csv(file.path(dir_datos, "simulados", "vulnerabilidad_simulada.csv"),
+                 col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+mapa <- st_read(file.path(dir_datos, "referencia", "distritos_piura.gpkg"), quiet = TRUE)
+
+# Nombres legibles; Salitral existe en Morropón y en Sullana
+titulo <- function(x) {
+  x <- strsplit(tolower(x), " ")
+  menores <- c("de", "la", "del", "los", "las", "y")
+  vapply(x, function(p) {
+    p <- ifelse(p %in% menores, p, paste0(toupper(substr(p, 1, 1)), substring(p, 2)))
+    p[1] <- paste0(toupper(substr(p[1], 1, 1)), substring(p[1], 2))
+    paste(p, collapse = " ")
+  }, character(1))
+}
+mapa <- mapa |>
+  mutate(nombre = titulo(distrito),
+         nombre = ifelse(duplicated(nombre) | duplicated(nombre, fromLast = TRUE),
+                         paste0(nombre, " (", titulo(provincia), ")"), nombre))
+
+# Suavizamiento bayesiano empírico global (método de momentos de Marshall)
+tasa_eb <- function(casos, py) {
+  r <- sum(casos) / sum(py)
+  ti <- casos / py
+  s2 <- sum(py * (ti - r)^2) / sum(py)
+  A <- max(s2 - r / mean(py), 0)
+  w <- A / (A + r / py)
+  w * ti + (1 - w) * r
+}
+
+# Indicadores por distrito para un periodo
+indicadores <- function(anos) {
+  casos <- dengue |> filter(ano %in% anos) |> group_by(ubigeo) |>
+    summarise(casos = sum(casos), .groups = "drop")
+  py <- pob |> filter(ano %in% anos) |> group_by(ubigeo) |>
+    summarise(py = sum(poblacion), .groups = "drop")
+  mapa |>
+    left_join(py, by = "ubigeo") |>
+    left_join(casos, by = "ubigeo") |>
+    mutate(casos = coalesce(casos, 0),
+           tasa = casos / py * 1e5,
+           E = py * sum(casos) / sum(py),
+           rr = casos / E,
+           tasa_eb = tasa_eb(casos, py) * 1e5,
+           rr_eb = tasa_eb / (sum(casos) / sum(py) * 1e5))
+}
+
+d <- indicadores(2019:2023)     # periodo de la decisión
+d19 <- indicadores(2019)        # año con pocos casos
+tasa_global <- sum(d$casos) / sum(d$py) * 1e5
+
+tema <- theme_minimal(base_size = 18) +
+  theme(panel.grid.minor = element_blank(),
+        plot.caption = element_text(size = 11, colour = "grey40"))
+tema_mapa <- theme_void(base_size = 16) +
+  theme(plot.caption = element_text(size = 11, colour = "grey40"),
+        legend.position = "right")
+fuente <- "Fuentes: NotiSP (casos confirmados y probables de dengue), MINSA (población) y MINSA-CDC (límites distritales)."
+num <- function(x, d = 0) format(round(x, d), big.mark = " ", decimal.mark = ",", nsmall = d)
+
+top10 <- function(df, var) {
+  df |> st_drop_geometry() |> arrange(desc({{ var }})) |> slice_head(n = 10)
+}
+```
+
+## Dónde quedamos
+
+En la S3 vimos que en 2023 hubo señal desde las primeras semanas del año, aunque la fecha dependía del método. También vimos que la última semana reportada siempre está incompleta.
+
+La S3 respondió **cuándo**. Hoy la pregunta es **dónde**.
+
+La S2 nos dejó la base para hacerlo: casos por distrito, ceros explícitos y una población para unir.
+
+## La pregunta de hoy
+
+> La DIRESA Piura prepara la temporada 2024. Solo puede enviar brigadas de control vectorial a **10 de sus 65 distritos**. ¿A cuáles debería ir primero?
+
+Para responder usaremos la carga de 2019 a 2023. Son `r num(sum(d$casos))` casos y `r num(sum(d$py))` persona-años.
+
+Antes de hacer mapas conviene pensar en dos cosas: qué criterio define la prioridad y quién tendría que defender esa decisión.
+
+# Casos, tasas y riesgo
+
+## Dos mapas del mismo periodo {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| label: mapa-casos
+#| fig-width: 6.2
+#| fig-height: 5
+ggplot(d) +
+  geom_sf(aes(fill = casos), colour = "white", linewidth = 0.15) +
+  scale_fill_distiller(palette = "Blues", direction = 1, trans = "sqrt",
+                       labels = scales::label_number(big.mark = " "), name = "Casos") +
+  labs(title = "Casos, 2019–2023") +
+  tema_mapa
+```
+:::
+::: {.column width="50%"}
+```{r}
+#| label: mapa-tasas
+#| fig-width: 6.2
+#| fig-height: 5
+ggplot(d) +
+  geom_sf(aes(fill = tasa), colour = "white", linewidth = 0.15) +
+  scale_fill_distiller(palette = "OrRd", direction = 1,
+                       labels = scales::label_number(big.mark = " "),
+                       name = "Por 100 000\npersona-años") +
+  labs(title = "Tasa, 2019–2023") +
+  tema_mapa
+```
+:::
+::::
+
+Los casos se concentran en la ciudad de Piura y en Sullana. Las tasas más altas están en el valle del Alto Piura y en el Bajo Chira.
+
+## Dos rankings distintos {.smaller}
+
+```{r}
+#| label: rankings
+tc <- top10(d, casos) |> transmute(`Por casos` = nombre, Casos = num(casos))
+tt <- top10(d, tasa) |> transmute(`Por tasa` = nombre, Tasa = num(tasa))
+knitr::kable(bind_cols(Puesto = 1:10, tc, tt), align = "rlrlr")
+```
+
+Solo `r paste(intersect(top10(d, casos)$nombre, top10(d, tasa)$nombre), collapse = ' y ')` aparece en ambas listas. ¿Las brigadas deberían ir donde hay más casos o donde el riesgo individual es mayor?
+
+## Del conteo al riesgo relativo {.smaller}
+
+La tasa de Piura en 2019–2023 fue `r num(tasa_global, 1)` por 100 000 persona-años.
+
+Los **casos esperados** de un distrito son los que tendría si se aplicara esa tasa a su población: $E_i = \text{persona-años}_i \times \text{tasa global}$.
+
+La **razón estandarizada** compara lo observado con lo esperado: $RR_i = O_i / E_i$. Un valor de 2 indica el doble de casos de lo esperado.
+
+Con un periodo de cinco años, el denominador debe sumar la población de cada año (persona-años) y no multiplicar la de un solo año por cinco.
+
+Si la estructura por edad difiere entre distritos, $E_i$ se calcula por grupo de edad. Para dengue, que afecta a todas las edades, la diferencia suele ser pequeña.
+
+## El denominador también tiene problemas
+
+```{r}
+#| label: poblacion-piura
+#| fig-width: 12
+#| fig-height: 4.4
+pob |>
+  group_by(ano) |>
+  summarise(poblacion = sum(poblacion), .groups = "drop") |>
+  ggplot(aes(ano, poblacion)) +
+  geom_line(colour = "grey30", linewidth = 0.8) +
+  geom_point(size = 2.5) +
+  annotate("rect", xmin = 2019, xmax = 2020, ymin = -Inf, ymax = Inf, alpha = 0.12, fill = "#b2182b") +
+  scale_x_continuous(breaks = 2014:2026) +
+  scale_y_continuous(labels = scales::label_number(big.mark = " ")) +
+  labs(x = NULL, y = "Población de Piura", caption = "Fuente: MINSA, población estimada por distrito.") +
+  tema
+```
+
+```{r}
+p1920 <- pob |> filter(ano %in% 2019:2020) |> group_by(ano) |> summarise(p = sum(poblacion))
+```
+
+Entre 2019 y 2020 la población de Piura sube `r num((p1920$p[2] / p1920$p[1] - 1) * 100, 1)` %. Es un cambio en la base de estimación, no un crecimiento real. Las tasas anteriores a 2020 quedan algo infladas frente a las posteriores.
+
+# Números pequeños
+
+## 2019: un año con `r sum(d19$casos)` casos
+
+```{r}
+#| label: embudo-2019
+#| fig-width: 12
+#| fig-height: 5
+embudo <- function(df, titulo_g) {
+  r <- sum(df$casos) / sum(df$py)
+  rejilla <- tibble(py = exp(seq(log(min(df$py)), log(max(df$py)), length.out = 200))) |>
+    mutate(inf95 = qpois(0.025, r * py) / py * 1e5, sup95 = qpois(0.975, r * py) / py * 1e5,
+           sup998 = qpois(0.999, r * py) / py * 1e5)
+  ggplot(st_drop_geometry(df), aes(py, tasa)) +
+    geom_line(data = rejilla, aes(y = sup95), linetype = 2, colour = "grey50") +
+    geom_line(data = rejilla, aes(y = inf95), linetype = 2, colour = "grey50") +
+    geom_line(data = rejilla, aes(y = sup998), colour = "grey50") +
+    geom_hline(yintercept = r * 1e5, colour = "grey30") +
+    geom_point(size = 2.6, colour = "#2166ac", alpha = 0.8) +
+    scale_x_log10(labels = scales::label_number(big.mark = " ")) +
+    labs(x = "Persona-años (escala log)", y = "Tasa por 100 000", title = titulo_g) +
+    tema + theme(plot.title = element_text(size = 16))
+}
+lo <- filter(d19, ubigeo == "200705")   # Los Órganos
+embudo(d19, "Gráfico de embudo, 2019: líneas al 95 % (discontinua) y 99,8 % (continua)") +
+  annotate("text", x = lo$py, y = lo$tasa, label = paste0("Los Órganos: ", lo$casos, " casos"),
+           hjust = -0.1, size = 5, colour = "#b2182b")
+```
+
+Los Órganos tiene la tasa más alta de 2019 (`r num(lo$tasa, 1)`) con apenas `r lo$casos` casos. Uno o dos casos más o menos cambian su puesto en el ranking [@spiegelhalter2005].
+
+## Bayes empírico: acercar las tasas inestables al promedio {.smaller}
+
+Cada tasa se reemplaza por un promedio ponderado entre la tasa del distrito y la tasa global:
+
+$$\tilde{t}_i = w_i \, t_i + (1 - w_i)\, \bar{t}, \qquad w_i = \frac{A}{A + \bar{t}/n_i}$$
+
+$A$ es la variabilidad real entre distritos y $\bar{t}/n_i$ la variabilidad por azar. Un distrito con poca población ($n_i$ pequeño) recibe un $w_i$ bajo y su tasa se acerca a la global. Un distrito grande conserva casi su tasa observada [@clayton1987; @marshall1991].
+
+En 2019, la tasa de Los Órganos baja de `r num(lo$tasa, 1)` a `r num(lo$tasa_eb, 1)` por 100 000. La de Sullana, con `r num(filter(d19, ubigeo == "200601")$casos)` casos y mucha más población, casi no cambia.
+
+## En 2019–2023 el suavizamiento casi no cambia nada {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| label: embudo-2019-2023
+#| fig-width: 7.2
+#| fig-height: 5.6
+embudo(d, "Gráfico de embudo, 2019–2023")
+```
+:::
+::: {.column width="42%"}
+```{r}
+fuera <- d |> st_drop_geometry() |>
+  mutate(sup = qpois(0.999, E), inf = qpois(0.001, E)) |>
+  summarise(n = sum(casos > sup | casos < inf))
+```
+Con `r num(sum(d$casos))` casos, casi todos los distritos tienen conteos grandes. La correlación entre la tasa cruda y la suavizada es `r num(cor(d$tasa, d$tasa_eb), 3)` y el top 10 no cambia.
+
+`r fuera$n` de 65 distritos quedan fuera de los límites del 99,8 %. Las diferencias entre distritos son reales, no ruido de muestreo.
+
+Suavizar importa en tos ferina, sarampión, años con pocos casos o cuando se desagrega por edad o por semana.
+:::
+::::
+
+# Cómo engaña un mapa
+
+## La misma tasa, dos clasificaciones {.smaller}
+
+```{r}
+#| label: cortes-clases
+cortes_q <- unique(quantile(d$tasa, probs = seq(0, 1, 0.2)))
+cortes_i <- seq(min(d$tasa), max(d$tasa), length.out = 6)
+etiq <- function(x) paste0(num(head(x, -1)), "–", num(x[-1]))
+mapa_clases <- function(cortes, titulo_g) {
+  d |>
+    mutate(clase = cut(tasa, cortes, include.lowest = TRUE, labels = etiq(cortes))) |>
+    ggplot() +
+    geom_sf(aes(fill = clase), colour = "white", linewidth = 0.15) +
+    scale_fill_brewer(palette = "OrRd", name = "Tasa", drop = FALSE) +
+    labs(title = titulo_g) +
+    tema_mapa
+}
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| label: mapa-quintiles
+#| fig-width: 6.2
+#| fig-height: 4.4
+mapa_clases(cortes_q, "Quintiles")
+```
+:::
+::: {.column width="50%"}
+```{r}
+#| label: mapa-intervalos
+#| fig-width: 6.2
+#| fig-height: 4.4
+mapa_clases(cortes_i, "Intervalos iguales")
+```
+:::
+::::
+
+Con quintiles, `r sum(d$tasa >= cortes_q[5])` distritos quedan en la clase más alta. Con intervalos iguales, solo `r sum(d$tasa >= cortes_i[5])`. Ninguna de las dos clasificaciones es la correcta: la elección depende del mensaje y debe declararse [@brewer2002].
+
+## La unidad de análisis cambia el patrón {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| label: maup-provincia
+#| fig-width: 6.2
+#| fig-height: 4.4
+prov <- d |>
+  group_by(provincia) |>
+  summarise(casos = sum(casos), py = sum(py), .groups = "drop") |>
+  mutate(tasa = casos / py * 1e5)
+lim <- range(c(d$tasa, prov$tasa))
+ggplot(prov) +
+  geom_sf(aes(fill = tasa), colour = "white", linewidth = 0.3) +
+  scale_fill_distiller(palette = "OrRd", direction = 1, limits = lim, name = "Tasa") +
+  labs(title = "Por provincia") +
+  tema_mapa
+```
+:::
+::: {.column width="50%"}
+```{r}
+#| label: maup-distrito
+#| fig-width: 6.2
+#| fig-height: 4.4
+ggplot(d) +
+  geom_sf(aes(fill = tasa), colour = "white", linewidth = 0.15) +
+  scale_fill_distiller(palette = "OrRd", direction = 1, limits = lim, name = "Tasa") +
+  labs(title = "Por distrito") +
+  tema_mapa
+```
+:::
+::::
+
+Agregar por provincia oculta los distritos con las tasas más altas. Es el problema de la unidad de área modificable [@openshaw1984]. A esto se suma la falacia ecológica: que un distrito pobre tenga una tasa alta no prueba que las personas pobres enfermen más [@robinson1950].
+
+## Dónde se notifica no es dónde se infecta
+
+El caso se asigna al distrito de residencia o al del establecimiento que notifica, según la variable que se use. La infección pudo ocurrir en otro lugar: el trabajo, el colegio o un viaje.
+
+Para el control vectorial interesa el **lugar probable de infección**. Si la base lo trae, revisen su completitud antes de usarlo en lugar de la residencia.
+
+Antes de mapear, revisen qué variable de ubicación usarán y cuántos registros quedan sin ella.
+
+# Menú de análisis espaciales
+
+## Cada método responde una pregunta distinta {.smaller}
+
+| Pregunta | Métodos |
+|---|---|
+| ¿Los casos se agrupan o se reparten al azar? | Moran global |
+| ¿Dónde están los conglomerados? | LISA, Getis-Ord Gi* |
+| ¿Hay una zona con más casos de lo esperado? | Estadístico de barrido (scan) de Kulldorff |
+| ¿Cómo avanzó la epidemia por el territorio? | Semana de inicio por distrito |
+| ¿Cuánto del riesgo es real y cuánto es ruido? | Modelos BYM y BYM2 |
+| ¿Qué factores del territorio se asocian al riesgo? | Regresión ecológica, GWR |
+| ¿Quién llega a tiempo a un servicio? | Tiempos de viaje, 2SFCA |
+| ¿A qué exposición ambiental está cada distrito? | Estadísticas zonales |
+
+Hoy los veremos para conocerlos. Cada equipo elegirá uno para su proyecto.
+
+```{r}
+#| label: vecindad
+nb <- poly2nb(d, queen = TRUE)
+lw <- nb2listw(nb, style = "W")
+y <- log(d$rr_eb)
+set.seed(2023)
+moran <- moran.mc(y, lw, nsim = 999)
+lisa <- localmoran_perm(y, lw, nsim = 999)
+cuad <- c("Low-Low" = "Bajo-Bajo", "High-Low" = "Alto-Bajo",
+          "Low-High" = "Bajo-Alto", "High-High" = "Alto-Alto")
+d$lisa <- ifelse(lisa[, "Pr(z != E(Ii)) Sim"] < 0.05,
+                 cuad[as.character(attr(lisa, "quadr")$mean)], "No significativo")
+```
+
+## ¿Los distritos vecinos se parecen? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: moran-dispersion
+#| fig-width: 6.6
+#| fig-height: 5.6
+tibble(y = y, rezago = lag.listw(lw, y)) |>
+  ggplot(aes(y, rezago)) +
+  geom_hline(yintercept = mean(lag.listw(lw, y)), colour = "grey70") +
+  geom_vline(xintercept = mean(y), colour = "grey70") +
+  geom_point(size = 2.6, colour = "#2166ac", alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, colour = "#b2182b") +
+  labs(x = "log RR del distrito", y = "Promedio de sus vecinos") +
+  tema
+```
+:::
+::: {.column width="45%"}
+Vecinos: distritos que comparten un límite (contigüidad tipo reina). Cada distrito tiene en promedio `r num(mean(card(nb)), 1)` vecinos.
+
+El índice de Moran es `r num(moran$statistic, 2)`, con p = `r num(moran$p.value, 3)` por permutaciones [@moran1950].
+
+La autocorrelación es positiva, pero miren el gráfico: la arrastran los distritos de sierra de Ayabaca y Huancabamba, con muy pocos casos y vecinos igual de bajos. Buena parte del patrón es costa frente a sierra, es decir, altitud. El índice es global y no dice dónde están las zonas.
+:::
+::::
+
+## Conglomerados locales (LISA) {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: mapa-lisa
+#| fig-width: 6.6
+#| fig-height: 5.8
+ggplot(d) +
+  geom_sf(aes(fill = lisa), colour = "white", linewidth = 0.15) +
+  scale_fill_manual(values = c("Alto-Alto" = "#b2182b", "Bajo-Bajo" = "#2166ac",
+                               "Alto-Bajo" = "#f4a582", "Bajo-Alto" = "#92c5de",
+                               "No significativo" = "grey88"), name = NULL) +
+  tema_mapa
+```
+:::
+::: {.column width="45%"}
+LISA descompone el índice de Moran por distrito y clasifica cada uno según su valor y el de sus vecinos [@anselin1995].
+
+Con p < 0,05 sin corregir, `r sum(d$lisa != "No significativo")` distritos salen significativos. Con 65 pruebas, se esperan unos 3 por azar.
+
+Getis-Ord Gi* responde algo parecido: busca zonas donde el distrito y sus vecinos tienen valores altos [@ord1995]. En R ambos están en `spdep`.
+:::
+::::
+
+```{r}
+#| label: scan
+cen <- st_coordinates(st_centroid(st_geometry(st_transform(d, 32717)))) / 1000
+set.seed(2023)
+ks <- kulldorff(cen, d$casos, d$py, expected.cases = d$E,
+                pop.upper.bound = 0.2, n.simulations = 999, alpha.level = 0.05, plot = FALSE)
+d$scan <- "Sin conglomerado"
+d$scan[unlist(lapply(ks$secondary.clusters, `[[`, "location.IDs.included"))] <- "Secundario"
+d$scan[ks$most.likely.cluster$location.IDs.included] <- "Más probable"
+```
+
+## Estadístico de barrido de Kulldorff {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: mapa-scan
+#| fig-width: 6.6
+#| fig-height: 5.8
+ggplot(d) +
+  geom_sf(aes(fill = scan), colour = "white", linewidth = 0.15) +
+  scale_fill_manual(values = c("Más probable" = "#b2182b", "Secundario" = "#f4a582",
+                               "Sin conglomerado" = "grey88"), name = NULL) +
+  tema_mapa
+```
+:::
+::: {.column width="45%"}
+Recorre el territorio con círculos de tamaño creciente y compara los casos dentro y fuera de cada círculo [@kulldorff1997]. La significancia se obtiene por simulación.
+
+El conglomerado más probable es `r paste(d$nombre[ks$most.likely.cluster$location.IDs.included], collapse = " y ")`, con `r num(ks$most.likely.cluster$SMR, 2)` veces los casos esperados. Hay además `r length(ks$secondary.clusters)` conglomerados secundarios significativos.
+
+Con casi 100 000 casos, casi cualquier exceso resulta significativo. Que sea significativo no quiere decir que sea relevante para decidir.
+:::
+::::
+
+```{r}
+#| label: inicio
+p23 <- filter(pob, ano == 2023)
+umbral <- 20
+inicio <- dengue |>
+  filter(ano == 2023) |>
+  group_by(ubigeo, semana) |>
+  summarise(casos = sum(casos), .groups = "drop") |>
+  complete(ubigeo = p23$ubigeo, semana = 1:52, fill = list(casos = 0)) |>
+  left_join(p23, by = "ubigeo") |>
+  filter(casos / poblacion * 1e5 >= umbral) |>
+  group_by(ubigeo) |>
+  summarise(se_inicio = min(semana), .groups = "drop")
+d <- left_join(d, inicio, by = "ubigeo")
+```
+
+## ¿Cómo avanzó la epidemia de 2023? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: mapa-inicio
+#| fig-width: 6.6
+#| fig-height: 5.8
+d |>
+  mutate(periodo = cut(se_inicio, c(0, 5, 10, 15, 20, 52),
+                       labels = c("SE 1–5", "SE 6–10", "SE 11–15", "SE 16–20", "SE 21 o más"))) |>
+  ggplot() +
+  geom_sf(aes(fill = periodo), colour = "white", linewidth = 0.15) +
+  scale_fill_brewer(palette = "YlOrRd", direction = -1, na.value = "grey88",
+                    name = "Superó 20 por\n100 000 en", na.translate = TRUE,
+                    labels = function(x) ifelse(is.na(x), "No superó", x)) +
+  tema_mapa
+```
+:::
+::: {.column width="45%"}
+Para cada distrito buscamos la primera semana de 2023 en que la incidencia semanal superó `r umbral` por 100 000.
+
+`r sum(d$se_inicio <= 5, na.rm = TRUE)` distritos cruzaron el umbral antes de la SE 6 y `r sum(is.na(d$se_inicio))` nunca lo cruzaron.
+
+Este mapa usa lo aprendido en la S3. Sirve para decidir **el orden** de la intervención y no solo el lugar. El umbral es arbitrario: con 10 o 50 por 100 000 el orden cambia.
+:::
+::::
+
+## Modelos bayesianos de mapeo (BYM y BYM2)
+
+El RR de cada distrito se modela como la suma de dos efectos aleatorios: uno estructurado, que comparte información con los vecinos, y otro no estructurado, propio del distrito [@besag1991].
+
+BYM2 reparametriza el modelo para que un solo parámetro indique qué proporción de la variación es espacial [@riebler2016].
+
+Frente al bayesiano empírico, suaviza hacia los vecinos y no hacia el promedio de la región. Además da intervalos de credibilidad para cada distrito y admite covariables.
+
+En R se ajustan con `INLA` (se instala desde su propio repositorio, no desde CRAN) o con `CARBayes`. @moraga2023 tiene ejemplos completos.
+
+## Regresión ecológica y GWR
+
+La regresión ecológica relaciona el riesgo del distrito con características del territorio: pobreza, acceso a agua o altitud. Lo correcto es incluir un efecto espacial, como en BYM, para no subestimar la incertidumbre.
+
+La regresión geográficamente ponderada (GWR) estima coeficientes distintos para cada zona. Muestra si la asociación con la pobreza es más fuerte en el Alto Piura que en la costa [@fotheringham2002].
+
+Ambos métodos están expuestos a la falacia ecológica. Con 65 distritos, GWR tiene poca información en cada ventana local.
+
+Con las covariables simuladas del curso, estos modelos sirven para practicar el código, pero no para sacar conclusiones.
+
+## Accesibilidad y capacidad de respuesta
+
+Las preguntas son quién llega a tiempo a un establecimiento y cuántos recursos hay por persona en cada zona.
+
+Los tiempos de viaje se calculan sobre la red vial o sobre una superficie de fricción. @weiss2020 publicó mapas mundiales de tiempo de viaje a establecimientos de salud.
+
+El método de dos pasos de área de captación flotante (2SFCA) combina la oferta de cada establecimiento con la demanda de la población que puede llegar a él [@luo2003].
+
+Se necesita la ubicación de los establecimientos. RENIPRESS registra coordenadas para muchos de ellos; hay que revisar su completitud.
+
+## Exposición ambiental y métodos de puntos
+
+Las **estadísticas zonales** resumen un ráster (lluvia, temperatura, índice de vegetación) dentro de cada distrito: promedio, máximo o proporción del área sobre un umbral. Así la precipitación de ERA5 que vimos en la S3 se convierte en una covariable por distrito. Lo usaremos en la S5. En R: `terra` y `exactextractr`.
+
+Los **métodos de puntos** (densidad kernel, prueba de Knox, procesos puntuales) trabajan con la ubicación exacta de cada caso [@knox1964]. NotiSP no trae coordenadas, así que en este curso no se pueden aplicar. Si su equipo consigue direcciones geocodificadas, piensen primero en la confidencialidad.
+
+## Cómo elegir {.smaller}
+
+::: {style="font-size: 72%;"}
+| Si su pregunta es… | Usen | Necesitan | En R | ¿Viable con datos del curso? |
+|---|---|---|---|---|
+| ¿Dónde es mayor el riesgo? | Tasas, RR, bayes empírico | Casos y población | `sf`, `dplyr` | Sí |
+| ¿Hay agrupamiento? | Moran, LISA, Gi* | Casos agregados y vecindad | `spdep` | Sí |
+| ¿Hay una zona con exceso? | Barrido de Kulldorff | Casos, población y centroides | `SpatialEpi` | Sí |
+| ¿Cómo avanzó? | Semana de inicio | Serie semanal por distrito | `dplyr`, `sf` | Sí |
+| ¿Cuánto es ruido? | BYM, BYM2 | Casos, población y vecindad | `INLA`, `CARBayes` | Sí, con más formación |
+| ¿Qué se asocia al riesgo? | Regresión ecológica, GWR | Covariables reales | `INLA`, `GWmodel` | Solo con covariables reales |
+| ¿Quién llega a tiempo? | Tiempos de viaje, 2SFCA | Establecimientos y red vial | `sf` | Hay que conseguir los datos |
+| ¿Qué exposición ambiental? | Estadísticas zonales | Rásteres y polígonos | `terra`, `exactextractr` | Sí |
+:::
+
+En el sitio del curso hay una ficha por método en *Referencia → Análisis espacial*.
+
+# De riesgo a prioridad
+
+## Riesgo no es lo mismo que prioridad {.smaller}
+
+La tasa dice dónde hubo más dengue. Para decidir dónde intervenir hacen falta otras dimensiones:
+
+| Dimensión | Indicador del curso | Más prioridad si… |
+|---|---|---|
+| Carga | Casos 2019–2023 | Hay más casos |
+| Riesgo | RR suavizado 2019–2023 | El RR es mayor |
+| Vulnerabilidad | Pobreza, hogares sin agua por red pública | Los porcentajes son mayores |
+| Acceso | Horas al hospital de referencia | El tiempo es mayor |
+| Capacidad | Establecimientos por 10 000 hab. | Hay menos establecimientos |
+
+Hay que fijar la dirección de cada indicador. Más establecimientos significa más capacidad, pero también más detección: un distrito con muchos establecimientos puede notificar más casos sin tener más transmisión.
+
+## Indicadores de vulnerabilidad y capacidad
+
+```{r}
+#| label: mapas-vuln
+#| fig-width: 12
+#| fig-height: 5.6
+d <- left_join(d, vuln, by = "ubigeo")
+d |>
+  select(Pobreza = pobreza_pct, `Sin agua por red` = sin_agua_red_pct,
+         `Horas al hospital` = horas_hospital, `EESS por 10 000` = eess_por_10mil) |>
+  pivot_longer(c(Pobreza, `Sin agua por red`, `Horas al hospital`, `EESS por 10 000`), names_to = "indicador", values_to = "valor") |>
+  group_by(indicador) |>
+  mutate(percentil = rank(valor) / n()) |>
+  ungroup() |>
+  ggplot() +
+  geom_sf(aes(fill = percentil), colour = "white", linewidth = 0.1) +
+  scale_fill_distiller(palette = "Purples", direction = 1, name = "Percentil",
+                       labels = scales::label_percent()) +
+  facet_wrap(~ indicador, nrow = 1) +
+  labs(caption = "DATOS SIMULADOS (R/simular_datos.R). No representan la situación real de Piura.") +
+  tema_mapa + theme(strip.text = element_text(size = 14),
+                    plot.caption = element_text(size = 13, colour = "#b2182b"))
+```
+
+Estos cuatro indicadores son simulados. En su proyecto deben reemplazarlos por fuentes reales: el INEI para la pobreza, el censo para el acceso a agua y RENIPRESS para los establecimientos.
+
+## Análisis de decisión multicriterio {.smaller}
+
+Los pasos que propone la guía de ISPOR [@thokala2016]:
+
+1. Definir el problema y quién decide.
+2. Elegir criterios que no se superpongan.
+3. Medir cada criterio y llevarlo a una escala común (normalizar).
+4. Asignar pesos según la importancia relativa.
+5. Agregar: el puntaje es la suma de puntajes normalizados por sus pesos.
+6. Analizar la sensibilidad: ¿cambia la decisión con otros pesos?
+7. Comunicar el resultado con sus supuestos.
+
+Los pasos 2, 3 y 4 son decisiones de valor, no estadísticas. Por eso hay que declararlas.
+
+```{r}
+#| label: mcda
+norm01 <- function(x) (x - min(x)) / (max(x) - min(x))
+crit <- d |>
+  st_drop_geometry() |>
+  transmute(ubigeo, nombre,
+            carga = norm01(casos), riesgo = norm01(rr_eb),
+            pobreza = norm01(pobreza_pct), agua = norm01(sin_agua_red_pct),
+            acceso = norm01(horas_hospital), capacidad = 1 - norm01(eess_por_10mil))
+mat <- as.matrix(crit[, -(1:2)])
+escenarios <- list(
+  "Pesos iguales" = rep(1 / 6, 6),
+  "Carga primero" = c(0.40, 0.20, 0.10, 0.10, 0.10, 0.10),
+  "Riesgo primero" = c(0.20, 0.40, 0.10, 0.10, 0.10, 0.10),
+  "Vulnerabilidad primero" = c(0.10, 0.10, 0.20, 0.20, 0.20, 0.20)
+)
+rangos <- bind_rows(lapply(names(escenarios), function(e) {
+  tibble(nombre = crit$nombre, escenario = e,
+         puesto = rank(-(mat %*% escenarios[[e]])[, 1], ties.method = "first"))
+}))
+set.seed(2023)
+S <- 5000
+W <- matrix(rgamma(S * 6, shape = 1), ncol = 6)
+W <- W / rowSums(W)
+en_top <- apply(mat %*% t(W), 2, function(p) rank(-p, ties.method = "first") <= 10)
+frec <- tibble(nombre = crit$nombre, prop = rowMeans(en_top))
+r_pa <- cor(d$pobreza_pct, d$sin_agua_red_pct)
+sin_casos_top <- rangos |> filter(puesto <= 10) |> distinct(nombre) |>
+  filter(nombre %in% d$nombre[d$casos == 0]) |> pull()
+```
+
+## Normalizar y ponderar {.smaller}
+
+Cada criterio se lleva a una escala de 0 a 1 con el mínimo y el máximo de los 65 distritos. Para la capacidad se invierte: 1 corresponde al distrito con menos establecimientos.
+
+La normalización también es una decisión. Con los casos en escala lineal, Castilla y Piura quedan cerca de 1 y casi todos los demás cerca de 0. En escala logarítmica, la diferencia se reduce.
+
+Probamos cuatro conjuntos de pesos:
+
+```{r}
+#| label: tabla-pesos
+tibble(Escenario = names(escenarios)) |>
+  bind_cols(as_tibble(do.call(rbind, escenarios), .name_repair = ~ c("Carga", "Riesgo", "Pobreza",
+                                                                       "Agua", "Acceso", "Capacidad"))) |>
+  mutate(across(-Escenario, ~ scales::label_percent(accuracy = 1)(.x))) |>
+  knitr::kable(align = "lrrrrrr")
+```
+
+## El top 10 cambia con los pesos
+
+```{r}
+#| label: rangos
+#| fig-width: 9.5
+#| fig-height: 5
+alguna_vez <- rangos |> filter(puesto <= 10) |> distinct(nombre) |> pull()
+rangos |>
+  filter(nombre %in% alguna_vez) |>
+  mutate(escenario = factor(escenario, levels = names(escenarios)),
+         nombre = reorder(nombre, -puesto, FUN = mean)) |>
+  ggplot(aes(escenario, nombre, fill = puesto <= 10)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  geom_text(aes(label = puesto), size = 5) +
+  scale_fill_manual(values = c(`TRUE` = "#fdae61", `FALSE` = "grey92"), guide = "none") +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL,
+       caption = "Ilustrativo: los criterios de vulnerabilidad, acceso y capacidad son simulados.") +
+  tema + theme(panel.grid = element_blank(), axis.text = element_text(size = 13))
+```
+
+`r length(alguna_vez)` distritos entran al top 10 en al menos uno de los escenarios. Solo `r sum(table(filter(rangos, puesto <= 10)$nombre) == 4)` están en los cuatro.
+
+## Análisis de sensibilidad {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| label: sensibilidad
+#| fig-width: 7
+#| fig-height: 5.8
+frec |>
+  slice_max(prop, n = 18) |>
+  ggplot(aes(prop, reorder(nombre, prop))) +
+  geom_col(aes(fill = prop >= 0.8)) +
+  geom_vline(xintercept = 0.8, linetype = 2, colour = "grey40") +
+  scale_fill_manual(values = c(`TRUE` = "#d7301f", `FALSE` = "#fdbb84"), guide = "none") +
+  scale_x_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  labs(x = "Proporción de simulaciones en el top 10", y = NULL) +
+  tema + theme(axis.text.y = element_text(size = 13))
+```
+:::
+::: {.column width="42%"}
+Simulamos `r num(S)` conjuntos de pesos al azar (distribución de Dirichlet) y contamos cuántas veces cada distrito entra al top 10.
+
+`r sum(frec$prop >= 0.8)` distritos están en el top 10 en más del 80 % de las simulaciones: son prioridad con casi cualquier ponderación.
+
+Los demás dependen de lo que se valore. Esa discusión le corresponde al decisor, pero el analista debe mostrarla.
+:::
+::::
+
+## Dos trampas del índice compuesto {.smaller}
+
+La primera es el **doble conteo**. Pobreza y hogares sin agua miden en parte lo mismo (correlación de `r num(r_pa, 2)` en los datos simulados). Si ambos entran con 20 %, la vulnerabilidad pesa más de lo que parece.
+
+La segunda es la **compensación**. En la suma ponderada, un puntaje muy bajo en un criterio se compensa con uno alto en otro. Un distrito con mucho dengue y buena capacidad puede quedar por debajo de uno con poco dengue y mala capacidad.
+
+En nuestro índice, `r paste(sin_casos_top, collapse = ', ')` entran al top 10 en algún escenario sin haber tenido un solo caso de dengue en 2019–2023. Su vulnerabilidad simulada compensa la ausencia de transmisión. Con brigadas de control vectorial, eso no tiene sentido.
+
+Hay alternativas. Se puede exigir un mínimo en un criterio antes de puntuar (por ejemplo, RR > 1). También se puede trabajar por **dominancia**: si un distrito supera a otro en todos los criterios, va antes con cualquier conjunto de pesos.
+
+# Cierre
+
+## Ejercicio en salas (10 minutos)
+
+Cada sala es un equipo técnico de la DIRESA Piura.
+
+1. Sin ver los resultados, asignen pesos a los seis criterios (deben sumar 100 %).
+2. Escriban en una frase por qué el criterio con más peso merece ese peso.
+3. Decidan si usarán los casos en escala lineal o logarítmica.
+
+Al volver, comparamos los pesos de las salas y calculamos el top 10 de cada una.
+
+No hay pesos correctos. Se evalúa si la justificación es coherente con la pregunta: brigadas de control vectorial para la temporada 2024.
+
+## En el taller
+
+La **práctica 4** (40 minutos) une casos, población y polígonos; calcula tasas, RR y tasas suavizadas; hace los mapas y construye el índice con su análisis de sensibilidad.
+
+Después, cada equipo elige **un método del menú** y lo aplica a su evento.
+
+En el **Avance 2** (7 de diciembre) deben explicar por qué eligieron ese método y qué pregunta no pueden responder con él.
+
+Tos ferina y sarampión tienen pocos casos. Para esos equipos, suavizar es obligatorio, y en sarampión la priorización tiene que basarse en las coberturas y en los susceptibles acumulados, no en los casos.
+
+## Referencias {.smaller .scrollable}
+
+::: {#refs}
+:::

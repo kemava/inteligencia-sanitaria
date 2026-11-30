@@ -167,6 +167,10 @@ div.csl-indent {
  <span class="dropdown-text">Avances</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../../proyecto/plantilla-pregunta.html">
+ <span class="dropdown-text">Plantilla de la pregunta</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../../proyecto/rubrica.html">
  <span class="dropdown-text">Rúbricas</span></a>
   </li>  
@@ -188,6 +192,10 @@ div.csl-indent {
         <li>
     <a class="dropdown-item" href="../../referencia/datos-simulados.html">
  <span class="dropdown-text">Datos simulados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../referencia/analisis-espacial.html">
+ <span class="dropdown-text">Análisis espacial</span></a>
   </li>  
     </ul>
   </li>
@@ -216,8 +224,11 @@ div.csl-indent {
    
   <ul>
   <li><a href="#objetivos" id="toc-objetivos" class="nav-link active" data-scroll-target="#objetivos">Objetivos</a></li>
+  <li><a href="#pregunta-de-la-sesión" id="toc-pregunta-de-la-sesión" class="nav-link" data-scroll-target="#pregunta-de-la-sesión">Pregunta de la sesión</a></li>
   <li><a href="#contenidos" id="toc-contenidos" class="nav-link" data-scroll-target="#contenidos">Contenidos</a></li>
   <li><a href="#materiales" id="toc-materiales" class="nav-link" data-scroll-target="#materiales">Materiales</a></li>
+  <li><a href="#organización" id="toc-organización" class="nav-link" data-scroll-target="#organización">Organización</a></li>
+  <li><a href="#proyecto" id="toc-proyecto" class="nav-link" data-scroll-target="#proyecto">Proyecto</a></li>
   <li><a href="#lecturas" id="toc-lecturas" class="nav-link" data-scroll-target="#lecturas">Lecturas</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/kemava/inteligencia-sanitaria/blob/main/sesiones/s04-territorial/index.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/kemava/inteligencia-sanitaria/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
@@ -247,30 +258,134 @@ div.csl-indent {
 
 <section id="objetivos" class="level2">
 <h2 class="anchored" data-anchor-id="objetivos">Objetivos</h2>
+<p>Al terminar la sesión, el estudiante podrá:</p>
 <ul>
-<li>Elaborar mapas de tasas correctos: clasificación, números pequeños y suavizamiento.</li>
-<li>Integrar carga de enfermedad, vulnerabilidad, coberturas y capacidad de respuesta.</li>
-<li>Construir una priorización multicriterio explícita y evaluar su sensibilidad a los pesos.</li>
+<li>Calcular tasas, casos esperados y razones estandarizadas por distrito, y reconocer cuándo una tasa es inestable.</li>
+<li>Explicar cómo la clasificación, la unidad de análisis y el denominador cambian lo que muestra un mapa.</li>
+<li>Elegir un método de análisis espacial según la pregunta y conocer sus limitaciones.</li>
+<li>Construir una priorización multicriterio con pesos explícitos y evaluar su sensibilidad.</li>
 </ul>
+</section>
+<section id="pregunta-de-la-sesión" class="level2">
+<h2 class="anchored" data-anchor-id="pregunta-de-la-sesión">Pregunta de la sesión</h2>
+<blockquote class="blockquote">
+<p>Si la DIRESA Piura solo puede enviar brigadas de control vectorial a 10 distritos en la temporada 2024, ¿a cuáles debería ir primero?</p>
+</blockquote>
 </section>
 <section id="contenidos" class="level2">
 <h2 class="anchored" data-anchor-id="contenidos">Contenidos</h2>
 <ul>
-<li>Casos, tasas y riesgo relativo; suavizamiento bayesiano empírico <span class="citation" data-cites="clayton1987">(<a href="#ref-clayton1987" role="doc-biblioref">Clayton y Kaldor 1987</a>)</span>.</li>
-<li>Clasificación en mapas coropléticos <span class="citation" data-cites="brewer2002">(<a href="#ref-brewer2002" role="doc-biblioref">Brewer y Pickle 2002</a>)</span>.</li>
-<li>Falacia ecológica y unidad de área modificable.</li>
-<li>Análisis de decisión multicriterio <span class="citation" data-cites="thokala2016">(<a href="#ref-thokala2016" role="doc-biblioref"><span class="nocase">Thokala et&nbsp;al.</span> 2016</a>)</span>.</li>
+<li>Casos, tasas, persona-años y razón estandarizada.</li>
+<li>Números pequeños: gráfico de embudo y suavizamiento bayesiano empírico <span class="citation" data-cites="clayton1987 marshall1991 spiegelhalter2005">(<a href="#ref-clayton1987" role="doc-biblioref">Clayton y Kaldor 1987</a>; <a href="#ref-marshall1991" role="doc-biblioref">Marshall 1991</a>; <a href="#ref-spiegelhalter2005" role="doc-biblioref">Spiegelhalter 2005</a>)</span>.</li>
+<li>Clasificación en mapas coropléticos, unidad de área modificable y falacia ecológica <span class="citation" data-cites="brewer2002 openshaw1984 robinson1950">(<a href="#ref-brewer2002" role="doc-biblioref">Brewer y Pickle 2002</a>; <a href="#ref-openshaw1984" role="doc-biblioref">Openshaw 1984</a>; <a href="#ref-robinson1950" role="doc-biblioref">Robinson 1950</a>)</span>.</li>
+<li>Menú de análisis espaciales: Moran, LISA y Gi*, barrido de Kulldorff, avance por distritos, BYM, regresión ecológica y GWR, accesibilidad, estadísticas zonales y métodos de puntos.</li>
+<li>Vulnerabilidad y capacidad de respuesta.</li>
+<li>Análisis de decisión multicriterio y análisis de sensibilidad <span class="citation" data-cites="thokala2016">(<a href="#ref-thokala2016" role="doc-biblioref"><span class="nocase">Thokala et&nbsp;al.</span> 2016</a>)</span>.</li>
 </ul>
 </section>
 <section id="materiales" class="level2">
 <h2 class="anchored" data-anchor-id="materiales">Materiales</h2>
-<p>Se publican el 30 de noviembre.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diapositivas</td>
+<td><a href="../../sesiones/s04-territorial/slides.html">Ver en el navegador</a> (pantalla completa: tecla <code>F</code>)</td>
+</tr>
+<tr class="even">
+<td>Práctica 4</td>
+<td><a href="../../sesiones/s04-territorial/practica.html">¿A qué distritos de Piura deberían ir las brigadas?</a></td>
+</tr>
+<tr class="odd">
+<td>Fichas</td>
+<td><a href="../../referencia/analisis-espacial.html">Análisis espacial: una ficha por método</a></td>
+</tr>
+<tr class="even">
+<td>Datos</td>
+<td><code>dengue_piura_semanal.csv</code> y <code>poblacion_distrital.csv</code> en <code>datos/procesados/</code>; <code>distritos_piura.gpkg</code> en <code>datos/referencia/</code>; <code>vulnerabilidad_simulada.csv</code> (simulado) en <code>datos/simulados/</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="organización" class="level2">
+<h2 class="anchored" data-anchor-id="organización">Organización</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Horario (Lima)</th>
+<th>Actividad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18:00–18:05</td>
+<td>Dónde quedamos y pregunta de la sesión</td>
+</tr>
+<tr class="even">
+<td>18:05–18:30</td>
+<td>Casos, tasas y números pequeños</td>
+</tr>
+<tr class="odd">
+<td>18:30–18:40</td>
+<td>Cómo engaña un mapa</td>
+</tr>
+<tr class="even">
+<td>18:40–19:15</td>
+<td>Menú de análisis espaciales</td>
+</tr>
+<tr class="odd">
+<td>19:15–19:50</td>
+<td>Vulnerabilidad, capacidad y priorización multicriterio</td>
+</tr>
+<tr class="even">
+<td>19:50–20:00</td>
+<td>Ejercicio en salas: asignar pesos</td>
+</tr>
+<tr class="odd">
+<td>20:00–20:40</td>
+<td>Taller: práctica 4</td>
+</tr>
+<tr class="even">
+<td>20:40–21:50</td>
+<td>Trabajo por equipos: aplicar un método del menú a su evento</td>
+</tr>
+<tr class="odd">
+<td>21:50–22:00</td>
+<td>Cierre y pautas para el Avance 2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="proyecto" class="level2">
+<h2 class="anchored" data-anchor-id="proyecto">Proyecto</h2>
+<p>Cada equipo elige un método del menú y lo aplica a su evento. En el <strong>Avance 2</strong> (7 de diciembre) presentan los resultados preliminares del análisis temporal y del territorial, explican por qué eligieron ese método y qué pregunta no pueden responder con él. Ver <a href="../../proyecto/avances.html">qué presentar</a>.</p>
+<p>Los equipos de tos ferina y sarampión trabajan con pocos casos: suavizar las tasas es obligatorio. En sarampión, la priorización debe basarse en coberturas y susceptibles acumulados. Si usan la población de otros departamentos, revisen los distritos creados en los últimos años: algunos tienen población pero no polígono, y hay que sumarlos al distrito del que se separaron.</p>
 </section>
 <section id="lecturas" class="level2">
 <h2 class="anchored" data-anchor-id="lecturas">Lecturas</h2>
+<p>Para la sesión:</p>
 <ul>
-<li>Thokala et al.&nbsp;(2016). <em>Multiple criteria decision analysis for health care decision making</em> <span class="citation" data-cites="thokala2016">(<a href="#ref-thokala2016" role="doc-biblioref"><span class="nocase">Thokala et&nbsp;al.</span> 2016</a>)</span></li>
-<li>Moraga (2023). <em>Spatial Statistics for Data Science</em> <span class="citation" data-cites="moraga2023">(<a href="#ref-moraga2023" role="doc-biblioref">Moraga 2023</a>)</span></li>
+<li><ol class="example" type="1">
+<li>Guía de buenas prácticas para el análisis de decisión multicriterio en salud.</li>
+</ol></li>
+</ul>
+<p>Complementarias:</p>
+<ul>
+<li><ol start="2" class="example" type="1">
+<li>Capítulos sobre mapeo de enfermedades, autocorrelación y modelos bayesianos con R.</li>
+</ol></li>
+<li><ol start="3" class="example" type="1">
+<li>Compara métodos de clasificación para mapas epidemiológicos.</li>
+</ol></li>
 </ul>
 
 
@@ -284,8 +399,17 @@ Brewer, Cynthia A., y Linda Pickle. 2002. <span>«Evaluation of methods for clas
 <div id="ref-clayton1987" class="csl-entry" role="listitem">
 Clayton, David, y John Kaldor. 1987. <span>«Empirical <span>Bayes</span> estimates of age-standardized relative risks for use in disease mapping»</span>. <em>Biometrics</em> 43 (3): 671-81.
 </div>
-<div id="ref-moraga2023" class="csl-entry" role="listitem">
-Moraga, Paula. 2023. <em>Spatial Statistics for Data Science: Theory and Practice with <span>R</span></em>. CRC Press.
+<div id="ref-marshall1991" class="csl-entry" role="listitem">
+Marshall, Roger J. 1991. <span>«Mapping disease and mortality rates using empirical <span>Bayes</span> estimators»</span>. <em>Journal of the Royal Statistical Society. Series C (Applied Statistics)</em> 40 (2): 283-94. <a href="https://doi.org/10.2307/2347593">https://doi.org/10.2307/2347593</a>.
+</div>
+<div id="ref-openshaw1984" class="csl-entry" role="listitem">
+Openshaw, Stan. 1984. <em>The modifiable areal unit problem</em>. Concepts y Techniques en Modern Geography 38. Geo Books.
+</div>
+<div id="ref-robinson1950" class="csl-entry" role="listitem">
+Robinson, W. S. 1950. <span>«Ecological correlations and the behavior of individuals»</span>. <em>American Sociological Review</em> 15 (3): 351-57. <a href="https://doi.org/10.2307/2087176">https://doi.org/10.2307/2087176</a>.
+</div>
+<div id="ref-spiegelhalter2005" class="csl-entry" role="listitem">
+Spiegelhalter, David J. 2005. <span>«Funnel plots for comparing institutional performance»</span>. <em>Statistics in Medicine</em> 24 (8): 1185-202. <a href="https://doi.org/10.1002/sim.1970">https://doi.org/10.1002/sim.1970</a>.
 </div>
 <div id="ref-thokala2016" class="csl-entry" role="listitem">
 <span class="nocase">Thokala, Praveen, Nancy Devlin, Kevin Marsh, et&nbsp;al.</span> 2016. <span>«Multiple criteria decision analysis for health care decision making—an introduction: Report 1 of the <span>ISPOR</span> <span>MCDA</span> Emerging Good Practices Task Force»</span>. <em>Value in Health</em> 19 (1): 1-13. <a href="https://doi.org/10.1016/j.jval.2015.12.003">https://doi.org/10.1016/j.jval.2015.12.003</a>.

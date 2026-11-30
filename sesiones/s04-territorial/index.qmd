@@ -5,22 +5,62 @@ subtitle: "Lunes 30 de noviembre de 2026"
 
 ## Objetivos
 
-- Elaborar mapas de tasas correctos: clasificación, números pequeños y suavizamiento.
-- Integrar carga de enfermedad, vulnerabilidad, coberturas y capacidad de respuesta.
-- Construir una priorización multicriterio explícita y evaluar su sensibilidad a los pesos.
+Al terminar la sesión, el estudiante podrá:
+
+- Calcular tasas, casos esperados y razones estandarizadas por distrito, y reconocer cuándo una tasa es inestable.
+- Explicar cómo la clasificación, la unidad de análisis y el denominador cambian lo que muestra un mapa.
+- Elegir un método de análisis espacial según la pregunta y conocer sus limitaciones.
+- Construir una priorización multicriterio con pesos explícitos y evaluar su sensibilidad.
+
+## Pregunta de la sesión
+
+> Si la DIRESA Piura solo puede enviar brigadas de control vectorial a 10 distritos en la temporada 2024, ¿a cuáles debería ir primero?
 
 ## Contenidos
 
-- Casos, tasas y riesgo relativo; suavizamiento bayesiano empírico [@clayton1987].
-- Clasificación en mapas coropléticos [@brewer2002].
-- Falacia ecológica y unidad de área modificable.
-- Análisis de decisión multicriterio [@thokala2016].
+- Casos, tasas, persona-años y razón estandarizada.
+- Números pequeños: gráfico de embudo y suavizamiento bayesiano empírico [@clayton1987; @marshall1991; @spiegelhalter2005].
+- Clasificación en mapas coropléticos, unidad de área modificable y falacia ecológica [@brewer2002; @openshaw1984; @robinson1950].
+- Menú de análisis espaciales: Moran, LISA y Gi*, barrido de Kulldorff, avance por distritos, BYM, regresión ecológica y GWR, accesibilidad, estadísticas zonales y métodos de puntos.
+- Vulnerabilidad y capacidad de respuesta.
+- Análisis de decisión multicriterio y análisis de sensibilidad [@thokala2016].
 
 ## Materiales
 
-Se publican el 30 de noviembre.
+| Material | Enlace |
+|---|---|
+| Diapositivas | [Ver en el navegador](slides.qmd) (pantalla completa: tecla `F`) |
+| Práctica 4 | [¿A qué distritos de Piura deberían ir las brigadas?](practica.qmd) |
+| Fichas | [Análisis espacial: una ficha por método](../../referencia/analisis-espacial.qmd) |
+| Datos | `dengue_piura_semanal.csv` y `poblacion_distrital.csv` en `datos/procesados/`; `distritos_piura.gpkg` en `datos/referencia/`; `vulnerabilidad_simulada.csv` (simulado) en `datos/simulados/` |
+
+## Organización
+
+| Horario (Lima) | Actividad |
+|---|---|
+| 18:00–18:05 | Dónde quedamos y pregunta de la sesión |
+| 18:05–18:30 | Casos, tasas y números pequeños |
+| 18:30–18:40 | Cómo engaña un mapa |
+| 18:40–19:15 | Menú de análisis espaciales |
+| 19:15–19:50 | Vulnerabilidad, capacidad y priorización multicriterio |
+| 19:50–20:00 | Ejercicio en salas: asignar pesos |
+| 20:00–20:40 | Taller: práctica 4 |
+| 20:40–21:50 | Trabajo por equipos: aplicar un método del menú a su evento |
+| 21:50–22:00 | Cierre y pautas para el Avance 2 |
+
+## Proyecto
+
+Cada equipo elige un método del menú y lo aplica a su evento. En el **Avance 2** (7 de diciembre) presentan los resultados preliminares del análisis temporal y del territorial, explican por qué eligieron ese método y qué pregunta no pueden responder con él. Ver [qué presentar](../../proyecto/avances.qmd).
+
+Los equipos de tos ferina y sarampión trabajan con pocos casos: suavizar las tasas es obligatorio. En sarampión, la priorización debe basarse en coberturas y susceptibles acumulados. Si usan la población de otros departamentos, revisen los distritos creados en los últimos años: algunos tienen población pero no polígono, y hay que sumarlos al distrito del que se separaron.
 
 ## Lecturas
 
-- Thokala et al. (2016). *Multiple criteria decision analysis for health care decision making* [@thokala2016]
-- Moraga (2023). *Spatial Statistics for Data Science* [@moraga2023]
+Para la sesión:
+
+- @thokala2016. Guía de buenas prácticas para el análisis de decisión multicriterio en salud.
+
+Complementarias:
+
+- @moraga2023. Capítulos sobre mapeo de enfermedades, autocorrelación y modelos bayesianos con R.
+- @brewer2002. Compara métodos de clasificación para mapas epidemiológicos.
