@@ -3,6 +3,7 @@ project:
   output-dir: docs          # GitHub Pages publica desde la carpeta /docs
   resources:
     - .nojekyll
+    - R/pronostico_piura.R
   render:
     - "*.qmd"
     - "!proyecto/plantilla/"
