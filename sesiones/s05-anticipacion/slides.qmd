@@ -1,0 +1,454 @@
+---
+title: "Predicción, escenarios y alerta temprana"
+subtitle: "Inteligencia Sanitaria · Sesión 5"
+author: "Oswaldo Espinoza Hurtado"
+date: "2026-12-07"
+lang: es
+format:
+  revealjs:
+    html-math-method: mathml
+    slide-number: true
+    transition: none
+    width: 1280
+    height: 720
+    preview-links: auto
+    chalkboard: false
+    footer: "Inteligencia Sanitaria · DEAEA, FASPA-UPCH · S5"
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: ../../references.bib
+---
+
+```{r}
+#| label: configurar-codificacion
+if (.Platform$OS.type == "windows") invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
+```
+
+```{r}
+#| label: preparar
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(lubridate)
+raiz <- if (dir.exists("datos")) "." else file.path("..", "..")
+source(file.path(raiz, "R", "pronostico_piura.R"), encoding = "UTF-8")
+dengue <- read_csv(file.path(raiz, "datos", "procesados", "dengue_piura_semanal.csv"),
+                   col_types = cols(ubigeo = col_character()), show_col_types = FALSE)
+serie <- preparar_serie_s5(dengue)
+historia <- filter(serie, ano <= 2023)
+pronostico <- pronosticar_s5(historia)
+f <- pronostico$resumen
+evaluacion <- evaluar_s5(serie)
+metricas <- resumir_evaluacion_s5(evaluacion)
+p_evento <- mean(apply(pronostico$caminos > pronostico$umbral, 1, any))
+totales <- rowSums(pronostico$caminos)
+escenarios <- tibble(
+  supuesto = c("Modelo docente", "Carga 50 % mayor (hipótesis)"),
+  mediana = c(quantile(totales, .5, type = 1), quantile(round(totales * 1.5), .5, type = 1)),
+  inferior80 = c(quantile(totales, .1, type = 1), quantile(round(totales * 1.5), .1, type = 1)),
+  superior80 = c(quantile(totales, .9, type = 1), quantile(round(totales * 1.5), .9, type = 1)))
+num <- function(x, d = 0) format(round(x, d), big.mark = " ", decimal.mark = ",", trim = TRUE)
+pct <- function(x) paste0(num(100 * x, 1), " %")
+tema <- theme_minimal(base_size = 18) +
+  theme(panel.grid.minor = element_blank(), legend.position = "top",
+        plot.caption = element_text(size = 10, colour = "grey40"))
+fuente <- "NotiSP: agregado consolidado de Piura. Reconstrucción retrospectiva y modelo docente."
+```
+
+## Qué decisión quedó pendiente
+
+- **S3:** encontramos señales y estudiamos el retraso de notificación.
+- **S4:** discutimos qué diez distritos priorizar para la temporada 2024.
+- **Hoy:** necesitamos saber cuándo prepararnos y qué podría hacernos cambiar el plan.
+
+**¿Qué pediría el director además de la lista de distritos?**
+
+::: {.notes}
+18:00–18:10. Recuperar una decisión de S4. La incertidumbre de los pesos territoriales y la del pronóstico son diferentes. Hoy no se recalcula el ranking ni se atribuyen casos futuros a esos diez distritos. Presenta Oswaldo. Avance 2 desde las 20:40.
+:::
+
+## Piura prepara las primeras semanas de 2024
+
+> «Ya tengo la lista de distritos. ¿Debemos estar preparados desde enero? ¿Qué carga podría venir y cuánto puedo confiar en esa estimación?»
+
+Para el ejercicio, nos situamos **al terminar la SE 52 de 2023** y anticipamos las SE 1–4 de 2024.
+
+Usamos casos consolidados. Esta reconstrucción no reproduce el retraso ni las revisiones disponibles en aquella fecha y **no es un pronóstico actual de 2026**.
+
+## Cómo terminó 2023 en Piura {.smaller}
+
+```{r}
+#| label: cierre-2023
+#| fig-width: 11
+#| fig-height: 4.3
+ggplot(filter(historia, ano == 2023, semana >= 35), aes(semana, casos)) +
+  geom_line(colour = "#2166ac", linewidth = 1) + geom_point(colour = "#2166ac") +
+  scale_x_continuous(breaks = seq(35, 52)) +
+  labs(x = "Semana epidemiológica de 2023", y = "Casos por semana", caption = fuente) + tema
+```
+
+La SE 52 termina con **`r tail(historia$casos, 1)` casos**. ¿Qué información conservarían para anticipar enero?
+
+# Qué queremos anticipar
+
+## Cuatro preguntas con propósitos distintos {.smaller}
+
+| Propósito | Ejemplo del curso |
+|---|---|
+| Asociación | ¿La lluvia y el dengue varían juntos? |
+| Predicción | ¿Qué resultado esperamos para observaciones nuevas? |
+| Pronóstico | ¿Cuántos casos esperamos dentro de una a cuatro semanas? |
+| Escenario | ¿Qué preparación necesitaríamos bajo un supuesto de mayor carga? |
+
+Pronosticar es predecir un resultado futuro. Una asociación observada no demuestra el efecto de cambiar una intervención [@shmueli2010].
+
+::: {.notes}
+18:10–18:30. Predicción también puede referirse a una observación nueva sin ser una fecha futura. El escenario condiciona un resultado a supuestos, sin asignarles por defecto una probabilidad de ocurrencia. Pide clasificar un ejemplo de cada equipo.
+:::
+
+## Detección, nowcast y pronóstico {.smaller}
+
+| Pregunta | Tiempo al que se refiere | Qué necesitamos |
+|---|---|---|
+| ¿Hubo una señal? | Semanas observadas | Referencia o umbral de S3 |
+| ¿Cuántos casos de la última semana faltan por llegar? | Semana ya ocurrida | Proceso de notificación y sus retrasos |
+| ¿Qué carga podría venir? | Semanas futuras | Historia disponible y un modelo evaluado |
+
+Si la última semana está incompleta, esa incertidumbre debe llegar también al pronóstico.
+
+## Una ficha antes de modelar
+
+- **Usuario:** DIRESA Piura, para preparar sus equipos.
+- **Resultado:** casos notificados de dengue por semana en el departamento.
+- **Emisión:** cierre de 2023, SE 52. **Horizonte:** cuatro semanas.
+- **Comparación:** repetir el último conteo observado.
+- **Revisión:** cada semana, cuando llegue información nueva.
+
+Un pronóstico regional no identifica por sí solo los distritos donde habrá casos ni cuántos pacientes necesitarán hospitalización.
+
+## ¿Qué datos estaban disponibles?
+
+- Usaremos el calendario y los casos anteriores a cada fecha de emisión.
+- Las semanas futuras tienen fechas conocidas, pero sus casos todavía no se conocen.
+- La lluvia futura observada, las clasificaciones finales y los totales anuales pueden contener información que entonces faltaba.
+
+**¿Qué pasaría si probáramos el modelo con datos que usamos también para elegirlo?**
+
+# Un pronóstico que podamos comprobar
+
+## La referencia más sencilla
+
+> «Si no tengo evidencia de un cambio, repito en cada semana futura el último conteo disponible».
+
+En nuestro punto de partida, la referencia ingenua (*naive*) da **163 casos en cada una de las cuatro semanas**.
+
+Es fácil de explicar y nos permite preguntar si el modelo adicional realmente mejora el pronóstico [@hyndman2021].
+
+::: {.notes}
+18:30–18:55. El valor es una referencia puntual, no una garantía ni un intervalo. El ejercicio compara su error absoluto con el de la mediana predictiva del modelo. No calculamos intervalos para la referencia, por lo que no se compara su interval score con el del modelo.
+:::
+
+## Modelo de conteos con estacionalidad
+
+$$
+\begin{aligned}
+Y_t &\sim\operatorname{BinNeg}(\mu_t,\theta)\\
+\log(\mu_t)&=\beta_0+\beta_1\log(1+Y_{t-1})+\\
+&\quad\beta_2\sin(2\pi s/52{,}18)+\beta_3\cos(2\pi s/52{,}18)
+\end{aligned}
+$$
+
+- La semana previa aporta el nivel reciente de casos.
+- Seno y coseno representan un ciclo anual sencillo.
+- La binomial negativa permite variabilidad mayor que la Poisson.
+
+Incluimos años epidémicos porque queremos anticipar carga, mientras que la línea basal de S3 podía excluirlos para detectar excesos.
+
+::: {.notes}
+La fórmula es una especificación docente, no un método universal para dengue. Se conserva al evaluar todos los orígenes. Entrenamiento desde 2014, sin seleccionar años por su resultado posterior. 52,18 aproxima semanas por año; el calendario epidemiológico conserva las semanas 53. No se interpreta beta1 ni los armónicos como efectos causales.
+:::
+
+## Cómo simulamos las cuatro semanas
+
+1. Para la primera semana usamos el último conteo de la historia.
+2. Simulamos un conteo futuro con la distribución del modelo.
+3. Para la siguiente semana usamos ese conteo simulado y repetimos el proceso.
+
+Repetimos el recorrido **4000 veces**. Cada camino es un futuro posible bajo los supuestos del modelo.
+
+Introducir los casos reales de enero como rezagos daría una ventaja que no tendríamos al emitir las cuatro semanas juntas.
+
+## Un intervalo para casos futuros {.smaller}
+
+```{r}
+#| label: abanico-pronostico
+#| fig-width: 11
+#| fig-height: 4.3
+ggplot() +
+  geom_line(data = tail(historia, 8), aes(fecha, casos), colour = "grey35", linewidth = .8) +
+  geom_ribbon(data = f, aes(fecha, ymin = inferior95, ymax = superior95), fill = "#dbe9f6") +
+  geom_ribbon(data = f, aes(fecha, ymin = inferior80, ymax = superior80), fill = "#94bce0") +
+  geom_line(data = f, aes(fecha, mediana), colour = "#2166ac", linewidth = 1) +
+  geom_point(data = f, aes(fecha, mediana), colour = "#2166ac", size = 2) +
+  geom_line(data = f, aes(fecha, naive), colour = "#b2182b", linetype = 2) +
+  geom_vline(xintercept = as.numeric(max(historia$fecha)) + 3.5, linetype = 3) +
+  scale_x_date(date_labels = "%d/%m", date_breaks = "2 weeks") +
+  labs(x = "Inicio de semana epidemiológica", y = "Casos por semana",
+       subtitle = "Azul: mediana e intervalos 80 % y 95 %. Rojo: referencia ingenua", caption = fuente) +
+  tema + theme(plot.subtitle = element_text(size = 13))
+```
+
+Las bandas describen **casos futuros**. Un intervalo para la media estimada respondería otra pregunta.
+
+## Qué incertidumbre representa la banda
+
+- Incluye la variación de conteos y la propagación de caminos entre semanas.
+- Mantiene fijos los coeficientes y la dispersión estimados.
+- No incorpora incertidumbre de parámetros, retraso de notificación ni cambios en vigilancia o transmisión que el modelo omite.
+
+El 80 % es un nivel **nominal**. Debemos comprobar cuántas observaciones futuras quedan dentro y cuánto mide la banda [@bracher2021].
+
+## Pausa
+
+**10 minutos.**
+
+Al volver, veremos si la estimación mejora la referencia y cómo usaríamos sus resultados para prepararnos.
+
+# Probar antes de confiar
+
+## Validación de origen móvil
+
+```{r}
+#| label: origenes
+#| fig-width: 11
+#| fig-height: 4.3
+demo <- bind_rows(lapply(1:4, function(i) tibble(
+  origen = paste("Emisión", i), semana = 1:20,
+  uso = ifelse(1:20 <= 4*i, "Historia disponible",
+               ifelse(1:20 <= 4*i+4, "Evaluar después", "Todavía no usar")))))
+ggplot(demo, aes(semana, factor(origen, levels = rev(paste("Emisión", 1:4))), fill = uso)) +
+  geom_tile(colour = "white") +
+  scale_fill_manual(values = c("Historia disponible" = "#2166ac", "Evaluar después" = "#e08214", "Todavía no usar" = "grey90")) +
+  labs(x = "Semanas consecutivas (esquema)", y = NULL, fill = NULL) + tema
+```
+
+Entrenamos con el pasado, emitimos cuatro semanas y recién después comparamos con lo observado [@hyndman2021; @funk2019].
+
+::: {.notes}
+19:05–19:30. Ejemplo gráfico esquemático. En el cálculo real hay 13 orígenes antes de las SE 1, 5, ..., 49 de 2023. Se actualiza el ajuste en cada origen y se evalúan h1 a h4 sin usar sus conteos para simular ese bloque. Son 52 predicciones, 13 por horizonte. Los diseños de modelo están fijados para este ejercicio retrospectivo, no se afirma un registro prospectivo ciego. No comparar 2023 entre muchos modelos y luego reportarlo como prueba final independiente.
+:::
+
+## Qué vamos a medir
+
+| Medida | Pregunta que responde |
+|---|---|
+| Error absoluto medio (MAE) | ¿Cuánto se aleja el valor central, en casos? |
+| Cobertura del intervalo 80 % | ¿Qué proporción de observaciones quedó dentro? |
+| Amplitud | ¿Cuánto abarca el intervalo? |
+| Interval score 80 % | ¿Cómo combina amplitud y penalizaciones por quedar fuera? |
+
+Para MAE e interval score, un valor menor es mejor. Cubrir casi todo con una banda enorme también limita la utilidad [@bracher2021].
+
+## Resultados de la evaluación de 2023 {.smaller}
+
+```{r}
+#| label: tabla-validacion
+metricas |>
+  transmute(`Semanas adelante` = horizonte, n,
+            `MAE ingenuo` = round(MAE_naive), `MAE modelo` = round(MAE_nb),
+            `Cobertura 80 %` = pct(cobertura80),
+            `Amplitud media` = round(ancho80)) |>
+  knitr::kable(align = c("c", "c", "r", "r", "r", "r"))
+```
+
+Hay **13 predicciones por horizonte**. El modelo mejora el MAE en este ejercicio, pero las bandas son amplias y la evaluación cubre un solo año.
+
+**¿Qué horizonte les parece más útil para preparar al equipo y por qué?**
+
+## Dónde se equivoca el pronóstico {.smaller}
+
+```{r}
+#| label: errores-validacion
+#| fig-width: 11
+#| fig-height: 4.2
+evaluacion |>
+  filter(horizonte == 4) |>
+  select(fecha, Observado = observado, Modelo = mediana, Ingenuo = naive) |>
+  pivot_longer(-fecha, names_to = "serie", values_to = "casos") |>
+  ggplot(aes(fecha, casos, colour = serie, linetype = serie)) +
+  geom_line(linewidth = .9) + geom_point(size = 1.8) +
+  scale_colour_manual(values = c("Observado" = "grey25", "Modelo" = "#2166ac", "Ingenuo" = "#b2182b")) +
+  scale_x_date(date_labels = "%m/%Y", date_breaks = "3 months") +
+  labs(x = "Semana objetivo de 2023 (13 bloques)", y = "Casos", colour = NULL, linetype = NULL,
+       subtitle = "Solo horizonte de cuatro semanas. Revisar también ascenso, pico y descenso") +
+  tema + theme(plot.subtitle = element_text(size = 13))
+```
+
+Para evaluar una alerta, revisamos además falsas alarmas, eventos omitidos y tiempo útil antes del evento [@hussain2018].
+
+## La información llega con fecha
+
+Supongamos un predictor de lluvia con **rezago de cuatro semanas**:
+
+| Semana que anticipamos | Lluvia que usaríamos | ¿Ya ocurrió al emitir en t? |
+|---|---|---|
+| t + 1 | t − 3 | Sí |
+| t + 4 | t | Sí |
+| t + 5 | t + 1 | Todavía no |
+
+Que haya ocurrido no garantiza que el dato ya estuviera publicado. Para plazos mayores necesitamos un pronóstico meteorológico o un escenario explícito.
+
+## De la lluvia regional al distrito
+
+- S3 relacionó dengue con una serie de lluvia resumida en cuatro puntos de Piura.
+- S4 presentó estadísticas zonales para resumir un ráster en cada distrito.
+- El CSV regional no contiene esos promedios distritales. Copiar su valor a todos los distritos no recupera la variación espacial.
+
+La práctica incluye una ampliación de estadísticas zonales con un **ráster simulado**, identificada como tal. Para aplicarlo realmente se necesitan capas observadas, fechas y cobertura verificadas.
+
+::: {.notes}
+Cumplir el puente de S4 sin presentar el promedio de cuatro puntos como una exposición distrital. La ampliación no consume el taller de 40 minutos. El código de descarga existente usa Historical Weather API sin seleccionar explícitamente el modelo meteorológico, por lo que aquí evitamos dar por verificado que la extracción corresponde exclusivamente a ERA5. Se conserva la descripción verificable: reanálisis histórico vía Open-Meteo, promedio de cuatro puntos. No se cambia el material anterior.
+:::
+
+# Del resultado a la preparación
+
+## Volvamos al cierre de 2023 {.smaller}
+
+```{r}
+#| label: tabla-pronostico
+f |>
+  transmute(`SE 2024` = semana, `Referencia` = naive, `Mediana` = mediana,
+            `Inferior 80 %` = inferior80, `Superior 80 %` = superior80) |>
+  knitr::kable(align = c("c", "r", "r", "r", "r"))
+```
+
+Reajustamos con la historia hasta SE 52 de 2023. Las cifras de 2024 quedan fuera del ajuste.
+
+La amplitud crece al avanzar el horizonte. El pronóstico orienta preparación y necesita actualización semanal.
+
+::: {.notes}
+19:30–19:50. La fórmula y simulación no se cambian tras ver 2024. El ejercicio se desarrolla con datos consolidados e implica una reconstrucción retrospectiva optimista respecto de la disponibilidad real. Evitar afirmar que se validó operativamente o que estas probabilidades están calibradas para activar alertas oficiales.
+:::
+
+## ¿Qué haremos si la carga resulta mayor? {.smaller}
+
+**Total de cuatro semanas bajo dos supuestos:**
+
+```{r}
+#| label: tabla-escenarios
+escenarios |>
+  mutate(across(where(is.numeric), round)) |>
+  rename(`Supuesto` = supuesto, `Mediana` = mediana,
+         `Inferior 80 %` = inferior80, `Superior 80 %` = superior80) |>
+  knitr::kable(align = c("l", "r", "r", "r"))
+```
+
+El segundo supuesto multiplica por 1,5 la carga total de cada camino. Es una **prueba de preparación**, sin probabilidad asignada al supuesto. No estima el efecto de la lluvia ni los casos evitados por brigadas.
+
+## Un evento y una regla para discutir
+
+**Evento docente:** alguna de las próximas cuatro semanas supera **250 casos regionales**.
+
+Con los caminos del modelo, su probabilidad condicional es **`r pct(p_evento)`**. No sumamos las cuatro probabilidades semanales.
+
+El umbral de 250 y los límites de la regla siguiente son **hipótesis del ejercicio**, no umbrales oficiales ni una estimación de camas o brigadas necesarias.
+
+## Preparación con responsables {.smaller}
+
+**Propuesta docente, sujeta a evaluación y acuerdo local:**
+
+| Probabilidad del evento de cuatro semanas | Preparación propuesta | Responsable propuesto |
+|---|---|---|
+| Menos de 30 % | Mantener seguimiento semanal y verificar datos nuevos | Epidemiología |
+| 30 % a menos de 60 % | Confirmar disponibilidad de equipos y logística | Epidemiología y operaciones |
+| 60 % o más | Reunir al decisor y revisar el plan con información distrital actualizada | DIRESA y responsables territoriales |
+
+Una señal observada o una obligación de respuesta del evento requiere su propia valoración aunque el modelo dé probabilidad baja.
+
+## ¿Cambia la decisión con otro límite?
+
+| Límite elegido para coordinar revisión del plan | ¿Se activaría en el ejemplo? |
+|---|---|
+| 50 % | `r ifelse(p_evento >= .5, "Sí", "No")` |
+| 60 % | `r ifelse(p_evento >= .6, "Sí", "No")` |
+| 80 % | `r ifelse(p_evento >= .8, "Sí", "No")` |
+
+La elección depende del costo de prepararse innecesariamente y del costo de llegar tarde. Debe acordarse antes de evaluar sus resultados.
+
+En S4 cambiaban los distritos al cambiar los pesos. Aquí puede cambiar el momento de preparación al cambiar la regla.
+
+## ¿Qué ocurrió en las semanas reservadas? {.smaller}
+
+```{r}
+#| label: prueba-2024
+#| fig-width: 11
+#| fig-height: 4.1
+observado_2024 <- filter(serie, ano == 2024, semana <= 4)
+ggplot(f, aes(semana)) +
+  geom_ribbon(aes(ymin = inferior80, ymax = superior80), fill = "#b9d1e8") +
+  geom_line(aes(y = mediana, colour = "Modelo"), linewidth = 1) +
+  geom_line(aes(y = naive, colour = "Ingenuo"), linetype = 2, linewidth = 1) +
+  geom_line(data = observado_2024, aes(y = casos, colour = "Observado"), linewidth = 1) +
+  geom_point(data = observado_2024, aes(y = casos, colour = "Observado"), size = 2) +
+  scale_colour_manual(values = c("Modelo" = "#2166ac", "Ingenuo" = "#b2182b", "Observado" = "grey20")) +
+  scale_x_continuous(breaks = 1:4) +
+  labs(x = "Semana epidemiológica de 2024", y = "Casos", colour = NULL,
+       subtitle = "Banda predictiva 80 %. Estas cuatro observaciones no ajustaron el modelo") +
+  tema + theme(plot.subtitle = element_text(size = 13))
+```
+
+Cuatro observaciones sirven para discutir un resultado. No bastan para demostrar calibración ni utilidad operativa sostenida.
+
+## Adaptarlo al evento y a la decisión {.smaller}
+
+| Evento | Qué componente prospectivo considerar | Qué comprobar |
+|---|---|---|
+| Dengue | Carga semanal y probabilidad de superar un umbral acordado | Historia, clima disponible, rezagos y retraso |
+| Tos ferina | Escenarios de casos por edad y preparación de recursos | Conteos bajos, edad, subnotificación y denominador |
+| Sarampión | Escenarios de introducción y propagación, coberturas y vigilancia | Cohortes, dosis, inmunidad y vínculos entre territorios |
+
+Una previsión baja no reemplaza la respuesta que establezcan los protocolos del evento. La susceptibilidad no se obtiene simplemente como 100 menos una cobertura administrativa.
+
+## Ejercicio de equipos: preparar una respuesta
+
+**Cinco minutos de trabajo y cinco de puesta en común.**
+
+- ¿Qué resultado anticiparán y con cuánta anticipación lo necesita su decisor?
+- ¿Qué referencia o escenario pueden justificar con sus fuentes?
+- Propongan una condición que cambie la preparación, quién debe revisarla y cuándo se actualizará.
+
+La regla debe incluir qué harán si la información llega incompleta o contradice el pronóstico.
+
+::: {.notes}
+19:50–20:00. Una intervención breve por equipo. Para sarampión aceptar un escenario transparente sin exigir una regresión de conteos. Mantener el criterio del encargo: un umbral o un escenario simple puede ser suficiente si responde al requerimiento y declara incertidumbre.
+:::
+
+## Para el producto final
+
+El decisor debería poder encontrar:
+
+- Qué podría ocurrir, dónde se aplica y en qué plazo.
+- Cómo se comprobó el método y qué incertidumbre queda fuera.
+- Qué decisión cambiaría con el resultado y quién la revisará.
+
+En S6 trabajaremos cómo comunicar ese mensaje sin ocultar las limitaciones.
+
+## Antes de cerrar
+
+**Conversemos sobre estas tres preguntas:**
+
+1. Para emitir cuatro semanas juntas, ¿pueden usar los casos reales de la segunda semana como predictor de la tercera?
+2. ¿Un intervalo nominal de 80 % demuestra por sí solo que acertará ocho de cada diez veces?
+3. ¿Qué dato o supuesto podría cambiar la preparación de su equipo?
+
+::: {.notes}
+Recoger al cierre del taller o en el minuto final sin afectar el tiempo de las exposiciones. Clave docente: los rezagos futuros deben simularse o proceder de información disponible al emitir, el nivel nominal necesita evaluación de cobertura/amplitud y la tercera respuesta debe vincular un dato concreto con la preparación. No crear evaluación adicional.
+:::
+
+## Referencias {.smaller .scrollable}
+
+::: {#refs}
+:::

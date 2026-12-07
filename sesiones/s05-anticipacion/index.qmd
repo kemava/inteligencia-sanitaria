@@ -3,28 +3,78 @@ title: "S5 · Predicción, escenarios y alerta temprana"
 subtitle: "Lunes 7 de diciembre de 2026"
 ---
 
+**Docente de la sesión:** Oswaldo Espinoza Hurtado.
+
 ## Objetivos
 
-- Distinguir asociación, predicción, pronóstico y escenario.
-- Construir un componente prospectivo simple, con intervalos y validación fuera de la muestra.
-- Traducir el resultado a niveles de alerta con acciones asociadas.
+Al terminar la sesión, el estudiante podrá:
+
+- Distinguir asociación, predicción, pronóstico y escenario, y elegir qué necesita su decisor.
+- Construir un pronóstico a cuatro semanas con intervalos predictivos y compararlo con una referencia sencilla.
+- Evaluar errores e intervalos en semanas que el modelo todavía no ha visto, respetando el orden temporal.
+- Identificar qué predictores estaban disponibles al emitir el pronóstico y evitar usar información del futuro.
+- Proponer una regla docente de preparación con acciones y responsables, explicando sus supuestos y límites.
+
+## Pregunta de la sesión
+
+En S3 estudiamos cuándo había señal y qué ocurre con las semanas incompletas. En S4 priorizamos diez distritos para preparar la temporada 2024. Ahora la DIRESA pregunta cuándo necesita estar preparada:
+
+> Al terminar 2023, ¿qué carga de dengue podríamos anticipar para las próximas cuatro semanas en Piura, qué tan bien funciona ese pronóstico y qué preparación justificaría?
+
+Usamos una **reconstrucción retrospectiva con casos consolidados**, no un pronóstico actual de diciembre de 2026. El pronóstico es departamental: la lista distrital de S4 necesita además información local actualizada.
 
 ## Contenidos
 
-- Explicar frente a predecir [@shmueli2010].
-- Predictores y rezagos: clima para dengue; coberturas y susceptibles para sarampión y tos ferina.
-- Validación de origen móvil y evaluación de pronósticos [@funk2019; @bracher2021].
-- Sistemas de alerta temprana para dengue [@lowe2014; @hussain2018].
+- Asociación, predicción, pronóstico y escenario [@shmueli2010].
+- Horizonte, fecha de emisión y diferencia entre detección, nowcasting y pronóstico.
+- Referencia ingenua y modelo binomial negativo con estacionalidad y semana previa.
+- Simulación de caminos futuros e intervalos predictivos, con sus fuentes de incertidumbre.
+- Validación de origen móvil: error absoluto, cobertura, amplitud e interval score [@hyndman2021; @funk2019; @bracher2021].
+- Disponibilidad de clima y rezagos; límites del agregado regional y de los indicadores de vacunación.
+- Escenarios de carga, reglas de preparación y evaluación de alertas [@lowe2014; @hussain2018].
+- Adaptación a los tres eventos y preparación del componente prospectivo para el producto final.
 
 ## Materiales
 
-Se publican el 7 de diciembre.
+| Material | Enlace |
+|---|---|
+| Diapositivas | [Ver en el navegador](slides.qmd) (pantalla completa: tecla `F`) |
+| Práctica 5 | [¿Cuándo debemos estar preparados para las próximas semanas?](practica.qmd) |
+| Código de apoyo | [Funciones de pronóstico y validación](../../R/pronostico_piura.R), incluidas en el repositorio |
+| Datos | `dengue_piura_semanal.csv` y `precipitacion_piura_semanal.csv`, en `datos/procesados/` |
+| Continuidad con S4 | [Priorización territorial](../s04-territorial/index.qmd) y [fichas de análisis espacial](../../referencia/analisis-espacial.qmd) |
+
+Descarguen la versión actual del repositorio y abran `inteligencia-sanitaria.Rproj`. El ejercicio usa archivos locales y paquetes del instalador del curso; no descarga datos al renderizar. La ampliación de estadísticas zonales usa `terra` y `sf` y queda fuera del taller principal.
+
+## Organización
+
+| Horario (Lima) | Actividad |
+|---|---|
+| 18:00–18:10 | Qué decisión queda pendiente después de S3 y S4 |
+| 18:10–18:30 | Qué anticipamos, para cuándo y con qué información |
+| 18:30–18:55 | Referencia, modelo de conteos e intervalos predictivos |
+| 18:55–19:05 | Pausa |
+| 19:05–19:30 | Validación en el tiempo y disponibilidad de predictores |
+| 19:30–19:50 | Escenarios y reglas de preparación |
+| 19:50–20:00 | Ejercicio de equipos: una decisión, un disparador y un responsable |
+| 20:00–20:40 | Taller guiado: práctica 5 |
+| 20:40–21:55 | Avance 2: 5 equipos × (8 min + 7 min de preguntas) |
+| 21:55–22:00 | Cierre y puente hacia el producto final |
 
 ## Proyecto
 
-**Avance 2.** Ver [Avances](../../proyecto/avances.qmd).
+**Avance 2 (20 %).** Se mantienen los requisitos acordados: problema y pregunta, bases, inconvenientes, metodología y roles actualizados; resultados preliminares temporales y territoriales; cómo resolvieron los inconvenientes y **el plan para el componente prospectivo**. No se exige incorporar un modelo nuevo y validado durante esta misma sesión. Ver [Avances](../../proyecto/avances.qmd) y [rúbrica](../../proyecto/rubrica.qmd).
+
+La práctica aporta un ejemplo que cada equipo puede adaptar antes del producto final. Un umbral o un escenario bien justificado puede cumplir el componente prospectivo del encargo. Para sarampión o conteos muy bajos, la elección requiere un enfoque específico al evento.
 
 ## Lecturas
 
-- Shmueli (2010). *To explain or to predict?* [@shmueli2010]
-- Hyndman y Athanasopoulos (2021). *Forecasting: Principles and Practice* [@hyndman2021]
+Para la sesión:
+
+- Shmueli (2010). *To explain or to predict?* [@shmueli2010]. Distinguir el propósito explicativo del predictivo.
+- Hyndman y Athanasopoulos (2021). *Forecasting: Principles and Practice* [@hyndman2021]. Revisar referencia, intervalos y validación temporal en el capítulo 5.
+
+Complementarias:
+
+- Bracher et al. (2021). Evaluación de pronósticos con intervalos [@bracher2021].
+- Hussain-Alkhateeb et al. (2018). Cómo vincular indicadores de alarma con una respuesta y evaluar el sistema [@hussain2018].
