@@ -382,6 +382,20 @@ Kevin Martel Vasquez
 </div></div>
 <p>Con quintiles, 13 distritos quedan en la clase más alta. Con intervalos iguales, solo 2. Ninguna de las dos clasificaciones es la correcta: la elección depende del mensaje y debe declararse <span class="citation" data-cites="brewer2002">(<a href="#/referencias" role="doc-biblioref" onclick="">Brewer y Pickle 2002</a>)</span>.</p>
 </section>
+<section id="el-problema-de-la-unidad-de-área-modificable" class="slide level2 smaller">
+<h2>El problema de la unidad de área modificable</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img data-src="img/maup_agregacion.jpg" style="width:100.0%"></p>
+</div><div class="column" style="width:52%;">
+<p><img data-src="img/maup_mapas.png" style="width:100.0%"></p>
+</div></div>
+<p>Los mismos datos, agrupados de otra forma, producen patrones distintos. El problema tiene dos caras. La <strong>escala</strong> es cuántas unidades se usan: distritos, provincias o departamentos. La <strong>zonificación</strong> es dónde se trazan los límites, aun con el mismo número de unidades <span class="citation" data-cites="openshaw1984">(<a href="#/referencias" role="doc-biblioref" onclick="">Openshaw 1984</a>)</span>.</p>
+<p>En epidemiología casi nunca elegimos las unidades: vienen dadas por la división administrativa. Lo que sí podemos hacer es comprobar si el resultado se mantiene a otra escala.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figuras: elaboración propia.</p>
+</div>
+</section>
 <section id="la-unidad-de-análisis-cambia-el-patrón" class="slide level2 smaller">
 <h2>La unidad de análisis cambia el patrón</h2>
 <div class="columns">
@@ -469,6 +483,14 @@ Kevin Martel Vasquez
 </table>
 <p>Hoy los veremos para conocerlos. Cada equipo elegirá uno para su proyecto.</p>
 </section>
+<section id="autocorrelación-espacial-tres-patrones" class="slide level2 smaller">
+<h2>Autocorrelación espacial: tres patrones</h2>
+
+<img data-src="img/moran_patrones.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><p>Con autocorrelación <strong>positiva</strong>, los valores parecidos están juntos y el índice de Moran es mayor que cero. Sin patrón, queda cerca de su valor esperado, −1/(n − 1), casi cero. Con autocorrelación <strong>negativa</strong>, los valores se alternan como en un tablero de ajedrez; en enfermedades transmisibles es rara.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figura: patrones hipotéticos. Elaboración propia.</p>
+</div>
+</section>
 <section id="los-distritos-vecinos-se-parecen" class="slide level2 smaller">
 <h2>¿Los distritos vecinos se parecen?</h2>
 <div class="columns">
@@ -487,6 +509,15 @@ Kevin Martel Vasquez
 <p>El índice de Moran es 0,69, con p = 0,001 por permutaciones <span class="citation" data-cites="moran1950">(<a href="#/referencias" role="doc-biblioref" onclick="">Moran 1950</a>)</span>.</p>
 <p>La autocorrelación es positiva, pero miren el gráfico: la arrastran los distritos de sierra de Ayabaca y Huancabamba, con muy pocos casos y vecinos igual de bajos. Buena parte del patrón es costa frente a sierra, es decir, altitud. El índice es global y no dice dónde están las zonas.</p>
 </div></div>
+</section>
+<section id="lisa-cómo-se-clasifica-cada-distrito" class="slide level2 smaller">
+<h2>LISA: cómo se clasifica cada distrito</h2>
+
+<img data-src="img/lisa_clasificacion.png" class="quarto-figure quarto-figure-center r-stretch" style="width:92.0%"><p>Cada distrito (el cuadro central) se compara con el promedio de sus vecinos. <strong>Alto-Alto</strong> y <strong>Bajo-Bajo</strong> son conglomerados: el distrito se parece a su entorno. <strong>Alto-Bajo</strong> y <strong>Bajo-Alto</strong> son valores atípicos: un distrito alto rodeado de bajos, o al revés.</p>
+<p>Para la vigilancia, un Alto-Bajo puede ser un foco nuevo; un Bajo-Alto, un distrito que notifica menos que sus vecinos.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figura: elaboración propia.</p>
+</div>
 </section>
 <section id="conglomerados-locales-lisa" class="slide level2 smaller">
 <h2>Conglomerados locales (LISA)</h2>
@@ -507,6 +538,23 @@ Kevin Martel Vasquez
 <p>Getis-Ord Gi* responde algo parecido: busca zonas donde el distrito y sus vecinos tienen valores altos <span class="citation" data-cites="ord1995">(<a href="#/referencias" role="doc-biblioref" onclick="">Ord y Getis 1995</a>)</span>. En R ambos están en <code>spdep</code>.</p>
 </div></div>
 </section>
+<section id="cómo-funciona-el-barrido-de-kulldorff" class="slide level2 smaller">
+<h2>Cómo funciona el barrido de Kulldorff</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/kulldorff_radios.png" class="quarto-figure quarto-figure-center" style="width:62.0%"></p>
+</figure>
+</div>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Un círculo se centra en cada área y crece hasta un máximo (por ejemplo, 20 % de la población). El de mayor razón de verosimilitud es el conglomerado más probable; su valor p sale de simulaciones. En el ejemplo, O/E = 3; el RR informado compara dentro con fuera y no siempre coincide con O/E.</p>
+</div><div class="column" style="width:45%;">
+<p><img data-src="img/kulldorff_obs_esp.png" style="width:100.0%"></p>
+</div></div>
+<div style="font-size: 55%; color: #666;">
+<p>Figuras: elaboración propia (datos simulados).</p>
+</div>
+</section>
 <section id="estadístico-de-barrido-de-kulldorff" class="slide level2 smaller">
 <h2>Estadístico de barrido de Kulldorff</h2>
 <div class="columns">
@@ -521,10 +569,19 @@ Kevin Martel Vasquez
 </div>
 </div>
 </div><div class="column" style="width:45%;">
-<p>Recorre el territorio con círculos de tamaño creciente y compara los casos dentro y fuera de cada círculo <span class="citation" data-cites="kulldorff1997">(<a href="#/referencias" role="doc-biblioref" onclick="">Kulldorff 1997</a>)</span>. La significancia se obtiene por simulación.</p>
+<p>Resultado en Piura, 2019–2023, con círculos de hasta 20 % de la población <span class="citation" data-cites="kulldorff1997">(<a href="#/referencias" role="doc-biblioref" onclick="">Kulldorff 1997</a>)</span>.</p>
 <p>El conglomerado más probable es Castilla y Piura, con 1,61 veces los casos esperados. Hay además 12 conglomerados secundarios significativos.</p>
 <p>Con casi 100 000 casos, casi cualquier exceso resulta significativo. Que sea significativo no quiere decir que sea relevante para decidir.</p>
 </div></div>
+</section>
+<section id="barrido-espacio-temporal" class="slide level2 smaller">
+<h2>Barrido espacio-temporal</h2>
+
+<img data-src="img/kulldorff_espacio_tiempo.png" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"><p>La ventana deja de ser un círculo y pasa a ser un cilindro: la base es el área y la altura, un periodo. Así el barrido busca dónde <strong>y cuándo</strong> hubo un exceso.</p>
+<p>En la versión prospectiva solo se evalúan los cilindros que terminan en la semana actual. Sirve para vigilancia rutinaria: detecta conglomerados que siguen activos <span class="citation" data-cites="kulldorff2001">(<a href="#/referencias" role="doc-biblioref" onclick=""><strong>kulldorff2001?</strong></a>)</span>. Se ejecuta en SaTScan, que es gratuito, o desde R con <code>rsatscan</code>.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figura: elaboración propia.</p>
+</div>
 </section>
 <section id="cómo-avanzó-la-epidemia-de-2023" class="slide level2 smaller">
 <h2>¿Cómo avanzó la epidemia de 2023?</h2>
@@ -558,6 +615,23 @@ Kevin Martel Vasquez
 <p>La regresión geográficamente ponderada (GWR) estima coeficientes distintos para cada zona. Muestra si la asociación con la pobreza es más fuerte en el Alto Piura que en la costa <span class="citation" data-cites="fotheringham2002">(<a href="#/referencias" role="doc-biblioref" onclick="">Fotheringham et&nbsp;al. 2002</a>)</span>.</p>
 <p>Ambos métodos están expuestos a la falacia ecológica. Con 65 distritos, GWR tiene poca información en cada ventana local.</p>
 <p>Con las covariables simuladas del curso, estos modelos sirven para practicar el código, pero no para sacar conclusiones.</p>
+</section>
+<section id="gwr-una-asociación-por-zona" class="slide level2 smaller">
+<h2>GWR: una asociación por zona</h2>
+
+<img data-src="img/gwr_global_local.png" class="quarto-figure quarto-figure-center r-stretch" style="width:72.0%"><p>La regresión global estima una sola pendiente para todo el territorio. GWR estima una en cada zona: en unas la lluvia se asocia con más dengue, en otras con menos, y en otras no hay relación. Una pendiente global puede ocultar asociaciones opuestas.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figura: elaboración propia (datos simulados).</p>
+</div>
+</section>
+<section id="gwr-el-ancho-de-banda" class="slide level2 smaller">
+<h2>GWR: el ancho de banda</h2>
+
+<img data-src="img/gwr_ancho_banda.png" class="quarto-figure quarto-figure-center r-stretch" style="width:85.0%"><p>Para estimar la regresión en un punto (rojo), GWR pondera las demás observaciones con un núcleo gaussiano: las cercanas pesan más. El <strong>ancho de banda</strong> decide hasta dónde llega esa influencia.</p>
+<p>Con un ancho de banda pequeño, cada estimación usa pocas observaciones y es inestable. Con uno amplio, todas las zonas se parecen y el resultado se acerca a la regresión global. Se elige por validación cruzada o por AICc; el ancho adaptativo usa un número fijo de vecinos en lugar de una distancia <span class="citation" data-cites="fotheringham2002">(<a href="#/referencias" role="doc-biblioref" onclick="">Fotheringham et&nbsp;al. 2002</a>)</span>.</p>
+<div style="font-size: 55%; color: #666;">
+<p>Figura: elaboración propia.</p>
+</div>
 </section>
 <section id="accesibilidad-y-capacidad-de-respuesta" class="slide level2">
 <h2>Accesibilidad y capacidad de respuesta</h2>

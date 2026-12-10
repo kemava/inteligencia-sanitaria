@@ -312,6 +312,25 @@ mapa_clases(cortes_i, "Intervalos iguales")
 
 Con quintiles, `r sum(d$tasa >= cortes_q[5])` distritos quedan en la clase más alta. Con intervalos iguales, solo `r sum(d$tasa >= cortes_i[5])`. Ninguna de las dos clasificaciones es la correcta: la elección depende del mensaje y debe declararse [@brewer2002].
 
+## El problema de la unidad de área modificable {.smaller}
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/maup_agregacion.jpg){width=100%}
+:::
+::: {.column width="52%"}
+![](img/maup_mapas.png){width=100%}
+:::
+::::
+
+Los mismos datos, agrupados de otra forma, producen patrones distintos. El problema tiene dos caras. La **escala** es cuántas unidades se usan: distritos, provincias o departamentos. La **zonificación** es dónde se trazan los límites, aun con el mismo número de unidades [@openshaw1984].
+
+En epidemiología casi nunca elegimos las unidades: vienen dadas por la división administrativa. Lo que sí podemos hacer es comprobar si el resultado se mantiene a otra escala.
+
+::: {style="font-size: 55%; color: #666;"}
+Figuras: elaboración propia.
+:::
+
 ## La unidad de análisis cambia el patrón {.smaller}
 
 :::: {.columns}
@@ -387,6 +406,16 @@ d$lisa <- ifelse(lisa[, "Pr(z != E(Ii)) Sim"] < 0.05,
                  cuad[as.character(attr(lisa, "quadr")$mean)], "No significativo")
 ```
 
+## Autocorrelación espacial: tres patrones {.smaller}
+
+![](img/moran_patrones.png){width=88% fig-align="center"}
+
+Con autocorrelación **positiva**, los valores parecidos están juntos y el índice de Moran es mayor que cero. Sin patrón, queda cerca de su valor esperado, −1/(n − 1), casi cero. Con autocorrelación **negativa**, los valores se alternan como en un tablero de ajedrez; en enfermedades transmisibles es rara.
+
+::: {style="font-size: 55%; color: #666;"}
+Figura: patrones hipotéticos. Elaboración propia.
+:::
+
 ## ¿Los distritos vecinos se parecen? {.smaller}
 
 :::: {.columns}
@@ -414,6 +443,19 @@ La autocorrelación es positiva, pero miren el gráfico: la arrastran los distri
 :::
 ::::
 
+## LISA: cómo se clasifica cada distrito {.smaller}
+
+![](img/lisa_clasificacion.png){width=92% fig-align="center"}
+
+Cada distrito (el cuadro central) se compara con el promedio de sus vecinos. **Alto-Alto** y **Bajo-Bajo** son conglomerados: el distrito se parece a su entorno. **Alto-Bajo** y **Bajo-Alto** son valores atípicos: un distrito alto rodeado de bajos, o al revés.
+
+Para la vigilancia, un Alto-Bajo puede ser un foco nuevo; un Bajo-Alto, un distrito que notifica menos que sus vecinos.
+
+
+::: {style="font-size: 55%; color: #666;"}
+Figura: elaboración propia.
+:::
+
 ## Conglomerados locales (LISA) {.smaller}
 
 :::: {.columns}
@@ -438,6 +480,23 @@ Con p < 0,05 sin corregir, `r sum(d$lisa != "No significativo")` distritos salen
 Getis-Ord Gi* responde algo parecido: busca zonas donde el distrito y sus vecinos tienen valores altos [@ord1995]. En R ambos están en `spdep`.
 :::
 ::::
+
+## Cómo funciona el barrido de Kulldorff {.smaller}
+
+![](img/kulldorff_radios.png){width=62% fig-align="center"}
+
+:::: {.columns}
+::: {.column width="55%"}
+Un círculo se centra en cada área y crece hasta un máximo (por ejemplo, 20 % de la población). El de mayor razón de verosimilitud es el conglomerado más probable; su valor p sale de simulaciones. En el ejemplo, O/E = 3; el RR informado compara dentro con fuera y no siempre coincide con O/E.
+:::
+::: {.column width="45%"}
+![](img/kulldorff_obs_esp.png){width=100%}
+:::
+::::
+
+::: {style="font-size: 55%; color: #666;"}
+Figuras: elaboración propia (datos simulados).
+:::
 
 ```{r}
 #| label: scan
@@ -466,13 +525,25 @@ ggplot(d) +
 ```
 :::
 ::: {.column width="45%"}
-Recorre el territorio con círculos de tamaño creciente y compara los casos dentro y fuera de cada círculo [@kulldorff1997]. La significancia se obtiene por simulación.
+Resultado en Piura, 2019–2023, con círculos de hasta 20 % de la población [@kulldorff1997].
 
 El conglomerado más probable es `r paste(d$nombre[ks$most.likely.cluster$location.IDs.included], collapse = " y ")`, con `r num(ks$most.likely.cluster$SMR, 2)` veces los casos esperados. Hay además `r length(ks$secondary.clusters)` conglomerados secundarios significativos.
 
 Con casi 100 000 casos, casi cualquier exceso resulta significativo. Que sea significativo no quiere decir que sea relevante para decidir.
 :::
 ::::
+
+## Barrido espacio-temporal {.smaller}
+
+![](img/kulldorff_espacio_tiempo.png){width=78% fig-align="center"}
+
+La ventana deja de ser un círculo y pasa a ser un cilindro: la base es el área y la altura, un periodo. Así el barrido busca dónde **y cuándo** hubo un exceso.
+
+En la versión prospectiva solo se evalúan los cilindros que terminan en la semana actual. Sirve para vigilancia rutinaria: detecta conglomerados que siguen activos [@kulldorff2001]. Se ejecuta en SaTScan, que es gratuito, o desde R con `rsatscan`.
+
+::: {style="font-size: 55%; color: #666;"}
+Figura: elaboración propia.
+:::
 
 ```{r}
 #| label: inicio
@@ -537,6 +608,28 @@ La regresión geográficamente ponderada (GWR) estima coeficientes distintos par
 Ambos métodos están expuestos a la falacia ecológica. Con 65 distritos, GWR tiene poca información en cada ventana local.
 
 Con las covariables simuladas del curso, estos modelos sirven para practicar el código, pero no para sacar conclusiones.
+
+## GWR: una asociación por zona {.smaller}
+
+![](img/gwr_global_local.png){width=72% fig-align="center"}
+
+La regresión global estima una sola pendiente para todo el territorio. GWR estima una en cada zona: en unas la lluvia se asocia con más dengue, en otras con menos, y en otras no hay relación. Una pendiente global puede ocultar asociaciones opuestas.
+
+::: {style="font-size: 55%; color: #666;"}
+Figura: elaboración propia (datos simulados).
+:::
+
+## GWR: el ancho de banda {.smaller}
+
+![](img/gwr_ancho_banda.png){width=85% fig-align="center"}
+
+Para estimar la regresión en un punto (rojo), GWR pondera las demás observaciones con un núcleo gaussiano: las cercanas pesan más. El **ancho de banda** decide hasta dónde llega esa influencia.
+
+Con un ancho de banda pequeño, cada estimación usa pocas observaciones y es inestable. Con uno amplio, todas las zonas se parecen y el resultado se acerca a la regresión global. Se elige por validación cruzada o por AICc; el ancho adaptativo usa un número fijo de vecinos en lugar de una distancia [@fotheringham2002].
+
+::: {style="font-size: 55%; color: #666;"}
+Figura: elaboración propia.
+:::
 
 ## Accesibilidad y capacidad de respuesta
 
