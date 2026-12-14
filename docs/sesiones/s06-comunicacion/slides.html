@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>Inteligencia Sanitaria – Productos de inteligencia sanitaria y comunicación</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none;
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". ";
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto;
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0;
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Productos de inteligencia sanitaria y comunicación</h1>
+  <p class="subtitle">Inteligencia Sanitaria · Sesión 6</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="la-protesta-por-las-calculadoras" class="slide level2 smaller">
+<h2>La protesta por las calculadoras</h2>
+<div class="columns">
+<div class="column" style="width:43%;">
+<p><img data-src="img/protesta-calculadoras-1986.png" alt="Recorte de The Daily Item con una foto de docentes que llevan carteles contra el uso temprano de calculadoras." height="420"></p>
+</div><div class="column" style="width:54%;">
+<p>En 1986, un grupo de docentes protestó en Washington, D. C., contra el uso de calculadoras en primaria. Les preocupaba que se introdujeran antes de que el alumnado entendiera las operaciones.</p>
+<p><strong>Si usamos IA para redactar un informe, ¿qué debe seguir sabiendo explicar quien lo firma?</strong></p>
+<p><span style="font-size:0.68em">Foto de AP, publicada por <em>The Daily Item</em>. <a href="https://www.washingtonpost.com/archive/local/1986/04/04/math-teachers-stage-a-calculated-protest/c003ddaf-b86f-4f2b-92ca-08533f3a5896/">Crónica de la protesta</a>.</span></p>
+</div></div>
+</section>
+<section id="qué-es-la-inteligencia-artificial" class="slide level2">
+<h2>¿Qué es la inteligencia artificial?</h2>
+<blockquote>
+<p><strong>Un sistema de IA usa la información que recibe para inferir cómo producir predicciones, contenido o recomendaciones con un objetivo determinado.</strong></p>
+</blockquote>
+<p>La <strong>IA generativa</strong> produce contenido. Un modelo de lenguaje genera texto a partir de la instrucción y el contexto que recibe. <a href="https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html">Definición de la OCDE</a></p>
+<p><span style="font-size:0.72em">John McCarthy y sus colegas usaron el término en la propuesta de 1955 para el taller de Dartmouth de 1956. <a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html">Propuesta original</a></span></p>
+</section>
+<section id="una-pregunta-amplia-deja-decisiones-abiertas" class="slide level2 smaller">
+<h2>Una pregunta amplia deja decisiones abiertas</h2>
+
+<img data-src="img/captura-ia-redaccion.png" style="width:64.0%" alt="Captura de un chat en el que el usuario pregunta si ChatGPT puede hacer una investigación científica y recibe una lista general de tareas de apoyo." class="r-stretch"><p><strong>¿Qué tarea concreta le encargarían y con qué evidencia revisarían la respuesta?</strong></p>
+</section>
+<section id="la-decisión-de-la-diresa-piura" class="slide level2">
+<h2>La decisión de la DIRESA Piura</h2>
+<blockquote>
+<p>¿Conviene revisar el plan de preparación frente al dengue y qué información debe guiar la distribución de brigadas?</p>
+</blockquote>
+<p><strong>Reconstrucción retrospectiva al cierre de la SE 52 de 2023.</strong> La dirección regional decide qué preparación autorizar. Epidemiología y las redes distritales aportan la evidencia para revisar el plan.</p>
+</section>
+<section id="tres-evidencias-para-una-decisión" class="slide level2 smaller">
+<h2>Tres evidencias para una decisión</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th>Qué aporta a la decisión</th>
+<th>Qué limita su uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S3 · Serie temporal y retraso</td>
+<td>Interpretar señales y pedir verificación de los cortes recientes</td>
+<td>Una baja en las últimas semanas puede reflejar notificaciones pendientes</td>
+</tr>
+<tr class="even">
+<td>S4 · Priorización territorial</td>
+<td>Identificar distritos candidatos para revisar disponibilidad y necesidades</td>
+<td>La lista cambia con los pesos y parte de la vulnerabilidad es simulada</td>
+</tr>
+<tr class="odd">
+<td>S5 · Pronóstico departamental</td>
+<td>Revisar la preparación regional para las SE 1–4 de 2024</td>
+<td>La reconstrucción usa casos consolidados y su evaluación cubre un año</td>
+</tr>
+</tbody>
+</table>
+<p>La asignación de brigadas requiere datos distritales vigentes y una verificación operativa con las redes.</p>
+</section>
+<section id="el-producto-depende-de-la-decisión" class="slide level2 smaller">
+<h2>El producto depende de la decisión</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Si el usuario necesita…</th>
+<th>Producto</th>
+<th>Qué debe encontrar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aprobar una acción o resolver una disyuntiva</td>
+<td>Informe breve</td>
+<td>Recomendación, evidencia, límites y condición de revisión</td>
+</tr>
+<tr class="even">
+<td>Vigilar cambios y comparar cortes</td>
+<td>Tablero</td>
+<td>Periodo, territorio, indicadores comparables y datos faltantes identificados</td>
+</tr>
+<tr class="odd">
+<td>Distribuir una capacidad limitada</td>
+<td>Herramienta de priorización</td>
+<td>Criterios, pesos, restricciones y sensibilidad de la lista</td>
+</tr>
+<tr class="even">
+<td>Entender un riesgo y saber cómo actuar</td>
+<td>Mensaje público</td>
+<td>Hallazgo comprensible, acción acordada y canal oficial de consulta</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-primera-pantalla-responde-cuatro-preguntas" class="slide level2">
+<h2>La primera pantalla responde cuatro preguntas</h2>
+<ol type="1">
+<li><strong>¿Qué propone el equipo?</strong> Identificar la acción, el responsable y el alcance.</li>
+<li><strong>¿Qué la justifica?</strong> Mostrar el hallazgo que sostiene la recomendación.</li>
+<li><strong>¿Qué puede cambiar la conclusión?</strong> Nombrar el dato faltante o el supuesto decisivo.</li>
+<li><strong>¿Cuándo se revisa?</strong> Indicar el próximo corte o el hallazgo que obliga a reevaluar.</li>
+</ol>
+</section>
+<section id="mensaje-para-la-dirección-regional" class="slide level2">
+<h2>Mensaje para la dirección regional</h2>
+<blockquote>
+<p>Recomendamos que la DIRESA revise el plan de preparación regional con Epidemiología y las redes. Al cierre de 2023, alrededor de 7 de cada 10 escenarios simulados superaban 250 casos regionales en al menos una de las cuatro semanas siguientes. Con los datos de cada red y la disponibilidad de equipos, la DIRESA puede confirmar o modificar la lista de distritos candidatos.</p>
+</blockquote>
+<p>El cálculo es retrospectivo y los 250 casos son un umbral hipotético. La revisión debe repetirse con el siguiente corte verificado.</p>
+</section>
+<section id="observado-estimado-y-supuesto" class="slide level2 smaller">
+<h2>Observado, estimado y supuesto</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Enunciado</th>
+<th>Qué comunica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>163 notificaciones consolidadas en la SE 52 de 2023</td>
+<td>Conteo observado en la extracción histórica de Piura</td>
+</tr>
+<tr class="even">
+<td>190 casos como mediana para la SE 1 de 2024, con un intervalo predictivo nominal del 80 % de 124 a 275</td>
+<td>Carga semanal estimada, con un rango bajo el modelo</td>
+</tr>
+<tr class="odd">
+<td>Alrededor de 71 % de los caminos superó 250 casos en al menos una de las cuatro semanas</td>
+<td>Probabilidad estimada de un evento regional bajo el modelo</td>
+</tr>
+<tr class="even">
+<td>¿Qué recursos harían falta con una carga total 50 % mayor?</td>
+<td>Hipótesis de planificación cuyo grado de probabilidad queda abierto</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-incertidumbre-que-importa-para-decidir" class="slide level2 smaller">
+<h2>La incertidumbre que importa para decidir</h2>
+<ul>
+<li><strong>Magnitud.</strong> Acompañar el valor central con un rango o una frecuencia en lenguaje llano. Conservar el evento, el lugar y el horizonte <span class="citation" data-cites="spiegelhalter2011">(<a href="#/referencias" role="doc-biblioref" onclick="">Spiegelhalter et&nbsp;al. 2011</a>)</span>.</li>
+<li><strong>Calidad de la evidencia.</strong> Explicar el retraso, los datos consolidados y el alcance de la evaluación. La probabilidad depende del modelo y de estos insumos <span class="citation" data-cites="vanderbles2019">(<a href="#/referencias" role="doc-biblioref" onclick=""><span class="nocase">Bles et&nbsp;al.</span> 2019</a>)</span>.</li>
+<li><strong>Decisión.</strong> Revisar qué pasa si cambia el criterio. Con un corte hipotético de 60 % se revisaría el plan. Con uno de 80 %, se mantendría la verificación logística.</li>
+</ul>
+</section>
+<section id="un-gráfico-que-se-pueda-leer-sin-explicación" class="slide level2">
+<h2>Un gráfico que se pueda leer sin explicación</h2>
+<ul>
+<li>Etiquetar el territorio, el periodo, la unidad y la fuente.</li>
+<li>Distinguir observaciones, estimaciones e intervalos con etiquetas y formas de línea. Usar el color como apoyo.</li>
+<li>Indicar en el pie de figura si la consolidación tardía, la cobertura desigual o los denominadores pequeños cambian la interpretación.</li>
+<li>Acompañar la figura con una frase que conecte el hallazgo con la decisión.</li>
+</ul>
+</section>
+<section id="un-mensaje-público-necesita-otra-pregunta" class="slide level2">
+<h2>Un mensaje público necesita otra pregunta</h2>
+<blockquote>
+<p>«¿Qué sabemos, qué falta verificar y dónde puedo consultar información de mi distrito?»</p>
+</blockquote>
+<p>Comunicar en lenguaje directo qué afecta a la población, qué acción puede tomar y dónde confirmar la información. Acordar el mensaje con las redes, usar canales accesibles y ofrecer una vía para preguntas de la comunidad <span class="citation" data-cites="who2017erc">(<a href="#/referencias" role="doc-biblioref" onclick="">World Health Organization 2017</a>)</span>.</p>
+<p>En el caso Piura, una proyección regional ayuda a explicar la preparación. El estado de cada distrito exige datos locales verificados.</p>
+</section>
+<section id="un-informe-parametrizado-fija-el-alcance" class="slide level2 smaller">
+<h2>Un informe parametrizado fija el alcance</h2>
+<p>En <a href="../../sesiones/s06-comunicacion/informe-piura.html">el informe de Piura</a>, <code>semana_corte</code> controla qué observaciones entran y desde dónde empiezan las cuatro semanas del pronóstico. El gráfico, los rótulos y la recomendación se calculan a partir de ese corte.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a aria-label="1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="at">  </span><span class="fu">semana_corte</span><span class="kw">:</span><span class="at"> </span><span class="dv">52</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con <code>-P semana_corte:51</code>, Quarto genera la versión para la SE 51. Dos informes comparables deben compartir la definición de caso, la unidad de análisis y el criterio de preparación. <a href="https://quarto.org/docs/computations/parameters.html">Parámetros en Quarto</a></p>
+</section>
+<section id="un-tablero-permite-consultar-la-vigilancia" class="slide level2 smaller">
+<h2>Un tablero permite consultar la vigilancia</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Información visible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Encabezado</td>
+<td>Evento, territorio y corte de los datos</td>
+</tr>
+<tr class="even">
+<td>Tendencia</td>
+<td>Casos por semana, referencia y semanas incompletas</td>
+</tr>
+<tr class="odd">
+<td>Territorio</td>
+<td>Tasas con denominador, casos y distritos sin datos</td>
+</tr>
+<tr class="even">
+<td>Preparación</td>
+<td>Resultado prospectivo, regla de revisión y responsable</td>
+</tr>
+</tbody>
+</table>
+<p>En Quarto, <code>format: dashboard</code> dispone los gráficos y tablas en filas y tarjetas. Los filtros, si se usan, deben reflejarse en los títulos, totales y denominadores. <a href="https://quarto.org/docs/dashboards/layout.html">Diseño de tableros</a></p>
+</section>
+<section id="automatizar-el-cálculo-y-revisar-la-publicación" class="slide level2">
+<h2>Automatizar el cálculo y revisar la publicación</h2>
+<ol type="1">
+<li>Validar esquema, duplicados, cobertura del corte y denominadores.</li>
+<li>Generar tablas, gráficos y mensajes con el mismo corte de datos.</li>
+<li>Guardar la versión de la fuente, los parámetros, el código y las decisiones.</li>
+<li>Revisar el alcance de la recomendación y autorizar la difusión. Ante una falla de validación, señalarla y conservar identificada la última versión verificada.</li>
+</ol>
+</section>
+<section id="qué-especificar-en-un-prompt" class="slide level2 smaller">
+<h2>Qué especificar en un prompt</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Qué escribir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contexto y audiencia</td>
+<td>Qué decisión se prepara, para quién y con qué corte</td>
+</tr>
+<tr class="even">
+<td>Tarea</td>
+<td>Una acción concreta, como resumir un resultado o auditar un borrador</td>
+</tr>
+<tr class="odd">
+<td>Insumos</td>
+<td>La tabla agregada, el gráfico o el fragmento de código autorizado</td>
+</tr>
+<tr class="even">
+<td>Límites</td>
+<td>Los datos y supuestos que debe respetar. Cómo señalar lo que falta</td>
+</tr>
+<tr class="odd">
+<td>Entrega y comprobación</td>
+<td>El formato y la evidencia con la que se revisará cada afirmación</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="prompt-para-el-informe-de-piura" class="slide level2 smaller">
+<h2>Prompt para el informe de Piura</h2>
+<blockquote>
+<p>Redacta un párrafo para la dirección de la DIRESA Piura que recomiende cómo preparar la respuesta regional al dengue. Usa solo estos insumos del ejercicio retrospectivo. Con corte en la SE 52 de 2023, el 71,1 % de las simulaciones supera 250 casos regionales en al menos una de las SE 1–4 de 2024. Los datos son consolidados y la regla hipotética propone revisar el plan a partir de 60 %. Incluye responsable y condición de revisión. Señala qué datos locales faltan para asignar brigadas.</p>
+</blockquote>
+<p>Contrasta el párrafo con el <a href="../../sesiones/s06-comunicacion/informe-piura.html">informe de Piura</a>. Comprueba que el 71,1 % se refiere al evento de cuatro semanas y que la acción propuesta es regional.</p>
+</section>
+<section id="prompts-para-revisar-análisis-y-tableros" class="slide level2 smaller">
+<h2>Prompts para revisar análisis y tableros</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tarea</th>
+<th>Qué pedir a la IA</th>
+<th>Qué comprueba el equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pronóstico con clima</td>
+<td>Revisar si cada predictor estaba disponible al emitir el pronóstico. Entregar una tabla por variable con fecha, rezago y duda pendiente</td>
+<td>Alinear el rezago con cada semana objetivo y distinguir datos históricos reconstruidos de datos disponibles en la emisión</td>
+</tr>
+<tr class="even">
+<td>Tablero territorial</td>
+<td>Auditar si el mapa, la tabla y el texto conservan territorio, corte y denominador. Señalar dónde un faltante podría mostrarse como cero</td>
+<td>Abrir un filtro con cero observado y otro sin datos. Comparar ambos con la tabla fuente</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="revisar-un-borrador-afirmación-por-afirmación" class="slide level2 smaller">
+<h2>Revisar un borrador afirmación por afirmación</h2>
+<blockquote>
+<p>Compara el borrador con la tabla. Por cada afirmación, devuelve la evidencia exacta, la corrección necesaria o «sin respaldo». Revisa especialmente territorio, periodo, unidad y grado de certeza.</p>
+</blockquote>
+<p>Si el borrador dice «Se confirma un brote en los distritos», la tabla solo respalda una estimación regional bajo el modelo. Corrige la frase y conserva el resultado original para que el equipo pueda cotejarlo.</p>
+</section>
+<section id="uso-de-ia-en-el-producto" class="slide level2">
+<h2>Uso de IA en el producto</h2>
+<ul>
+<li>Puede ayudar a simplificar un texto, proponer una estructura o revisar código de presentación.</li>
+<li>Usar insumos autorizados, agregados o simulados. Mantener los registros individuales en el entorno autorizado.</li>
+<li>Contrastar cada cifra con la salida de R, comprobar las referencias y revisar si el texto exagera la evidencia.</li>
+<li>Declarar la herramienta, el uso y la verificación. El equipo responde por las decisiones y puede explicarlas.</li>
+</ul>
+</section>
+<section id="defensa-del-producto-final" class="slide level2">
+<h2>Defensa del producto final</h2>
+<ul>
+<li>¿Qué decisión cambiaría gracias a este producto?</li>
+<li>¿Cómo verificaron el dato o supuesto que más pesa?</li>
+<li>¿Qué decisión del equipo cambiaría si se modifica el periodo, el denominador o el escenario?</li>
+<li>¿Puede otra persona regenerar la figura principal y rastrear la recomendación hasta sus fuentes?</li>
+</ul>
+<p><a href="../../proyecto/index.html">Encargo</a> · <a href="../../proyecto/rubrica.html">Rúbrica</a> · <a href="../../sesiones/s06-comunicacion/practica.html">Práctica</a></p>
+</section>
+<section id="referencias" class="slide level2 smaller scrollable">
+<h2>Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-vanderbles2019" class="csl-entry" role="listitem">
+<span class="nocase">Bles, Anne Marthe van der, Sander van der Linden, Alexandra L. J. Freeman, et&nbsp;al.</span> 2019. <span>«Communicating uncertainty about facts, numbers and science»</span>. <em>Royal Society Open Science</em> 6 (5): 181870. <a href="https://doi.org/10.1098/rsos.181870">https://doi.org/10.1098/rsos.181870</a>.
+</div>
+<div id="ref-spiegelhalter2011" class="csl-entry" role="listitem">
+Spiegelhalter, David, Mike Pearson, y Ian Short. 2011. <span>«Visualizing uncertainty about the future»</span>. <em>Science</em> 333 (6048): 1393-400. <a href="https://doi.org/10.1126/science.1191181">https://doi.org/10.1126/science.1191181</a>.
+</div>
+<div id="ref-who2017erc" class="csl-entry" role="listitem">
+World Health Organization. 2017. <em>Communicating risk in public health emergencies: a <span>WHO</span> guideline for emergency risk communication (<span>ERC</span>) policy and practice</em>. WHO.
+</div>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Inteligencia Sanitaria · DEAEA, FASPA-UPCH · S6</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button,
+              { trigger: "manual",
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/kemava\.github\.io\/inteligencia-sanitaria\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config);
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+
+
+</body></html>

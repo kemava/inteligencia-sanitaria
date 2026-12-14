@@ -2,7 +2,6 @@
 title: "Predicción, escenarios y alerta temprana"
 subtitle: "Inteligencia Sanitaria · Sesión 5"
 author: "Oswaldo Espinoza Hurtado"
-date: "2026-12-07"
 lang: es
 format:
   revealjs:
@@ -58,25 +57,21 @@ tema <- theme_minimal(base_size = 18) +
 fuente <- "NotiSP: agregado consolidado de Piura. Reconstrucción retrospectiva y modelo docente."
 ```
 
-## Qué decisión quedó pendiente
+## Preparación frente al dengue en Piura
 
-- **S3:** encontramos señales y estudiamos el retraso de notificación.
-- **S4:** discutimos qué diez distritos priorizar para la temporada 2024.
-- **Hoy:** necesitamos saber cuándo prepararnos y qué podría hacernos cambiar el plan.
+- La vigilancia semanal identifica señales y advierte sobre semanas incompletas.
+- La priorización territorial identifica diez distritos candidatos.
+- El pronóstico regional orienta cuándo revisar el plan de preparación.
 
 **¿Qué pediría el director además de la lista de distritos?**
-
-::: {.notes}
-18:00–18:10. Recuperar una decisión de S4. La incertidumbre de los pesos territoriales y la del pronóstico son diferentes. Hoy no se recalcula el ranking ni se atribuyen casos futuros a esos diez distritos. Presenta Oswaldo. Avance 2 desde las 20:40.
-:::
 
 ## Piura prepara las primeras semanas de 2024
 
 > «Ya tengo la lista de distritos. ¿Debemos estar preparados desde enero? ¿Qué carga podría venir y cuánto puedo confiar en esa estimación?»
 
-Para el ejercicio, nos situamos **al terminar la SE 52 de 2023** y anticipamos las SE 1–4 de 2024.
+**Origen del pronóstico:** cierre de la SE 52 de 2023. **Horizonte:** SE 1–4 de 2024.
 
-Usamos casos consolidados. Esta reconstrucción no reproduce el retraso ni las revisiones disponibles en aquella fecha y **no es un pronóstico actual de 2026**.
+La reconstrucción usa casos consolidados. Para reproducir la información disponible en cada corte se necesitan las versiones originales de la base.
 
 ## Cómo terminó 2023 en Piura {.smaller}
 
@@ -105,10 +100,6 @@ La SE 52 termina con **`r tail(historia$casos, 1)` casos**. ¿Qué información 
 
 Pronosticar es predecir un resultado futuro. Una asociación observada no demuestra el efecto de cambiar una intervención [@shmueli2010].
 
-::: {.notes}
-18:10–18:30. Predicción también puede referirse a una observación nueva sin ser una fecha futura. El escenario condiciona un resultado a supuestos, sin asignarles por defecto una probabilidad de ocurrencia. Pide clasificar un ejemplo de cada equipo.
-:::
-
 ## Detección, nowcast y pronóstico {.smaller}
 
 | Pregunta | Tiempo al que se refiere | Qué necesitamos |
@@ -131,7 +122,7 @@ Un pronóstico regional no identifica por sí solo los distritos donde habrá ca
 
 ## ¿Qué datos estaban disponibles?
 
-- Usaremos el calendario y los casos anteriores a cada fecha de emisión.
+- El modelo usa el calendario y los casos anteriores a cada fecha de emisión.
 - Las semanas futuras tienen fechas conocidas, pero sus casos todavía no se conocen.
 - La lluvia futura observada, las clasificaciones finales y los totales anuales pueden contener información que entonces faltaba.
 
@@ -147,9 +138,7 @@ En nuestro punto de partida, la referencia ingenua (*naive*) da **163 casos en c
 
 Es fácil de explicar y nos permite preguntar si el modelo adicional realmente mejora el pronóstico [@hyndman2021].
 
-::: {.notes}
-18:30–18:55. El valor es una referencia puntual, no una garantía ni un intervalo. El ejercicio compara su error absoluto con el de la mediana predictiva del modelo. No calculamos intervalos para la referencia, por lo que no se compara su interval score con el del modelo.
-:::
+La referencia aporta un valor puntual para comparar el error absoluto de ambos métodos.
 
 ## Modelo de conteos con estacionalidad
 
@@ -166,10 +155,6 @@ $$
 - La binomial negativa permite variabilidad mayor que la Poisson.
 
 Incluimos años epidémicos porque queremos anticipar carga, mientras que la línea basal de S3 podía excluirlos para detectar excesos.
-
-::: {.notes}
-La fórmula es una especificación docente, no un método universal para dengue. Se conserva al evaluar todos los orígenes. Entrenamiento desde 2014, sin seleccionar años por su resultado posterior. 52,18 aproxima semanas por año; el calendario epidemiológico conserva las semanas 53. No se interpreta beta1 ni los armónicos como efectos causales.
-:::
 
 ## Cómo simulamos las cuatro semanas
 
@@ -211,12 +196,6 @@ Las bandas describen **casos futuros**. Un intervalo para la media estimada resp
 
 El 80 % es un nivel **nominal**. Debemos comprobar cuántas observaciones futuras quedan dentro y cuánto mide la banda [@bracher2021].
 
-## Pausa
-
-**10 minutos.**
-
-Al volver, veremos si la estimación mejora la referencia y cómo usaríamos sus resultados para prepararnos.
-
 # Probar antes de confiar
 
 ## Validación de origen móvil
@@ -236,10 +215,6 @@ ggplot(demo, aes(semana, factor(origen, levels = rev(paste("Emisión", 1:4))), f
 ```
 
 Entrenamos con el pasado, emitimos cuatro semanas y recién después comparamos con lo observado [@hyndman2021; @funk2019].
-
-::: {.notes}
-19:05–19:30. Ejemplo gráfico esquemático. En el cálculo real hay 13 orígenes antes de las SE 1, 5, ..., 49 de 2023. Se actualiza el ajuste en cada origen y se evalúan h1 a h4 sin usar sus conteos para simular ese bloque. Son 52 predicciones, 13 por horizonte. Los diseños de modelo están fijados para este ejercicio retrospectivo, no se afirma un registro prospectivo ciego. No comparar 2023 entre muchos modelos y luego reportarlo como prueba final independiente.
-:::
 
 ## Qué vamos a medir
 
@@ -307,15 +282,11 @@ Que haya ocurrido no garantiza que el dato ya estuviera publicado. Para plazos m
 - S4 presentó estadísticas zonales para resumir un ráster en cada distrito.
 - El CSV regional no contiene esos promedios distritales. Copiar su valor a todos los distritos no recupera la variación espacial.
 
-La práctica incluye una ampliación de estadísticas zonales con un **ráster simulado**, identificada como tal. Para aplicarlo realmente se necesitan capas observadas, fechas y cobertura verificadas.
-
-::: {.notes}
-Cumplir el puente de S4 sin presentar el promedio de cuatro puntos como una exposición distrital. La ampliación no consume el taller de 40 minutos. El código de descarga existente usa Historical Weather API sin seleccionar explícitamente el modelo meteorológico, por lo que aquí evitamos dar por verificado que la extracción corresponde exclusivamente a ERA5. Se conserva la descripción verificable: reanálisis histórico vía Open-Meteo, promedio de cuatro puntos. No se cambia el material anterior.
-:::
+Para calcular promedios distritales de precipitación se requieren capas observadas con fechas y cobertura verificadas. Un ráster simulado permite comprobar el cálculo por polígonos.
 
 # Del resultado a la preparación
 
-## Volvamos al cierre de 2023 {.smaller}
+## Pronóstico para las SE 1–4 de 2024 {.smaller}
 
 ```{r}
 #| label: tabla-pronostico
@@ -328,10 +299,6 @@ f |>
 Reajustamos con la historia hasta SE 52 de 2023. Las cifras de 2024 quedan fuera del ajuste.
 
 La amplitud crece al avanzar el horizonte. El pronóstico orienta preparación y necesita actualización semanal.
-
-::: {.notes}
-19:30–19:50. La fórmula y simulación no se cambian tras ver 2024. El ejercicio se desarrolla con datos consolidados e implica una reconstrucción retrospectiva optimista respecto de la disponibilidad real. Evitar afirmar que se validó operativamente o que estas probabilidades están calibradas para activar alertas oficiales.
-:::
 
 ## ¿Qué haremos si la carga resulta mayor? {.smaller}
 
@@ -348,17 +315,17 @@ escenarios |>
 
 El segundo supuesto multiplica por 1,5 la carga total de cada camino. Es una **prueba de preparación**, sin probabilidad asignada al supuesto. No estima el efecto de la lluvia ni los casos evitados por brigadas.
 
-## Un evento y una regla para discutir
+## Probabilidad de superar el umbral
 
-**Evento docente:** alguna de las próximas cuatro semanas supera **250 casos regionales**.
+**Evento de interés.** Alguna de las próximas cuatro semanas supera **250 casos regionales**.
 
 Con los caminos del modelo, su probabilidad condicional es **`r pct(p_evento)`**. No sumamos las cuatro probabilidades semanales.
 
-El umbral de 250 y los límites de la regla siguiente son **hipótesis del ejercicio**, no umbrales oficiales ni una estimación de camas o brigadas necesarias.
+El umbral de 250 y los cortes de probabilidad son **supuestos de planificación** cuya adopción operativa exige validación local. Para estimar camas o brigadas se necesitan datos adicionales de demanda y capacidad.
 
 ## Preparación con responsables {.smaller}
 
-**Propuesta docente, sujeta a evaluación y acuerdo local:**
+**Regla hipotética para la preparación regional.**
 
 | Probabilidad del evento de cuatro semanas | Preparación propuesta | Responsable propuesto |
 |---|---|---|
@@ -378,7 +345,7 @@ Una señal observada o una obligación de respuesta del evento requiere su propi
 
 La elección depende del costo de prepararse innecesariamente y del costo de llegar tarde. Debe acordarse antes de evaluar sus resultados.
 
-En S4 cambiaban los distritos al cambiar los pesos. Aquí puede cambiar el momento de preparación al cambiar la regla.
+La selección distrital depende de los pesos de priorización. El momento de preparación depende del criterio de activación.
 
 ## ¿Qué ocurrió en las semanas reservadas? {.smaller}
 
@@ -412,19 +379,13 @@ Cuatro observaciones sirven para discutir un resultado. No bastan para demostrar
 
 Una previsión baja no reemplaza la respuesta que establezcan los protocolos del evento. La susceptibilidad no se obtiene simplemente como 100 menos una cobertura administrativa.
 
-## Ejercicio de equipos: preparar una respuesta
-
-**Cinco minutos de trabajo y cinco de puesta en común.**
+## Preparación para el evento del equipo
 
 - ¿Qué resultado anticiparán y con cuánta anticipación lo necesita su decisor?
 - ¿Qué referencia o escenario pueden justificar con sus fuentes?
 - Propongan una condición que cambie la preparación, quién debe revisarla y cuándo se actualizará.
 
 La regla debe incluir qué harán si la información llega incompleta o contradice el pronóstico.
-
-::: {.notes}
-19:50–20:00. Una intervención breve por equipo. Para sarampión aceptar un escenario transparente sin exigir una regresión de conteos. Mantener el criterio del encargo: un umbral o un escenario simple puede ser suficiente si responde al requerimiento y declara incertidumbre.
-:::
 
 ## Para el producto final
 
@@ -434,19 +395,11 @@ El decisor debería poder encontrar:
 - Cómo se comprobó el método y qué incertidumbre queda fuera.
 - Qué decisión cambiaría con el resultado y quién la revisará.
 
-En S6 trabajaremos cómo comunicar ese mensaje sin ocultar las limitaciones.
-
-## Antes de cerrar
-
-**Conversemos sobre estas tres preguntas:**
+## Interpretación del pronóstico
 
 1. Para emitir cuatro semanas juntas, ¿pueden usar los casos reales de la segunda semana como predictor de la tercera?
 2. ¿Un intervalo nominal de 80 % demuestra por sí solo que acertará ocho de cada diez veces?
 3. ¿Qué dato o supuesto podría cambiar la preparación de su equipo?
-
-::: {.notes}
-Recoger al cierre del taller o en el minuto final sin afectar el tiempo de las exposiciones. Clave docente: los rezagos futuros deben simularse o proceder de información disponible al emitir, el nivel nominal necesita evaluación de cobertura/amplitud y la tercera respuesta debe vincular un dato concreto con la preparación. No crear evaluación adicional.
-:::
 
 ## Referencias {.smaller .scrollable}
 

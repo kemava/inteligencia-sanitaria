@@ -15,11 +15,9 @@ execute:
 
 ## Pregunta
 
-La DIRESA prepara la temporada 2024. En S4 discutimos qué diez distritos priorizar. Ahora el director pregunta si el equipo necesita estar preparado desde enero y qué información justificaría revisar ese plan.
+La DIRESA Piura tiene diez distritos candidatos para la temporada 2024 y debe decidir qué preparación autorizar para enero.
 
 > Al terminar 2023, ¿qué carga podríamos anticipar para las SE 1–4 de 2024 en Piura y qué preparación justificaría ese resultado?
-
-El taller principal dura **40 minutos**. Después se presentan los cinco equipos en el Avance 2. Los complementos quedan para revisión posterior.
 
 ## Objetivos
 
@@ -38,14 +36,14 @@ El taller principal dura **40 minutos**. Después se presentan los cinco equipos
 
 ::: {.callout-warning}
 ## Reconstrucción retrospectiva
-Usamos casos consolidados. El ejercicio respeta el orden temporal de los conteos, pero **no reconstruye las versiones que estaban disponibles en cada emisión**. Ignora el retraso de notificación que estudiamos en S3 y puede sobreestimar el desempeño en tiempo real. No es un pronóstico actual de diciembre de 2026 ni un sistema operativo validado.
+Usamos casos consolidados. La reconstrucción respeta el orden temporal de los conteos. Recuperar los datos disponibles en cada emisión exigiría las versiones históricas de la base. El retraso de notificación puede hacer que el desempeño en tiempo real sea menor que el estimado aquí.
 
 El resultado es departamental. No reparte casos futuros entre los diez distritos de S4 ni estima hospitalizaciones o brigadas necesarias.
 :::
 
-Descarguen el repositorio actualizado y abran `inteligencia-sanitaria.Rproj`. Las funciones están incluidas; no necesitan descargar información durante el taller. `MASS` ya figura en el instalador del curso. Pueden leer el [código de apoyo](../../R/pronostico_piura.R) y abrirlo en RStudio para revisar la implementación.
+El ejercicio usa los archivos locales del repositorio y `MASS`, disponible en el instalador del curso. El [código de apoyo](../../R/pronostico_piura.R) contiene la implementación.
 
-## 1. Preparar la historia y fijar la emisión (5 minutos)
+## 1. Preparar la historia y fijar la emisión
 
 ```{r}
 #| label: preparar-serie
@@ -69,7 +67,7 @@ historia <- serie |> filter(ano <= 2023)
 tail(historia, 4)
 ```
 
-La función construye el calendario epidemiológico con semanas que comienzan el domingo, conserva las SE 53 donde corresponden y suma los casos por año y semana. Bajo el supuesto docente de una extracción histórica completa de notificaciones, representa con cero las semanas sin filas. No prolonga la parte observada de 2026 ni usa ese año para el ejercicio.
+La función construye el calendario epidemiológico con semanas que comienzan el domingo, conserva las SE 53 donde corresponden y suma los casos por año y semana. Bajo el supuesto de una extracción histórica completa de notificaciones, representa con cero las semanas sin filas.
 
 La última semana de la historia es la SE 52 de 2023, con **163 casos**. Las semanas de 2024 quedan separadas para comprobar después el pronóstico final.
 
@@ -77,7 +75,7 @@ La última semana de la historia es la SE 52 de 2023, con **163 casos**. Las sem
 
 > Respuesta:
 
-## 2. Emitir cuatro semanas y leer los intervalos (10 minutos)
+## 2. Emitir cuatro semanas y leer los intervalos
 
 La función ajusta este modelo a la historia disponible, usando `MASS::glm.nb()`:
 
@@ -128,9 +126,9 @@ Por eso llamamos 80 % y 95 % a niveles nominales: la cobertura observada debe co
 
 > Respuesta:
 
-## 3. Evaluar antes de confiar (10 minutos)
+## 3. Evaluar antes de confiar
 
-Retrocedemos a 2023 y repetimos el procedimiento en **13 orígenes**, justo antes de las SE 1, 5, 9, …, 49. En cada origen ajustamos con la historia anterior y emitimos las siguientes cuatro semanas juntas. Después comparamos con los casos observados de esas semanas.
+La validación de 2023 usa **13 orígenes**, justo antes de las SE 1, 5, 9, …, 49. En cada origen se ajusta el modelo con la historia disponible, se pronostican las cuatro semanas siguientes y se comparan con sus observaciones.
 
 ```{r}
 #| label: evaluar
@@ -159,7 +157,7 @@ Consolidar datos no elimina la necesidad de separar entrenamiento y evaluación.
 
 > Respuesta:
 
-## 4. Vincular un evento con una preparación (10 minutos)
+## 4. Vincular un evento con una preparación
 
 Para el ejercicio, el equipo propone revisar el plan si hay suficiente posibilidad de que **alguna de las próximas cuatro semanas supere 250 casos regionales**. El umbral se fija como hipótesis docente; **no es un umbral oficial**, una capacidad hospitalaria medida ni un número de brigadas.
 
@@ -194,7 +192,7 @@ Los límites de 30 % y 60 % son propuestas para discutir, no cortes optimizados 
 
 ### Comprobar las semanas reservadas
 
-Solo ahora mostramos las primeras cuatro semanas de 2024. No se usaron para ajustar el pronóstico final ni para redefinir la fórmula.
+Las primeras cuatro semanas de 2024 se reservaron para contrastar el pronóstico final y quedaron fuera del ajuste y de la elección de la fórmula.
 
 ```{r}
 #| label: contraste-final
@@ -206,9 +204,9 @@ tabla |>
 
 Cuatro observaciones no bastan para declarar que el modelo está calibrado. Si revisan el método después de conocerlas, documenten el cambio y reserven otras semanas para comprobarlo.
 
-## 5. Llevarlo al proyecto (5 minutos)
+## 5. Componente prospectivo del proyecto
 
-Escriban una ficha breve; pueden completarla después de la clase para preparar el producto final:
+Completen una ficha del componente prospectivo.
 
 | Componente | Acuerdo del equipo |
 |---|---|
@@ -221,11 +219,11 @@ Escriban una ficha breve; pueden completarla después de la clase para preparar 
 
 Para **dengue**, revisen si el clima y sus rezagos aportan mejora fuera de muestra. Para **tos ferina**, valoren conteos bajos, grupo de edad y escala temporal. Para **sarampión**, formulen escenarios y condiciones de respuesta coherentes con vigilancia, dosis y cohortes; no trasladen automáticamente el modelo regional de dengue ni calculen susceptibles como 100 menos cobertura.
 
-El **Avance 2** mantiene sus requisitos: resultados preliminares temporales y territoriales, inconvenientes resueltos y **el plan** del componente prospectivo. La práctica no agrega una entrega calificada ni exige terminar un modelo nuevo antes de presentar hoy.
+El [Avance 2](../../proyecto/avances.qmd) incluye los resultados preliminares temporales y territoriales, la resolución de los inconvenientes y el **plan** del componente prospectivo.
 
-### Comprobación de cierre, sin nota
+### Interpretación del resultado
 
-En un minuto, expliquen por qué usar casos futuros como rezagos invalida un pronóstico emitido antes, qué diferencia hay entre nivel nominal y cobertura observada y qué dato podría cambiar la preparación del equipo.
+Expliquen qué información puede entrar como rezago, qué diferencia hay entre nivel nominal y cobertura observada y qué dato podría cambiar la preparación del equipo.
 
 ## Complemento 1: escenarios de carga
 
@@ -276,9 +274,9 @@ El ejercicio solo muestra disponibilidad temporal; **no incorpora lluvia al mode
 
 ## Complemento 3: estadísticas zonales de S4, con un ráster simulado
 
-La serie de cuatro puntos no permite calcular una exposición distinta por distrito. Para practicar el procedimiento presentado en S4, este ejemplo crea un **ráster simulado** en milímetros de lluvia semanal y lo resume por los polígonos existentes. No genera una fuente ambiental real y no se usa para ajustar el pronóstico.
+El promedio de cuatro puntos describe la precipitación regional. Las estadísticas zonales requieren una superficie de lluvia y los polígonos distritales. El ejemplo calcula promedios sobre un **ráster simulado** en milímetros de lluvia semanal.
 
-El bloque no se ejecuta al renderizar. Para probarlo después del taller se requieren los paquetes `terra` y `sf`.
+Para calcular los promedios, ejecuten el bloque con `terra` y `sf` instalados.
 
 ```{r}
 #| label: zonales-opcional

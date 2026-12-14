@@ -1,0 +1,93 @@
+---
+title: "Preparación regional frente al dengue en Piura"
+subtitle: "Reconstrucción retrospectiva · NotiSP"
+params:
+  semana_corte: 52
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: preparar-informe
+#| include: false
+if (.Platform$OS.type == "windows") invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
+library(dplyr)
+library(ggplot2)
+
+semana_corte <- params$semana_corte
+if (!is.numeric(semana_corte) || length(semana_corte) != 1L || !semana_corte %in% 49:52) {
+  stop("semana_corte debe ser 49, 50, 51 o 52 (SE de 2023).", call. = FALSE)
+}
+
+raiz <- if (dir.exists("datos")) "." else file.path("..", "..")
+source(file.path(raiz, "R", "pronostico_piura.R"), encoding = "UTF-8")
+dengue <- readr::read_csv(
+  file.path(raiz, "datos", "procesados", "dengue_piura_semanal.csv"),
+  col_types = readr::cols(ubigeo = readr::col_character()), show_col_types = FALSE
+)
+historia <- preparar_serie_s5(dengue, fin = 2023) |>
+  filter(ano < 2023 | semana <= semana_corte)
+pronostico <- pronosticar_s5(historia)
+semanas <- pronostico$resumen |>
+  mutate(periodo = sprintf("SE %02d de %d", semana, ano))
+probabilidad <- mean(rowSums(pronostico$caminos > pronostico$umbral) > 0)
+porcentaje <- formatC(100 * probabilidad, digits = 1, format = "f", decimal.mark = ",")
+preparacion <- case_when(
+  probabilidad < 0.30 ~ "Epidemiología debe mantener el seguimiento y verificar las nuevas notificaciones.",
+  probabilidad < 0.60 ~ "Epidemiología y Operaciones deben confirmar la disponibilidad de equipos y logística.",
+  TRUE ~ "La DIRESA debe revisar el plan con Epidemiología, Operaciones y las redes distritales."
+)
+```
+
+**Decisor.** Dirección de la DIRESA Piura. **Pregunta.** ¿Qué preparación regional conviene para las cuatro semanas siguientes al corte de la SE `r semana_corte` de 2023?
+
+**Recomendación.** `r preparacion` Revisar la decisión con el siguiente corte verificado. Confirmar los datos locales y la disponibilidad de las redes antes de asignar brigadas.
+
+## Evidencia sobre la carga regional
+
+En la SE `r semana_corte` de 2023 se registraron **`r tail(historia$casos, 1)` casos notificados** en el agregado consolidado. En el pronóstico para el periodo entre la **`r first(semanas$periodo)`** y la **`r last(semanas$periodo)`**, el **`r porcentaje` %** de las simulaciones supera `r pronostico$umbral` casos regionales en al menos una semana.
+
+```{r}
+#| label: fig-casos-corte
+#| fig-width: 8.5
+#| fig-height: 4
+#| fig-cap: "Casos semanales observados y pronóstico regional de dengue en Piura. La línea vertical separa los datos hasta el corte de las cuatro semanas proyectadas. Los conteos provienen de NotiSP consolidado."
+#| fig-alt: "Serie de casos en Piura. La línea continua con puntos muestra las observaciones. La línea discontinua y el sombreado muestran la mediana y la banda predictiva nominal del 80 % para las cuatro semanas posteriores al corte. La tabla contiene los valores exactos."
+ggplot() +
+  geom_ribbon(data = semanas, aes(fecha, ymin = inferior80, ymax = superior80),
+              fill = "#c2dced") +
+  geom_line(data = tail(historia, 8), aes(fecha, casos, linetype = "Observado"),
+            colour = "#263747", linewidth = 1) +
+  geom_point(data = tail(historia, 8), aes(fecha, casos), colour = "#263747", size = 2) +
+  geom_line(data = semanas, aes(fecha, mediana, linetype = "Mediana del pronóstico"),
+            colour = "#1c5e86", linewidth = 1) +
+  geom_vline(xintercept = as.numeric(pronostico$origen + 3.5), colour = "grey50") +
+  scale_linetype_manual(values = c("Observado" = "solid", "Mediana del pronóstico" = "dashed"),
+                        breaks = c("Observado", "Mediana del pronóstico")) +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d/%m/%y") +
+  labs(x = "Inicio de la semana epidemiológica", y = "Casos notificados por semana",
+       linetype = NULL, subtitle = "Intervalo predictivo nominal del 80 % en sombreado") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.minor = element_blank())
+```
+
+```{r}
+#| label: tabla-pronostico
+semanas |>
+  transmute(`Semana objetivo` = periodo, Mediana = mediana,
+            `Límite inferior del 80 %` = inferior80,
+            `Límite superior del 80 %` = superior80) |>
+  knitr::kable(caption = "Casos semanales estimados en Piura", align = c("l", "r", "r", "r"))
+```
+
+## Preparación y priorización
+
+La regla de planificación usa un umbral **hipotético** de 250 casos regionales por semana. Con una probabilidad de al menos 60 % se propone revisar el plan. Entre 30 % y menos de 60 % se propone verificar equipos y logística. Por debajo de 30 % se mantiene el seguimiento.
+
+La [priorización de distritos](../s04-territorial/practica.qmd) identifica candidatos con evidencia histórica y vulnerabilidad simulada. La asignación requiere corroborar la notificación, las necesidades locales y la capacidad operativa con las redes distritales.
+
+## Incertidumbre y actualización
+
+Los casos consolidados permiten reconstruir el orden de las semanas. Para saber qué podía conocerse en cada corte harían falta las versiones originales de la base y una evaluación del retraso de notificación. La banda refleja la variabilidad de conteos bajo un modelo con parámetros fijos. La [evaluación retrospectiva de 2023](../s05-anticipacion/practica.qmd) ofrece 13 predicciones por horizonte y evidencia limitada sobre el desempeño operativo. El umbral y la regla requieren validación y acuerdo local para un uso operativo.
