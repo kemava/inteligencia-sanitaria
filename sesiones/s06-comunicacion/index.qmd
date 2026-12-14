@@ -1,25 +1,46 @@
 ---
 title: "S6 · Productos de inteligencia sanitaria y comunicación"
-subtitle: "Lunes 14 de diciembre de 2026"
 ---
 
 ## Objetivos
 
-- Elegir el formato de producto adecuado para el decisor.
-- Comunicar riesgo e incertidumbre sin ocultarlos ni exagerarlos.
-- Presentar y defender el producto final.
+- Elegir un informe, un tablero o una herramienta de priorización según la decisión y su audiencia.
+- Traducir la evidencia temporal, territorial y prospectiva en una recomendación con responsable y condición de revisión.
+- Comunicar qué se observó, qué se estimó y qué incertidumbre podría cambiar la decisión.
+- Redactar y revisar prompts de IA con insumos autorizados y criterios de comprobación explícitos.
+- Reproducir un informe parametrizado en Quarto y defender las decisiones analíticas del producto final.
+
+## Pregunta de decisión
+
+> ¿Qué le recomendaríamos a la dirección de la DIRESA Piura para preparar su respuesta al dengue, con qué evidencia y qué hallazgo nos haría revisar el plan?
+
+La reconstrucción para la temporada 2024 reúne la [señal temporal y el retraso de notificación](../s03-temporal/index.qmd), la [priorización de distritos](../s04-territorial/index.qmd) y el [pronóstico regional a cuatro semanas](../s05-anticipacion/index.qmd). Cada análisis sustenta una parte distinta de la decisión.
 
 ## Contenidos
 
-- Estructura de un informe para la autoridad: conclusión, evidencia, incertidumbre y recomendación.
-- Comunicación de la incertidumbre [@spiegelhalter2011; @vanderbles2019; @who2017erc].
-- Reportes parametrizados y tableros en Quarto.
-- Automatización e IA en el flujo analítico: usos y límites.
+- Estructura del producto para comunicar a la autoridad la recomendación, la evidencia, la incertidumbre y la condición de revisión.
+- Comunicación de riesgo e incertidumbre según la audiencia [@spiegelhalter2011; @vanderbles2019; @who2017erc].
+- Reportes parametrizados y diseño de tableros en Quarto.
+- Fundamentos de IA, diseño de prompts para análisis y comunicación, y verificación de los resultados.
+- Automatización, revisión humana y declaración del uso de IA.
+- Producto final y defensa de las decisiones analíticas.
 
-## Proyecto
+## Materiales
 
-**Presentación final** de los 5 equipos (12 min + 8 min de defensa).
+| Material | Enlace |
+|---|---|
+| Diapositivas | [Productos de inteligencia sanitaria y comunicación](slides.qmd) |
+| Práctica 6 | [¿Qué decisión puede tomar la DIRESA con esta evidencia?](practica.qmd) |
+| Ejemplo reproducible | [Informe parametrizado de dengue en Piura](informe-piura.qmd) |
+
+## Producto final
+
+Cada equipo presenta y defiende un informe, tablero o herramienta de priorización. La primera página o pantalla debe identificar al decisor, la pregunta y la recomendación. El producto sustenta la decisión con análisis temporal, territorial y prospectivo, explica sus incertidumbres e incluye código reproducible y bitácora. Cualquier integrante debe poder justificar las decisiones del equipo. [Encargo](../../proyecto/index.qmd) · [Rúbrica](../../proyecto/rubrica.qmd)
 
 ## Lecturas
 
-- Spiegelhalter, Pearson y Short (2011). *Visualizing uncertainty about the future* [@spiegelhalter2011]
+- @spiegelhalter2011. Representación visual de la incertidumbre sobre resultados futuros.
+- @vanderbles2019. Comunicación de la incertidumbre de una cifra y de la evidencia que la sustenta.
+- @who2017erc. Comunicación de riesgo con las poblaciones afectadas y transparencia sobre la incertidumbre.
+- [Definición de un sistema de IA de la OCDE](https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html).
+- [Parámetros en Quarto](https://quarto.org/docs/computations/parameters.html) y [diseño de tableros en Quarto](https://quarto.org/docs/dashboards/layout.html).

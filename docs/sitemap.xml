@@ -1,12 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s06-comunicacion/index.html</loc>
-    <lastmod>2026-11-08T04:24:27.276Z</lastmod>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s06-comunicacion/slides.html</loc>
+    <lastmod>2026-12-14T22:00:39.268Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s06-comunicacion/informe-piura.html</loc>
+    <lastmod>2026-12-14T19:08:28.253Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s05-anticipacion/slides.html</loc>
+    <lastmod>2026-12-14T19:07:50.449Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s05-anticipacion/index.html</loc>
+    <lastmod>2026-12-14T18:57:21.156Z</lastmod>
   </url>
   <url>
     <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s05-anticipacion/practica.html</loc>
-    <lastmod>2026-12-10T00:19:57.555Z</lastmod>
+    <lastmod>2026-12-14T18:57:22.237Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s06-comunicacion/index.html</loc>
+    <lastmod>2026-12-14T21:51:01.917Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s06-comunicacion/practica.html</loc>
+    <lastmod>2026-12-14T21:51:26.341Z</lastmod>
   </url>
   <url>
     <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s04-territorial/slides.html</loc>
@@ -99,13 +119,5 @@
   <url>
     <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s04-territorial/practica.html</loc>
     <lastmod>2026-11-29T18:34:18.946Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s05-anticipacion/index.html</loc>
-    <lastmod>2026-12-10T00:19:57.547Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kemava.github.io/inteligencia-sanitaria/sesiones/s05-anticipacion/slides.html</loc>
-    <lastmod>2026-12-10T00:19:57.560Z</lastmod>
   </url>
 </urlset>

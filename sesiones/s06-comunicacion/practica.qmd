@@ -1,0 +1,118 @@
+---
+title: "Práctica 6 · Una recomendación para la DIRESA Piura"
+---
+
+## La decisión
+
+La DIRESA Piura dispone de hasta diez brigadas de control vectorial para la temporada 2024. Su dirección debe decidir si reúne a Epidemiología, Operaciones y las redes para revisar la preparación. La distribución exige además verificar la situación de cada distrito.
+
+## Examinar la evidencia
+
+| Insumo | Hallazgo | Alcance |
+|---|---|---|
+| [Vigilancia temporal](../s03-temporal/practica.qmd) | El retraso puede producir una caída aparente en las semanas más recientes de los cortes históricos de 2023 | Para interpretar un corte operativo se necesita revisar su completitud |
+| [Priorización territorial](../s04-territorial/practica.qmd) | Se seleccionan diez distritos candidatos con criterios explícitos | La selección es sensible a los pesos e incluye un indicador simulado de vulnerabilidad |
+| [Pronóstico regional](../s05-anticipacion/practica.qmd) | Al cierre de 2023, 71,1 % de los caminos simulados superó 250 casos regionales en al menos una de las SE 1–4 de 2024 | Reconstrucción con casos consolidados y regla hipotética |
+
+Identifiquen qué insumo responde si conviene revisar el plan, cuál indica dónde pedir verificación y cuál obliga a interpretar con cuidado un descenso reciente. Indiquen qué evidencia falta para pasar de la revisión del plan a la asignación de las brigadas.
+
+## Escribir para la autoridad y para la población
+
+La dirección regional recibe esta afirmación y les pide que la corrijan con evidencia.
+
+> «El modelo confirma un brote. Habrá 315 casos y debemos enviar las diez brigadas a los distritos con más casos».
+
+En un párrafo, indiquen la acción que recomiendan, quién la asumiría, qué resultado la sustenta y qué dato haría cambiar la decisión. Expresen la probabilidad en lenguaje llano, indicando el evento, el territorio y el periodo. Usen el [informe de Piura](informe-piura.qmd) para comprobar las cifras.
+
+Elaboren una versión pública con lo que se sabe, la incertidumbre relevante para las personas y un canal de consulta acordado por la autoridad. ¿Qué afirmación distrital requeriría datos adicionales?
+
+::: {.callout-note collapse="true"}
+## Interpretación del ejemplo
+
+Los 315 casos representan la mediana para la SE 4 de 2024, con un intervalo nominal del 80 % de 141 a 664 casos. El resultado regional respalda revisar la preparación en el escenario del ejercicio. Los datos distritales actualizados y la disponibilidad operativa permiten decidir el destino de las brigadas.
+
+> «Recomendamos que la DIRESA revise con Epidemiología y las redes su preparación regional. Bajo el modelo, alrededor de 7 de cada 10 simulaciones superaron 250 casos en alguna de las SE 1–4 de 2024. Esta estimación retrospectiva usa datos consolidados. Revisen el plan con el siguiente corte verificado y comprueben la situación y la capacidad de cada red antes de distribuir las brigadas».
+:::
+
+## Redactar y verificar con IA
+
+Comparen qué podría devolver «Hazme un informe sobre el dengue en Piura» con lo que pide el prompt de abajo. Identifiquen qué decisiones resuelve cada instrucción y qué evidencia usarían para comprobar el borrador. Si usan un asistente, trabajen con los insumos agregados del [informe de Piura](informe-piura.qmd).
+
+```text
+Redacta un párrafo para la dirección de la DIRESA Piura sobre si conviene revisar el plan regional de preparación frente al dengue. Usa únicamente los insumos de este bloque.
+
+Corte retrospectivo: SE 52 de 2023. Datos consolidados de NotiSP.
+Evento estimado: superar 250 casos regionales en al menos una de las SE 1–4 de 2024.
+Resultado: el 71,1 % de las simulaciones superó ese valor en al menos una semana.
+Regla hipotética: revisar el plan si la probabilidad estimada es de 60 % o más. La DIRESA coordina con Epidemiología, Operaciones y las redes distritales.
+La asignación de brigadas requiere datos distritales actualizados y disponibilidad operativa. La preparación se revisa con el siguiente corte verificado.
+
+Entrega un párrafo breve en lenguaje llano. Distingue el resultado del modelo de un conteo observado. Conserva el territorio y las semanas. Si falta información para una afirmación, indica qué falta.
+```
+
+Auditen el siguiente borrador deliberadamente incorrecto, o el que hayan obtenido del asistente. Usen la salida del informe como fuente y comprueben también la auditoría.
+
+> «Se confirma un brote. En cada una de las primeras cuatro semanas de 2024 hay un 71,1 % de probabilidad de superar 250 casos. Envíen las diez brigadas a los distritos con mayor riesgo».
+
+```text
+Compara el borrador con los insumos y la tabla del informe. Devuelve una fila por afirmación con cuatro columnas: afirmación, evidencia exacta, veredicto y corrección. Usa «sin respaldo» cuando la fuente no sostenga lo dicho. Distingue la probabilidad del evento de cuatro semanas de una probabilidad semanal. Mantén el alcance regional. Devuelve también una versión corregida del párrafo.
+```
+
+::: {.callout-note collapse="true"}
+## Comprobaciones del borrador
+
+- El pronóstico retrospectivo apoya una decisión de preparación. La confirmación de un brote requiere evidencia de vigilancia.
+- El 71,1 % se refiere a superar 250 casos regionales **en al menos una** de las cuatro semanas. Revisar la tabla y el resumen permite detectar el cambio de significado que introduce «en cada semana».
+- La regla hipotética conduce a revisar el plan regional. Para distribuir brigadas se necesitan datos locales verificados y coordinación con las redes.
+:::
+
+### Prompts para revisar otros productos del proyecto
+
+**Pronóstico con datos climáticos**
+
+```text
+Revisa el diccionario de predictores y la tabla con origen del pronóstico, semana objetivo, fecha de medición y fecha de disponibilidad. Devuelve una tabla con variable, semana objetivo, rezago, evidencia de disponibilidad y problema detectado. Evalúa los rezagos desde cada semana objetivo con el calendario epidemiológico nativo. Marca «sin fecha de disponibilidad» cuando corresponda y distingue el reanálisis retrospectivo de lo que podía conocerse al emitir. Basa tus conclusiones solo en los insumos entregados.
+```
+
+**Tablero de vigilancia territorial**
+
+```text
+Revisa la tabla agregada y las capturas del tablero para el mismo corte. Compara mapa, tabla y texto por territorio, semana, numerador y denominador. Entrega una lista de discrepancias con su ubicación y una comprobación reproducible para cada una. Incluye dos casos de prueba: territorio con cero casos observados y territorio sin datos. Si falta el denominador, marca la tasa como no disponible.
+```
+
+Elijan un prompt que sirva para su producto, sustituyan los insumos por los de su equipo y guarden una corrección que hayan confirmado con la fuente. Si usan un asistente, declaren la herramienta, el uso y el resultado de la verificación.
+
+## Reproducir y auditar un informe parametrizado
+
+Desde la raíz del repositorio, generen una versión por corte con los paquetes del curso instalados. `semana_corte` admite las SE 49–52 de 2023. El informe calcula la preparación propuesta con la regla hipotética de S5.
+
+```bash
+quarto render sesiones/s06-comunicacion/informe-piura.qmd -P semana_corte:52 --output-dir .local-s6-se52
+quarto render sesiones/s06-comunicacion/informe-piura.qmd -P semana_corte:51 --output-dir .local-s6-se51
+```
+
+En cada directorio de salida, abran `sesiones/s06-comunicacion/informe-piura.html`. Comparen el último conteo observado, las semanas objetivo, la probabilidad y la preparación propuesta. Al cambiar el corte, ¿cómo comprueban que el modelo usa solo observaciones hasta la semana indicada? ¿Qué se necesitaría para reproducir la disponibilidad real de los datos en aquel corte?
+
+Prueben un corte fuera del rango admitido con otro directorio de salida y comprueben el error. Anoten en la bitácora el corte, la versión de los datos y el cambio que más afecta el mensaje. Consulten la [guía de parámetros de Quarto](https://quarto.org/docs/computations/parameters.html).
+
+## Diseñar un tablero de vigilancia
+
+Si Epidemiología necesita consultar la situación de cada red, diseñen la primera pantalla con el corte a la vista y tres tarjetas para la tendencia semanal, la distribución territorial y el estado de preparación. En la tarjeta territorial, indiquen el denominador y distingan un cero de un dato faltante. Mantengan visible la limitación del componente regional.
+
+Para construir la vista en Quarto, definan `format: dashboard`, usen encabezados `##` para las filas y coloquen cada gráfico o tabla en su propio bloque R. Reutilicen el gráfico y la tabla del informe y señalen qué fuente distrital permitiría agregar la tercera vista. [Diseño de tableros en Quarto](https://quarto.org/docs/dashboards/layout.html)
+
+## Revisar el producto del equipo
+
+Usen el [encargo](../../proyecto/index.qmd) y la [rúbrica](../../proyecto/rubrica.qmd) para revisar el producto con otro equipo.
+
+| Criterio | Comprobación |
+|---|---|
+| Pregunta y decisor | Señalen en la primera pantalla quién decide y qué decisión toma |
+| Datos y calidad | Rastreen la cifra principal a su fuente, corte, unidad y denominador cuando corresponda |
+| Rigor analítico | Expliquen cómo se sostienen el hallazgo temporal, el territorial y el prospectivo |
+| Interpretación e incertidumbre | Identifiquen el supuesto o dato faltante que podría cambiar la recomendación |
+| Utilidad | Confirmen que la acción tiene prioridad, responsable y condición de revisión |
+| Reproducibilidad | Regeneren el resultado principal y verifiquen la bitácora y la declaración de IA cuando corresponda |
+| Defensa | Pidan a cualquier integrante que justifique una decisión y explique una alternativa considerada |
+
+Si usaron IA, registren qué herramienta usaron, para qué y qué verificaron. Por ejemplo, si la usaron para editar el resumen, contrasten la versión final con la tabla de R y revisen que conserve el territorio, el horizonte y las reservas del análisis.

@@ -1,52 +1,451 @@
 [
   {
-    "objectID": "sesiones/s06-comunicacion/index.html",
-    "href": "sesiones/s06-comunicacion/index.html",
-    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
-    "section": "",
-    "text": "Elegir el formato de producto adecuado para el decisor.\nComunicar riesgo e incertidumbre sin ocultarlos ni exagerarlos.\nPresentar y defender el producto final."
+    "objectID": "sesiones/s06-comunicacion/slides.html#la-decisión-de-la-diresa-piura",
+    "href": "sesiones/s06-comunicacion/slides.html#la-decisión-de-la-diresa-piura",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "La decisión de la DIRESA Piura",
+    "text": "La decisión de la DIRESA Piura\n\n¿Conviene revisar el plan de preparación frente al dengue y qué información debe guiar la distribución de brigadas?\n\nReconstrucción retrospectiva al cierre de la SE 52 de 2023. La dirección regional decide qué preparación autorizar. Epidemiología y las redes distritales aportan la evidencia para revisar el plan."
   },
   {
-    "objectID": "sesiones/s06-comunicacion/index.html#objetivos",
-    "href": "sesiones/s06-comunicacion/index.html#objetivos",
-    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
-    "section": "",
-    "text": "Elegir el formato de producto adecuado para el decisor.\nComunicar riesgo e incertidumbre sin ocultarlos ni exagerarlos.\nPresentar y defender el producto final."
+    "objectID": "sesiones/s06-comunicacion/slides.html#tres-evidencias-para-una-decisión",
+    "href": "sesiones/s06-comunicacion/slides.html#tres-evidencias-para-una-decisión",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Tres evidencias para una decisión",
+    "text": "Tres evidencias para una decisión\n\n\n\n\n\n\n\n\nEvidencia\nQué aporta a la decisión\nQué limita su uso\n\n\n\n\nS3 · Serie temporal y retraso\nInterpretar señales y pedir verificación de los cortes recientes\nUna baja en las últimas semanas puede reflejar notificaciones pendientes\n\n\nS4 · Priorización territorial\nIdentificar distritos candidatos para revisar disponibilidad y necesidades\nLa lista cambia con los pesos y parte de la vulnerabilidad es simulada\n\n\nS5 · Pronóstico departamental\nRevisar la preparación regional para las SE 1–4 de 2024\nLa reconstrucción usa casos consolidados y su evaluación cubre un año\n\n\n\nLa asignación de brigadas requiere datos distritales vigentes y una verificación operativa con las redes."
   },
   {
-    "objectID": "sesiones/s06-comunicacion/index.html#contenidos",
-    "href": "sesiones/s06-comunicacion/index.html#contenidos",
-    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "objectID": "sesiones/s06-comunicacion/slides.html#el-producto-depende-de-la-decisión",
+    "href": "sesiones/s06-comunicacion/slides.html#el-producto-depende-de-la-decisión",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "El producto depende de la decisión",
+    "text": "El producto depende de la decisión\n\n\n\n\n\n\n\n\nSi el usuario necesita…\nProducto\nQué debe encontrar\n\n\n\n\nAprobar una acción o resolver una disyuntiva\nInforme breve\nRecomendación, evidencia, límites y condición de revisión\n\n\nVigilar cambios y comparar cortes\nTablero\nPeriodo, territorio, indicadores comparables y datos faltantes identificados\n\n\nDistribuir una capacidad limitada\nHerramienta de priorización\nCriterios, pesos, restricciones y sensibilidad de la lista\n\n\nEntender un riesgo y saber cómo actuar\nMensaje público\nHallazgo comprensible, acción acordada y canal oficial de consulta"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#la-primera-pantalla-responde-cuatro-preguntas",
+    "href": "sesiones/s06-comunicacion/slides.html#la-primera-pantalla-responde-cuatro-preguntas",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "La primera pantalla responde cuatro preguntas",
+    "text": "La primera pantalla responde cuatro preguntas\n\n¿Qué propone el equipo? Identificar la acción, el responsable y el alcance.\n¿Qué la justifica? Mostrar el hallazgo que sostiene la recomendación.\n¿Qué puede cambiar la conclusión? Nombrar el dato faltante o el supuesto decisivo.\n¿Cuándo se revisa? Indicar el próximo corte o el hallazgo que obliga a reevaluar."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#mensaje-para-la-dirección-regional",
+    "href": "sesiones/s06-comunicacion/slides.html#mensaje-para-la-dirección-regional",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Mensaje para la dirección regional",
+    "text": "Mensaje para la dirección regional\n\nRecomendamos que la DIRESA revise el plan de preparación regional con Epidemiología y las redes. Al cierre de 2023, alrededor de 7 de cada 10 escenarios simulados superaban 250 casos regionales en al menos una de las cuatro semanas siguientes. Con los datos de cada red y la disponibilidad de equipos, la DIRESA puede confirmar o modificar la lista de distritos candidatos.\n\nEl cálculo es retrospectivo y los 250 casos son un umbral hipotético. La revisión debe repetirse con el siguiente corte verificado."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#observado-estimado-y-supuesto",
+    "href": "sesiones/s06-comunicacion/slides.html#observado-estimado-y-supuesto",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Observado, estimado y supuesto",
+    "text": "Observado, estimado y supuesto\n\n\n\n\n\n\n\nEnunciado\nQué comunica\n\n\n\n\n163 notificaciones consolidadas en la SE 52 de 2023\nConteo observado en la extracción histórica de Piura\n\n\n190 casos como mediana para la SE 1 de 2024, con un intervalo predictivo nominal del 80 % de 124 a 275\nCarga semanal estimada, con un rango bajo el modelo\n\n\nAlrededor de 71 % de los caminos superó 250 casos en al menos una de las cuatro semanas\nProbabilidad estimada de un evento regional bajo el modelo\n\n\n¿Qué recursos harían falta con una carga total 50 % mayor?\nHipótesis de planificación cuyo grado de probabilidad queda abierto"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#la-incertidumbre-que-importa-para-decidir",
+    "href": "sesiones/s06-comunicacion/slides.html#la-incertidumbre-que-importa-para-decidir",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "La incertidumbre que importa para decidir",
+    "text": "La incertidumbre que importa para decidir\n\nMagnitud. Acompañar el valor central con un rango o una frecuencia en lenguaje llano. Conservar el evento, el lugar y el horizonte (Spiegelhalter et al. 2011).\nCalidad de la evidencia. Explicar el retraso, los datos consolidados y el alcance de la evaluación. La probabilidad depende del modelo y de estos insumos (Bles et al. 2019).\nDecisión. Revisar qué pasa si cambia el criterio. Con un corte hipotético de 60 % se revisaría el plan. Con uno de 80 %, se mantendría la verificación logística."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#un-gráfico-que-se-pueda-leer-sin-explicación",
+    "href": "sesiones/s06-comunicacion/slides.html#un-gráfico-que-se-pueda-leer-sin-explicación",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Un gráfico que se pueda leer sin explicación",
+    "text": "Un gráfico que se pueda leer sin explicación\n\nEtiquetar el territorio, el periodo, la unidad y la fuente.\nDistinguir observaciones, estimaciones e intervalos con etiquetas y formas de línea. Usar el color como apoyo.\nIndicar en el pie de figura si la consolidación tardía, la cobertura desigual o los denominadores pequeños cambian la interpretación.\nAcompañar la figura con una frase que conecte el hallazgo con la decisión."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#un-mensaje-público-necesita-otra-pregunta",
+    "href": "sesiones/s06-comunicacion/slides.html#un-mensaje-público-necesita-otra-pregunta",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Un mensaje público necesita otra pregunta",
+    "text": "Un mensaje público necesita otra pregunta\n\n«¿Qué sabemos, qué falta verificar y dónde puedo consultar información de mi distrito?»\n\nComunicar en lenguaje directo qué afecta a la población, qué acción puede tomar y dónde confirmar la información. Acordar el mensaje con las redes, usar canales accesibles y ofrecer una vía para preguntas de la comunidad (World Health Organization 2017).\nEn el caso Piura, una proyección regional ayuda a explicar la preparación. El estado de cada distrito exige datos locales verificados."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#un-informe-parametrizado-fija-el-alcance",
+    "href": "sesiones/s06-comunicacion/slides.html#un-informe-parametrizado-fija-el-alcance",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Un informe parametrizado fija el alcance",
+    "text": "Un informe parametrizado fija el alcance\nEn el informe de Piura, semana_corte controla qué observaciones entran y desde dónde empiezan las cuatro semanas del pronóstico. El gráfico, los rótulos y la recomendación se calculan a partir de ese corte.\nparams:\n  semana_corte: 52\nCon -P semana_corte:51, Quarto genera la versión para la SE 51. Dos informes comparables deben compartir la definición de caso, la unidad de análisis y el criterio de preparación. Parámetros en Quarto"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#un-tablero-permite-consultar-la-vigilancia",
+    "href": "sesiones/s06-comunicacion/slides.html#un-tablero-permite-consultar-la-vigilancia",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Un tablero permite consultar la vigilancia",
+    "text": "Un tablero permite consultar la vigilancia\n\n\n\nComponente\nInformación visible\n\n\n\n\nEncabezado\nEvento, territorio y corte de los datos\n\n\nTendencia\nCasos por semana, referencia y semanas incompletas\n\n\nTerritorio\nTasas con denominador, casos y distritos sin datos\n\n\nPreparación\nResultado prospectivo, regla de revisión y responsable\n\n\n\nEn Quarto, format: dashboard dispone los gráficos y tablas en filas y tarjetas. Los filtros, si se usan, deben reflejarse en los títulos, totales y denominadores. Diseño de tableros"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#automatizar-el-cálculo-y-revisar-la-publicación",
+    "href": "sesiones/s06-comunicacion/slides.html#automatizar-el-cálculo-y-revisar-la-publicación",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Automatizar el cálculo y revisar la publicación",
+    "text": "Automatizar el cálculo y revisar la publicación\n\nValidar esquema, duplicados, cobertura del corte y denominadores.\nGenerar tablas, gráficos y mensajes con el mismo corte de datos.\nGuardar la versión de la fuente, los parámetros, el código y las decisiones.\nRevisar el alcance de la recomendación y autorizar la difusión. Ante una falla de validación, señalarla y conservar identificada la última versión verificada."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#uso-de-ia-en-el-producto",
+    "href": "sesiones/s06-comunicacion/slides.html#uso-de-ia-en-el-producto",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Uso de IA en el producto",
+    "text": "Uso de IA en el producto\n\nPuede ayudar a simplificar un texto, proponer una estructura o revisar código de presentación.\nUsar insumos autorizados, agregados o simulados. Mantener los registros individuales en el entorno autorizado.\nContrastar cada cifra con la salida de R, comprobar las referencias y revisar si el texto exagera la evidencia.\nDeclarar la herramienta, el uso y la verificación. El equipo responde por las decisiones y puede explicarlas."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#defensa-del-producto-final",
+    "href": "sesiones/s06-comunicacion/slides.html#defensa-del-producto-final",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Defensa del producto final",
+    "text": "Defensa del producto final\n\n¿Qué decisión cambiaría gracias a este producto?\n¿Cómo verificaron el dato o supuesto que más pesa?\n¿Qué decisión del equipo cambiaría si se modifica el periodo, el denominador o el escenario?\n¿Puede otra persona regenerar la figura principal y rastrear la recomendación hasta sus fuentes?\n\nEncargo · Rúbrica · Práctica"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#referencias",
+    "href": "sesiones/s06-comunicacion/slides.html#referencias",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Referencias",
+    "text": "Referencias\n\n\nBles, Anne Marthe van der, Sander van der Linden, Alexandra L. J. Freeman, et al. 2019. «Communicating uncertainty about facts, numbers and science». Royal Society Open Science 6 (5): 181870. https://doi.org/10.1098/rsos.181870.\n\n\nSpiegelhalter, David, Mike Pearson, y Ian Short. 2011. «Visualizing uncertainty about the future». Science 333 (6048): 1393-400. https://doi.org/10.1126/science.1191181.\n\n\nWorld Health Organization. 2017. Communicating risk in public health emergencies: a WHO guideline for emergency risk communication (ERC) policy and practice. WHO."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#la-protesta-por-las-calculadoras",
+    "href": "sesiones/s06-comunicacion/slides.html#la-protesta-por-las-calculadoras",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "La protesta por las calculadoras",
+    "text": "La protesta por las calculadoras\n\n\n\n\nEn 1986, un grupo de docentes protestó en Washington, D. C., contra el uso de calculadoras en primaria. Les preocupaba que se introdujeran antes de que el alumnado entendiera las operaciones.\nSi usamos IA para redactar un informe, ¿qué debe seguir sabiendo explicar quien lo firma?\nFoto de AP, publicada por The Daily Item. Crónica de la protesta."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#qué-es-la-inteligencia-artificial",
+    "href": "sesiones/s06-comunicacion/slides.html#qué-es-la-inteligencia-artificial",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "¿Qué es la inteligencia artificial?",
+    "text": "¿Qué es la inteligencia artificial?\n\nUn sistema de IA usa la información que recibe para inferir cómo producir predicciones, contenido o recomendaciones con un objetivo determinado.\n\nLa IA generativa produce contenido. Un modelo de lenguaje genera texto a partir de la instrucción y el contexto que recibe. Definición de la OCDE\nJohn McCarthy y sus colegas usaron el término en la propuesta de 1955 para el taller de Dartmouth de 1956. Propuesta original"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#una-pregunta-amplia-deja-decisiones-abiertas",
+    "href": "sesiones/s06-comunicacion/slides.html#una-pregunta-amplia-deja-decisiones-abiertas",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Una pregunta amplia deja decisiones abiertas",
+    "text": "Una pregunta amplia deja decisiones abiertas\n\n¿Qué tarea concreta le encargarían y con qué evidencia revisarían la respuesta?"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#qué-especificar-en-un-prompt",
+    "href": "sesiones/s06-comunicacion/slides.html#qué-especificar-en-un-prompt",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Qué especificar en un prompt",
+    "text": "Qué especificar en un prompt\n\n\n\n\n\n\n\nElemento\nQué escribir\n\n\n\n\nContexto y audiencia\nQué decisión se prepara, para quién y con qué corte\n\n\nTarea\nUna acción concreta, como resumir un resultado o auditar un borrador\n\n\nInsumos\nLa tabla agregada, el gráfico o el fragmento de código autorizado\n\n\nLímites\nLos datos y supuestos que debe respetar. Cómo señalar lo que falta\n\n\nEntrega y comprobación\nEl formato y la evidencia con la que se revisará cada afirmación"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#prompt-para-el-informe-de-piura",
+    "href": "sesiones/s06-comunicacion/slides.html#prompt-para-el-informe-de-piura",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Prompt para el informe de Piura",
+    "text": "Prompt para el informe de Piura\n\nRedacta un párrafo para la dirección de la DIRESA Piura que recomiende cómo preparar la respuesta regional al dengue. Usa solo estos insumos del ejercicio retrospectivo. Con corte en la SE 52 de 2023, el 71,1 % de las simulaciones supera 250 casos regionales en al menos una de las SE 1–4 de 2024. Los datos son consolidados y la regla hipotética propone revisar el plan a partir de 60 %. Incluye responsable y condición de revisión. Señala qué datos locales faltan para asignar brigadas.\n\nContrasta el párrafo con el informe de Piura. Comprueba que el 71,1 % se refiere al evento de cuatro semanas y que la acción propuesta es regional."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#prompts-para-revisar-análisis-y-tableros",
+    "href": "sesiones/s06-comunicacion/slides.html#prompts-para-revisar-análisis-y-tableros",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Prompts para revisar análisis y tableros",
+    "text": "Prompts para revisar análisis y tableros\n\n\n\n\n\n\n\n\nTarea\nQué pedir a la IA\nQué comprueba el equipo\n\n\n\n\nPronóstico con clima\nRevisar si cada predictor estaba disponible al emitir el pronóstico. Entregar una tabla por variable con fecha, rezago y duda pendiente\nAlinear el rezago con cada semana objetivo y distinguir datos históricos reconstruidos de datos disponibles en la emisión\n\n\nTablero territorial\nAuditar si el mapa, la tabla y el texto conservan territorio, corte y denominador. Señalar dónde un faltante podría mostrarse como cero\nAbrir un filtro con cero observado y otro sin datos. Comparar ambos con la tabla fuente"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/slides.html#revisar-un-borrador-afirmación-por-afirmación",
+    "href": "sesiones/s06-comunicacion/slides.html#revisar-un-borrador-afirmación-por-afirmación",
+    "title": "Productos de inteligencia sanitaria y comunicación",
+    "section": "Revisar un borrador afirmación por afirmación",
+    "text": "Revisar un borrador afirmación por afirmación\n\nCompara el borrador con la tabla. Por cada afirmación, devuelve la evidencia exacta, la corrección necesaria o «sin respaldo». Revisa especialmente territorio, periodo, unidad y grado de certeza.\n\nSi el borrador dice «Se confirma un brote en los distritos», la tabla solo respalda una estimación regional bajo el modelo. Corrige la frase y conserva el resultado original para que el equipo pueda cotejarlo."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/informe-piura.html",
+    "href": "sesiones/s06-comunicacion/informe-piura.html",
+    "title": "Preparación regional frente al dengue en Piura",
+    "section": "",
+    "text": "Decisor. Dirección de la DIRESA Piura. Pregunta. ¿Qué preparación regional conviene para las cuatro semanas siguientes al corte de la SE 52 de 2023?\nRecomendación. La DIRESA debe revisar el plan con Epidemiolog&lt;U+00ED&gt;a, Operaciones y las redes distritales. Revisar la decisión con el siguiente corte verificado. Confirmar los datos locales y la disponibilidad de las redes antes de asignar brigadas."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/informe-piura.html#evidencia-sobre-la-carga-regional",
+    "href": "sesiones/s06-comunicacion/informe-piura.html#evidencia-sobre-la-carga-regional",
+    "title": "Preparación regional frente al dengue en Piura",
+    "section": "Evidencia sobre la carga regional",
+    "text": "Evidencia sobre la carga regional\nEn la SE 52 de 2023 se registraron 163 casos notificados en el agregado consolidado. En el pronóstico para el periodo entre la SE 01 de 2024 y la SE 04 de 2024, el 71,1 % de las simulaciones supera 250 casos regionales en al menos una semana.\n\n\n\n\n\n\n\n\nFigura 1: Casos semanales observados y pronóstico regional de dengue en Piura. La línea vertical separa los datos hasta el corte de las cuatro semanas proyectadas. Los conteos provienen de NotiSP consolidado.\n\n\n\n\n\n\n\n\nCasos semanales estimados en Piura\n\n\n\n\n\n\n\n\nSemana objetivo\nMediana\nLímite inferior del 80 %\nLímite superior del 80 %\n\n\n\n\nSE 01 de 2024\n190\n124\n275\n\n\nSE 02 de 2024\n219\n123\n375\n\n\nSE 03 de 2024\n260\n130\n497\n\n\nSE 04 de 2024\n315\n141\n664"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/informe-piura.html#preparación-y-priorización",
+    "href": "sesiones/s06-comunicacion/informe-piura.html#preparación-y-priorización",
+    "title": "Preparación regional frente al dengue en Piura",
+    "section": "Preparación y priorización",
+    "text": "Preparación y priorización\nLa regla de planificación usa un umbral hipotético de 250 casos regionales por semana. Con una probabilidad de al menos 60 % se propone revisar el plan. Entre 30 % y menos de 60 % se propone verificar equipos y logística. Por debajo de 30 % se mantiene el seguimiento.\nLa priorización de distritos identifica candidatos con evidencia histórica y vulnerabilidad simulada. La asignación requiere corroborar la notificación, las necesidades locales y la capacidad operativa con las redes distritales."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/informe-piura.html#incertidumbre-y-actualización",
+    "href": "sesiones/s06-comunicacion/informe-piura.html#incertidumbre-y-actualización",
+    "title": "Preparación regional frente al dengue en Piura",
+    "section": "Incertidumbre y actualización",
+    "text": "Incertidumbre y actualización\nLos casos consolidados permiten reconstruir el orden de las semanas. Para saber qué podía conocerse en cada corte harían falta las versiones originales de la base y una evaluación del retraso de notificación. La banda refleja la variabilidad de conteos bajo un modelo con parámetros fijos. La evaluación retrospectiva de 2023 ofrece 13 predicciones por horizonte y evidencia limitada sobre el desempeño operativo. El umbral y la regla requieren validación y acuerdo local para un uso operativo."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#preparación-frente-al-dengue-en-piura",
+    "href": "sesiones/s05-anticipacion/slides.html#preparación-frente-al-dengue-en-piura",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Preparación frente al dengue en Piura",
+    "text": "Preparación frente al dengue en Piura\n\nLa vigilancia semanal identifica señales y advierte sobre semanas incompletas.\nLa priorización territorial identifica diez distritos candidatos.\nEl pronóstico regional orienta cuándo revisar el plan de preparación.\n\n¿Qué pediría el director además de la lista de distritos?"
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#piura-prepara-las-primeras-semanas-de-2024",
+    "href": "sesiones/s05-anticipacion/slides.html#piura-prepara-las-primeras-semanas-de-2024",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Piura prepara las primeras semanas de 2024",
+    "text": "Piura prepara las primeras semanas de 2024\n\n«Ya tengo la lista de distritos. ¿Debemos estar preparados desde enero? ¿Qué carga podría venir y cuánto puedo confiar en esa estimación?»\n\nOrigen del pronóstico: cierre de la SE 52 de 2023. Horizonte: SE 1–4 de 2024.\nLa reconstrucción usa casos consolidados. Para reproducir la información disponible en cada corte se necesitan las versiones originales de la base."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#cómo-terminó-2023-en-piura",
+    "href": "sesiones/s05-anticipacion/slides.html#cómo-terminó-2023-en-piura",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Cómo terminó 2023 en Piura",
+    "text": "Cómo terminó 2023 en Piura\n\nLa SE 52 termina con 163 casos. ¿Qué información conservarían para anticipar enero?"
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#cuatro-preguntas-con-propósitos-distintos",
+    "href": "sesiones/s05-anticipacion/slides.html#cuatro-preguntas-con-propósitos-distintos",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Cuatro preguntas con propósitos distintos",
+    "text": "Cuatro preguntas con propósitos distintos\n\n\n\n\n\n\n\nPropósito\nEjemplo del curso\n\n\n\n\nAsociación\n¿La lluvia y el dengue varían juntos?\n\n\nPredicción\n¿Qué resultado esperamos para observaciones nuevas?\n\n\nPronóstico\n¿Cuántos casos esperamos dentro de una a cuatro semanas?\n\n\nEscenario\n¿Qué preparación necesitaríamos bajo un supuesto de mayor carga?\n\n\n\nPronosticar es predecir un resultado futuro. Una asociación observada no demuestra el efecto de cambiar una intervención (Shmueli 2010)."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#detección-nowcast-y-pronóstico",
+    "href": "sesiones/s05-anticipacion/slides.html#detección-nowcast-y-pronóstico",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Detección, nowcast y pronóstico",
+    "text": "Detección, nowcast y pronóstico\n\n\n\n\n\n\n\n\nPregunta\nTiempo al que se refiere\nQué necesitamos\n\n\n\n\n¿Hubo una señal?\nSemanas observadas\nReferencia o umbral de S3\n\n\n¿Cuántos casos de la última semana faltan por llegar?\nSemana ya ocurrida\nProceso de notificación y sus retrasos\n\n\n¿Qué carga podría venir?\nSemanas futuras\nHistoria disponible y un modelo evaluado\n\n\n\nSi la última semana está incompleta, esa incertidumbre debe llegar también al pronóstico."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#una-ficha-antes-de-modelar",
+    "href": "sesiones/s05-anticipacion/slides.html#una-ficha-antes-de-modelar",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Una ficha antes de modelar",
+    "text": "Una ficha antes de modelar\n\nUsuario: DIRESA Piura, para preparar sus equipos.\nResultado: casos notificados de dengue por semana en el departamento.\nEmisión: cierre de 2023, SE 52. Horizonte: cuatro semanas.\nComparación: repetir el último conteo observado.\nRevisión: cada semana, cuando llegue información nueva.\n\nUn pronóstico regional no identifica por sí solo los distritos donde habrá casos ni cuántos pacientes necesitarán hospitalización."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#qué-datos-estaban-disponibles",
+    "href": "sesiones/s05-anticipacion/slides.html#qué-datos-estaban-disponibles",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "¿Qué datos estaban disponibles?",
+    "text": "¿Qué datos estaban disponibles?\n\nEl modelo usa el calendario y los casos anteriores a cada fecha de emisión.\nLas semanas futuras tienen fechas conocidas, pero sus casos todavía no se conocen.\nLa lluvia futura observada, las clasificaciones finales y los totales anuales pueden contener información que entonces faltaba.\n\n¿Qué pasaría si probáramos el modelo con datos que usamos también para elegirlo?"
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#la-referencia-más-sencilla",
+    "href": "sesiones/s05-anticipacion/slides.html#la-referencia-más-sencilla",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "La referencia más sencilla",
+    "text": "La referencia más sencilla\n\n«Si no tengo evidencia de un cambio, repito en cada semana futura el último conteo disponible».\n\nEn nuestro punto de partida, la referencia ingenua (naive) da 163 casos en cada una de las cuatro semanas.\nEs fácil de explicar y nos permite preguntar si el modelo adicional realmente mejora el pronóstico (Hyndman y Athanasopoulos 2021).\nLa referencia aporta un valor puntual para comparar el error absoluto de ambos métodos."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#modelo-de-conteos-con-estacionalidad",
+    "href": "sesiones/s05-anticipacion/slides.html#modelo-de-conteos-con-estacionalidad",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Modelo de conteos con estacionalidad",
+    "text": "Modelo de conteos con estacionalidad\nYt∼BinNeg⁡(μt,θ)log⁡(μt)=β0+β1log⁡(1+Yt−1)+β2sin⁡(2πs/52,18)+β3cos⁡(2πs/52,18)\n\\begin{aligned}\nY_t &\\sim\\operatorname{BinNeg}(\\mu_t,\\theta)\\\\\n\\log(\\mu_t)&=\\beta_0+\\beta_1\\log(1+Y_{t-1})+\\\\\n&\\quad\\beta_2\\sin(2\\pi s/52{,}18)+\\beta_3\\cos(2\\pi s/52{,}18)\n\\end{aligned}\n\n\nLa semana previa aporta el nivel reciente de casos.\nSeno y coseno representan un ciclo anual sencillo.\nLa binomial negativa permite variabilidad mayor que la Poisson.\n\nIncluimos años epidémicos porque queremos anticipar carga, mientras que la línea basal de S3 podía excluirlos para detectar excesos."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#cómo-simulamos-las-cuatro-semanas",
+    "href": "sesiones/s05-anticipacion/slides.html#cómo-simulamos-las-cuatro-semanas",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Cómo simulamos las cuatro semanas",
+    "text": "Cómo simulamos las cuatro semanas\n\nPara la primera semana usamos el último conteo de la historia.\nSimulamos un conteo futuro con la distribución del modelo.\nPara la siguiente semana usamos ese conteo simulado y repetimos el proceso.\n\nRepetimos el recorrido 4000 veces. Cada camino es un futuro posible bajo los supuestos del modelo.\nIntroducir los casos reales de enero como rezagos daría una ventaja que no tendríamos al emitir las cuatro semanas juntas."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#un-intervalo-para-casos-futuros",
+    "href": "sesiones/s05-anticipacion/slides.html#un-intervalo-para-casos-futuros",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Un intervalo para casos futuros",
+    "text": "Un intervalo para casos futuros\n\nLas bandas describen casos futuros. Un intervalo para la media estimada respondería otra pregunta."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#qué-incertidumbre-representa-la-banda",
+    "href": "sesiones/s05-anticipacion/slides.html#qué-incertidumbre-representa-la-banda",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Qué incertidumbre representa la banda",
+    "text": "Qué incertidumbre representa la banda\n\nIncluye la variación de conteos y la propagación de caminos entre semanas.\nMantiene fijos los coeficientes y la dispersión estimados.\nNo incorpora incertidumbre de parámetros, retraso de notificación ni cambios en vigilancia o transmisión que el modelo omite.\n\nEl 80 % es un nivel nominal. Debemos comprobar cuántas observaciones futuras quedan dentro y cuánto mide la banda (Bracher et al. 2021)."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#validación-de-origen-móvil",
+    "href": "sesiones/s05-anticipacion/slides.html#validación-de-origen-móvil",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Validación de origen móvil",
+    "text": "Validación de origen móvil\n\nEntrenamos con el pasado, emitimos cuatro semanas y recién después comparamos con lo observado (Hyndman y Athanasopoulos 2021; Funk et al. 2019)."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#qué-vamos-a-medir",
+    "href": "sesiones/s05-anticipacion/slides.html#qué-vamos-a-medir",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Qué vamos a medir",
+    "text": "Qué vamos a medir\n\n\n\n\n\n\n\nMedida\nPregunta que responde\n\n\n\n\nError absoluto medio (MAE)\n¿Cuánto se aleja el valor central, en casos?\n\n\nCobertura del intervalo 80 %\n¿Qué proporción de observaciones quedó dentro?\n\n\nAmplitud\n¿Cuánto abarca el intervalo?\n\n\nInterval score 80 %\n¿Cómo combina amplitud y penalizaciones por quedar fuera?\n\n\n\nPara MAE e interval score, un valor menor es mejor. Cubrir casi todo con una banda enorme también limita la utilidad (Bracher et al. 2021)."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#resultados-de-la-evaluación-de-2023",
+    "href": "sesiones/s05-anticipacion/slides.html#resultados-de-la-evaluación-de-2023",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Resultados de la evaluación de 2023",
+    "text": "Resultados de la evaluación de 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nSemanas adelante\nn\nMAE ingenuo\nMAE modelo\nCobertura 80 %\nAmplitud media\n\n\n\n\n1\n13\n219\n176\n92,3 %\n1274\n\n\n2\n13\n450\n322\n92,3 %\n1787\n\n\n3\n13\n837\n511\n76,9 %\n2160\n\n\n4\n13\n1244\n783\n76,9 %\n2474\n\n\n\n\n\nHay 13 predicciones por horizonte. El modelo mejora el MAE en este ejercicio, pero las bandas son amplias y la evaluación cubre un solo año.\n¿Qué horizonte les parece más útil para preparar al equipo y por qué?"
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#dónde-se-equivoca-el-pronóstico",
+    "href": "sesiones/s05-anticipacion/slides.html#dónde-se-equivoca-el-pronóstico",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Dónde se equivoca el pronóstico",
+    "text": "Dónde se equivoca el pronóstico\n\nPara evaluar una alerta, revisamos además falsas alarmas, eventos omitidos y tiempo útil antes del evento (Hussain-Alkhateeb et al. 2018)."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#la-información-llega-con-fecha",
+    "href": "sesiones/s05-anticipacion/slides.html#la-información-llega-con-fecha",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "La información llega con fecha",
+    "text": "La información llega con fecha\nSupongamos un predictor de lluvia con rezago de cuatro semanas:\n\n\n\n\n\n\n\n\nSemana que anticipamos\nLluvia que usaríamos\n¿Ya ocurrió al emitir en t?\n\n\n\n\nt + 1\nt − 3\nSí\n\n\nt + 4\nt\nSí\n\n\nt + 5\nt + 1\nTodavía no\n\n\n\nQue haya ocurrido no garantiza que el dato ya estuviera publicado. Para plazos mayores necesitamos un pronóstico meteorológico o un escenario explícito."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#de-la-lluvia-regional-al-distrito",
+    "href": "sesiones/s05-anticipacion/slides.html#de-la-lluvia-regional-al-distrito",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "De la lluvia regional al distrito",
+    "text": "De la lluvia regional al distrito\n\nS3 relacionó dengue con una serie de lluvia resumida en cuatro puntos de Piura.\nS4 presentó estadísticas zonales para resumir un ráster en cada distrito.\nEl CSV regional no contiene esos promedios distritales. Copiar su valor a todos los distritos no recupera la variación espacial.\n\nPara calcular promedios distritales de precipitación se requieren capas observadas con fechas y cobertura verificadas. Un ráster simulado permite comprobar el cálculo por polígonos."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#pronóstico-para-las-se-14-de-2024",
+    "href": "sesiones/s05-anticipacion/slides.html#pronóstico-para-las-se-14-de-2024",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Pronóstico para las SE 1–4 de 2024",
+    "text": "Pronóstico para las SE 1–4 de 2024\n\n\n\n\n\nSE 2024\nReferencia\nMediana\nInferior 80 %\nSuperior 80 %\n\n\n\n\n1\n163\n190\n124\n275\n\n\n2\n163\n219\n123\n375\n\n\n3\n163\n260\n130\n497\n\n\n4\n163\n315\n141\n664\n\n\n\n\n\nReajustamos con la historia hasta SE 52 de 2023. Las cifras de 2024 quedan fuera del ajuste.\nLa amplitud crece al avanzar el horizonte. El pronóstico orienta preparación y necesita actualización semanal."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#qué-haremos-si-la-carga-resulta-mayor",
+    "href": "sesiones/s05-anticipacion/slides.html#qué-haremos-si-la-carga-resulta-mayor",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "¿Qué haremos si la carga resulta mayor?",
+    "text": "¿Qué haremos si la carga resulta mayor?\nTotal de cuatro semanas bajo dos supuestos:\n\n\n\n\n\nSupuesto\nMediana\nInferior 80 %\nSuperior 80 %\n\n\n\n\nModelo docente\n998\n564\n1756\n\n\nCarga 50 % mayor (hipótesis)\n1497\n846\n2634\n\n\n\n\n\nEl segundo supuesto multiplica por 1,5 la carga total de cada camino. Es una prueba de preparación, sin probabilidad asignada al supuesto. No estima el efecto de la lluvia ni los casos evitados por brigadas."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#probabilidad-de-superar-el-umbral",
+    "href": "sesiones/s05-anticipacion/slides.html#probabilidad-de-superar-el-umbral",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Probabilidad de superar el umbral",
+    "text": "Probabilidad de superar el umbral\nEvento de interés. Alguna de las próximas cuatro semanas supera 250 casos regionales.\nCon los caminos del modelo, su probabilidad condicional es 71,1 %. No sumamos las cuatro probabilidades semanales.\nEl umbral de 250 y los cortes de probabilidad son supuestos de planificación cuya adopción operativa exige validación local. Para estimar camas o brigadas se necesitan datos adicionales de demanda y capacidad."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#preparación-con-responsables",
+    "href": "sesiones/s05-anticipacion/slides.html#preparación-con-responsables",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Preparación con responsables",
+    "text": "Preparación con responsables\nRegla hipotética para la preparación regional.\n\n\n\n\n\n\n\n\nProbabilidad del evento de cuatro semanas\nPreparación propuesta\nResponsable propuesto\n\n\n\n\nMenos de 30 %\nMantener seguimiento semanal y verificar datos nuevos\nEpidemiología\n\n\n30 % a menos de 60 %\nConfirmar disponibilidad de equipos y logística\nEpidemiología y operaciones\n\n\n60 % o más\nReunir al decisor y revisar el plan con información distrital actualizada\nDIRESA y responsables territoriales\n\n\n\nUna señal observada o una obligación de respuesta del evento requiere su propia valoración aunque el modelo dé probabilidad baja."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#cambia-la-decisión-con-otro-límite",
+    "href": "sesiones/s05-anticipacion/slides.html#cambia-la-decisión-con-otro-límite",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "¿Cambia la decisión con otro límite?",
+    "text": "¿Cambia la decisión con otro límite?\n\n\n\n\n\n\n\nLímite elegido para coordinar revisión del plan\n¿Se activaría en el ejemplo?\n\n\n\n\n50 %\nSí\n\n\n60 %\nSí\n\n\n80 %\nNo\n\n\n\nLa elección depende del costo de prepararse innecesariamente y del costo de llegar tarde. Debe acordarse antes de evaluar sus resultados.\nLa selección distrital depende de los pesos de priorización. El momento de preparación depende del criterio de activación."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#qué-ocurrió-en-las-semanas-reservadas",
+    "href": "sesiones/s05-anticipacion/slides.html#qué-ocurrió-en-las-semanas-reservadas",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "¿Qué ocurrió en las semanas reservadas?",
+    "text": "¿Qué ocurrió en las semanas reservadas?\n\nCuatro observaciones sirven para discutir un resultado. No bastan para demostrar calibración ni utilidad operativa sostenida."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#adaptarlo-al-evento-y-a-la-decisión",
+    "href": "sesiones/s05-anticipacion/slides.html#adaptarlo-al-evento-y-a-la-decisión",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Adaptarlo al evento y a la decisión",
+    "text": "Adaptarlo al evento y a la decisión\n\n\n\n\n\n\n\n\nEvento\nQué componente prospectivo considerar\nQué comprobar\n\n\n\n\nDengue\nCarga semanal y probabilidad de superar un umbral acordado\nHistoria, clima disponible, rezagos y retraso\n\n\nTos ferina\nEscenarios de casos por edad y preparación de recursos\nConteos bajos, edad, subnotificación y denominador\n\n\nSarampión\nEscenarios de introducción y propagación, coberturas y vigilancia\nCohortes, dosis, inmunidad y vínculos entre territorios\n\n\n\nUna previsión baja no reemplaza la respuesta que establezcan los protocolos del evento. La susceptibilidad no se obtiene simplemente como 100 menos una cobertura administrativa."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#preparación-para-el-evento-del-equipo",
+    "href": "sesiones/s05-anticipacion/slides.html#preparación-para-el-evento-del-equipo",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Preparación para el evento del equipo",
+    "text": "Preparación para el evento del equipo\n\n¿Qué resultado anticiparán y con cuánta anticipación lo necesita su decisor?\n¿Qué referencia o escenario pueden justificar con sus fuentes?\nPropongan una condición que cambie la preparación, quién debe revisarla y cuándo se actualizará.\n\nLa regla debe incluir qué harán si la información llega incompleta o contradice el pronóstico."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#para-el-producto-final",
+    "href": "sesiones/s05-anticipacion/slides.html#para-el-producto-final",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Para el producto final",
+    "text": "Para el producto final\nEl decisor debería poder encontrar:\n\nQué podría ocurrir, dónde se aplica y en qué plazo.\nCómo se comprobó el método y qué incertidumbre queda fuera.\nQué decisión cambiaría con el resultado y quién la revisará."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#interpretación-del-pronóstico",
+    "href": "sesiones/s05-anticipacion/slides.html#interpretación-del-pronóstico",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Interpretación del pronóstico",
+    "text": "Interpretación del pronóstico\n\nPara emitir cuatro semanas juntas, ¿pueden usar los casos reales de la segunda semana como predictor de la tercera?\n¿Un intervalo nominal de 80 % demuestra por sí solo que acertará ocho de cada diez veces?\n¿Qué dato o supuesto podría cambiar la preparación de su equipo?"
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/slides.html#referencias",
+    "href": "sesiones/s05-anticipacion/slides.html#referencias",
+    "title": "Predicción, escenarios y alerta temprana",
+    "section": "Referencias",
+    "text": "Referencias\n\n\nBracher, Johannes, Evan L. Ray, Tilmann Gneiting, y Nicholas G. Reich. 2021. «Evaluating epidemic forecasts in an interval format». PLoS Computational Biology 17 (2): e1008618. https://doi.org/10.1371/journal.pcbi.1008618.\n\n\nFunk, Sebastian, Anton Camacho, Adam J. Kucharski, Rachel Lowe, Rosalind M. Eggo, y W. John Edmunds. 2019. «Assessing the performance of real-time epidemic forecasts: A case study of Ebola in the Western Area region of Sierra Leone, 2014-15». PLoS Computational Biology 15 (2): e1006785. https://doi.org/10.1371/journal.pcbi.1006785.\n\n\nHussain-Alkhateeb, Laith, Axel Kroeger, Piero Olliaro, et al. 2018. «Early warning and response system (EWARS) for dengue outbreaks: recent advancements towards widespread applications in critical settings». PLoS ONE 13 (5): e0196811. https://doi.org/10.1371/journal.pone.0196811.\n\n\nHyndman, Rob J., y George Athanasopoulos. 2021. Forecasting: Principles and Practice. 3.ª ed. OTexts. https://otexts.com/fpp3/.\n\n\nShmueli, Galit. 2010. «To explain or to predict?» Statistical Science 25 (3): 289-310. https://doi.org/10.1214/10-STS330."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/index.html",
+    "href": "sesiones/s05-anticipacion/index.html",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
+    "section": "",
+    "text": "Distinguir asociación, predicción, pronóstico y escenario, y elegir qué necesita su decisor.\nConstruir un pronóstico a cuatro semanas con intervalos predictivos y compararlo con una referencia sencilla.\nEvaluar errores e intervalos en semanas que el modelo todavía no ha visto, respetando el orden temporal.\nIdentificar qué predictores estaban disponibles al emitir el pronóstico y evitar usar información del futuro.\nProponer una regla docente de preparación con acciones y responsables, explicando sus supuestos y límites."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/index.html#objetivos",
+    "href": "sesiones/s05-anticipacion/index.html#objetivos",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
+    "section": "",
+    "text": "Distinguir asociación, predicción, pronóstico y escenario, y elegir qué necesita su decisor.\nConstruir un pronóstico a cuatro semanas con intervalos predictivos y compararlo con una referencia sencilla.\nEvaluar errores e intervalos en semanas que el modelo todavía no ha visto, respetando el orden temporal.\nIdentificar qué predictores estaban disponibles al emitir el pronóstico y evitar usar información del futuro.\nProponer una regla docente de preparación con acciones y responsables, explicando sus supuestos y límites."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/index.html#pregunta-de-decisión",
+    "href": "sesiones/s05-anticipacion/index.html#pregunta-de-decisión",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
+    "section": "Pregunta de decisión",
+    "text": "Pregunta de decisión\nLa DIRESA Piura cuenta con un análisis de la señal y del retraso de notificación y una lista de diez distritos candidatos para la temporada 2024.\n\nAl terminar 2023, ¿qué carga de dengue podríamos anticipar para las próximas cuatro semanas en Piura, qué tan bien funciona ese pronóstico y qué preparación justificaría?\n\nEl caso es una reconstrucción retrospectiva con casos consolidados. El pronóstico es departamental y la asignación de brigadas requiere información distrital actualizada."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/index.html#contenidos",
+    "href": "sesiones/s05-anticipacion/index.html#contenidos",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
     "section": "Contenidos",
-    "text": "Contenidos\n\nEstructura de un informe para la autoridad: conclusión, evidencia, incertidumbre y recomendación.\nComunicación de la incertidumbre (Spiegelhalter et al. 2011; Bles et al. 2019; World Health Organization 2017).\nReportes parametrizados y tableros en Quarto.\nAutomatización e IA en el flujo analítico: usos y límites."
+    "text": "Contenidos\n\nAsociación, predicción, pronóstico y escenario (Shmueli 2010).\nHorizonte, fecha de emisión y diferencia entre detección, nowcasting y pronóstico.\nReferencia ingenua y modelo binomial negativo con estacionalidad y semana previa.\nSimulación de caminos futuros e intervalos predictivos, con sus fuentes de incertidumbre.\nValidación de origen móvil: error absoluto, cobertura, amplitud e interval score (Hyndman y Athanasopoulos 2021; Funk et al. 2019; Bracher et al. 2021).\nDisponibilidad de clima y rezagos; límites del agregado regional y de los indicadores de vacunación.\nEscenarios de carga, reglas de preparación y evaluación de alertas (Lowe et al. 2014; Hussain-Alkhateeb et al. 2018).\nAdaptación a los tres eventos y preparación del componente prospectivo para el producto final."
   },
   {
-    "objectID": "sesiones/s06-comunicacion/index.html#proyecto",
-    "href": "sesiones/s06-comunicacion/index.html#proyecto",
-    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "objectID": "sesiones/s05-anticipacion/index.html#materiales",
+    "href": "sesiones/s05-anticipacion/index.html#materiales",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
+    "section": "Materiales",
+    "text": "Materiales\n\n\n\nMaterial\nEnlace\n\n\n\n\nDiapositivas\nPredicción, escenarios y alerta temprana\n\n\nPráctica 5\n¿Cuándo debemos estar preparados para las próximas semanas?\n\n\nCódigo de apoyo\nFunciones de pronóstico y validación, incluidas en el repositorio\n\n\nDatos\ndengue_piura_semanal.csv y precipitacion_piura_semanal.csv, en datos/procesados/\n\n\nContinuidad con S4\nPriorización territorial y fichas de análisis espacial\n\n\n\nEl ejercicio usa los archivos locales del repositorio y los paquetes del curso. Para ejecutar el ejemplo de estadísticas zonales se requieren terra y sf."
+  },
+  {
+    "objectID": "sesiones/s05-anticipacion/index.html#proyecto",
+    "href": "sesiones/s05-anticipacion/index.html#proyecto",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
     "section": "Proyecto",
-    "text": "Proyecto\nPresentación final de los 5 equipos (12 min + 8 min de defensa)."
+    "text": "Proyecto\nAvance 2 (20 %). Actualicen el problema, la pregunta, las bases, los inconvenientes, la metodología y los roles. Presenten los resultados preliminares temporales y territoriales, cómo resolvieron los inconvenientes y el plan para el componente prospectivo. Avances · Rúbrica\nPara el componente prospectivo del producto final, justifiquen un umbral, un escenario u otro método adecuado al evento y a la frecuencia de casos."
   },
   {
-    "objectID": "sesiones/s06-comunicacion/index.html#lecturas",
-    "href": "sesiones/s06-comunicacion/index.html#lecturas",
-    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "objectID": "sesiones/s05-anticipacion/index.html#lecturas",
+    "href": "sesiones/s05-anticipacion/index.html#lecturas",
+    "title": "S5 · Predicción, escenarios y alerta temprana",
     "section": "Lecturas",
-    "text": "Lecturas\n\nSpiegelhalter, Pearson y Short (2011). Visualizing uncertainty about the future (Spiegelhalter et al. 2011)"
+    "text": "Lecturas\n\nShmueli (2010). To explain or to predict? (Shmueli 2010). Distinguir el propósito explicativo del predictivo.\nHyndman y Athanasopoulos (2021). Forecasting: Principles and Practice (Hyndman y Athanasopoulos 2021). Revisar referencia, intervalos y validación temporal en el capítulo 5.\nBracher et al. (2021). Evaluación de pronósticos con intervalos (Bracher et al. 2021).\nHussain-Alkhateeb et al. (2018). Cómo vincular indicadores de alarma con una respuesta y evaluar el sistema (Hussain-Alkhateeb et al. 2018)."
   },
   {
     "objectID": "sesiones/s05-anticipacion/practica.html",
     "href": "sesiones/s05-anticipacion/practica.html",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
     "section": "",
-    "text": "La DIRESA prepara la temporada 2024. En S4 discutimos qué diez distritos priorizar. Ahora el director pregunta si el equipo necesita estar preparado desde enero y qué información justificaría revisar ese plan.\n\nAl terminar 2023, ¿qué carga podríamos anticipar para las SE 1–4 de 2024 en Piura y qué preparación justificaría ese resultado?\n\nEl taller principal dura 40 minutos. Después se presentan los cinco equipos en el Avance 2. Los complementos quedan para revisión posterior."
+    "text": "La DIRESA Piura tiene diez distritos candidatos para la temporada 2024 y debe decidir qué preparación autorizar para enero.\n\nAl terminar 2023, ¿qué carga podríamos anticipar para las SE 1–4 de 2024 en Piura y qué preparación justificaría ese resultado?"
   },
   {
     "objectID": "sesiones/s05-anticipacion/practica.html#pregunta",
     "href": "sesiones/s05-anticipacion/practica.html#pregunta",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
     "section": "",
-    "text": "La DIRESA prepara la temporada 2024. En S4 discutimos qué diez distritos priorizar. Ahora el director pregunta si el equipo necesita estar preparado desde enero y qué información justificaría revisar ese plan.\n\nAl terminar 2023, ¿qué carga podríamos anticipar para las SE 1–4 de 2024 en Piura y qué preparación justificaría ese resultado?\n\nEl taller principal dura 40 minutos. Después se presentan los cinco equipos en el Avance 2. Los complementos quedan para revisión posterior."
+    "text": "La DIRESA Piura tiene diez distritos candidatos para la temporada 2024 y debe decidir qué preparación autorizar para enero.\n\nAl terminar 2023, ¿qué carga podríamos anticipar para las SE 1–4 de 2024 en Piura y qué preparación justificaría ese resultado?"
   },
   {
     "objectID": "sesiones/s05-anticipacion/practica.html#objetivos",
@@ -60,42 +459,42 @@
     "href": "sesiones/s05-anticipacion/practica.html#datos-y-límites-del-ejercicio",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
     "section": "Datos y límites del ejercicio",
-    "text": "Datos y límites del ejercicio\n\n\n\n\n\n\n\nArchivo\nUso\n\n\n\n\ndatos/procesados/dengue_piura_semanal.csv\nAgregado NotiSP por año, semana y distrito; sumamos para el departamento\n\n\nR/pronostico_piura.R\nFunciones abiertas de preparación, simulación y validación\n\n\ndatos/procesados/precipitacion_piura_semanal.csv\nComplemento: reanálisis histórico vía Open-Meteo, promedio de cuatro puntos\n\n\n\n\n\n\n\n\n\nAdvertenciaReconstrucción retrospectiva\n\n\n\nUsamos casos consolidados. El ejercicio respeta el orden temporal de los conteos, pero no reconstruye las versiones que estaban disponibles en cada emisión. Ignora el retraso de notificación que estudiamos en S3 y puede sobreestimar el desempeño en tiempo real. No es un pronóstico actual de diciembre de 2026 ni un sistema operativo validado.\nEl resultado es departamental. No reparte casos futuros entre los diez distritos de S4 ni estima hospitalizaciones o brigadas necesarias.\n\n\nDescarguen el repositorio actualizado y abran inteligencia-sanitaria.Rproj. Las funciones están incluidas; no necesitan descargar información durante el taller. MASS ya figura en el instalador del curso. Pueden leer el código de apoyo y abrirlo en RStudio para revisar la implementación."
+    "text": "Datos y límites del ejercicio\n\n\n\n\n\n\n\nArchivo\nUso\n\n\n\n\ndatos/procesados/dengue_piura_semanal.csv\nAgregado NotiSP por año, semana y distrito; sumamos para el departamento\n\n\nR/pronostico_piura.R\nFunciones abiertas de preparación, simulación y validación\n\n\ndatos/procesados/precipitacion_piura_semanal.csv\nComplemento: reanálisis histórico vía Open-Meteo, promedio de cuatro puntos\n\n\n\n\n\n\n\n\n\nAdvertenciaReconstrucción retrospectiva\n\n\n\nUsamos casos consolidados. La reconstrucción respeta el orden temporal de los conteos. Recuperar los datos disponibles en cada emisión exigiría las versiones históricas de la base. El retraso de notificación puede hacer que el desempeño en tiempo real sea menor que el estimado aquí.\nEl resultado es departamental. No reparte casos futuros entre los diez distritos de S4 ni estima hospitalizaciones o brigadas necesarias.\n\n\nEl ejercicio usa los archivos locales del repositorio y MASS, disponible en el instalador del curso. El código de apoyo contiene la implementación."
   },
   {
-    "objectID": "sesiones/s05-anticipacion/practica.html#preparar-la-historia-y-fijar-la-emisión-5-minutos",
-    "href": "sesiones/s05-anticipacion/practica.html#preparar-la-historia-y-fijar-la-emisión-5-minutos",
+    "objectID": "sesiones/s05-anticipacion/practica.html#preparar-la-historia-y-fijar-la-emisión",
+    "href": "sesiones/s05-anticipacion/practica.html#preparar-la-historia-y-fijar-la-emisión",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
-    "section": "1. Preparar la historia y fijar la emisión (5 minutos)",
-    "text": "1. Preparar la historia y fijar la emisión (5 minutos)\n\nif (.Platform$OS.type == \"windows\") invisible(Sys.setlocale(\"LC_CTYPE\", \".UTF-8\"))\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(lubridate)\n\nraiz &lt;- if (dir.exists(\"datos\")) \".\" else file.path(\"..\", \"..\")\nsource(file.path(raiz, \"R\", \"pronostico_piura.R\"), encoding = \"UTF-8\")\n\ndengue &lt;- read_csv(\n  file.path(raiz, \"datos\", \"procesados\", \"dengue_piura_semanal.csv\"),\n  col_types = cols(ubigeo = col_character()), show_col_types = FALSE\n)\nserie &lt;- preparar_serie_s5(dengue, inicio = 2014, fin = 2024)\nhistoria &lt;- serie |&gt; filter(ano &lt;= 2023)\n\ntail(historia, 4)\n\n\n  \n\n\n\nLa función construye el calendario epidemiológico con semanas que comienzan el domingo, conserva las SE 53 donde corresponden y suma los casos por año y semana. Bajo el supuesto docente de una extracción histórica completa de notificaciones, representa con cero las semanas sin filas. No prolonga la parte observada de 2026 ni usa ese año para el ejercicio.\nLa última semana de la historia es la SE 52 de 2023, con 163 casos. Las semanas de 2024 quedan separadas para comprobar después el pronóstico final.\nPregunta 1. ¿Qué diferencia hay entre seleccionar las semanas anteriores a la emisión y recuperar la base que realmente estaba disponible entonces?\n\nRespuesta:"
+    "section": "1. Preparar la historia y fijar la emisión",
+    "text": "1. Preparar la historia y fijar la emisión\n\nif (.Platform$OS.type == \"windows\") invisible(Sys.setlocale(\"LC_CTYPE\", \".UTF-8\"))\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(lubridate)\n\nraiz &lt;- if (dir.exists(\"datos\")) \".\" else file.path(\"..\", \"..\")\nsource(file.path(raiz, \"R\", \"pronostico_piura.R\"), encoding = \"UTF-8\")\n\ndengue &lt;- read_csv(\n  file.path(raiz, \"datos\", \"procesados\", \"dengue_piura_semanal.csv\"),\n  col_types = cols(ubigeo = col_character()), show_col_types = FALSE\n)\nserie &lt;- preparar_serie_s5(dengue, inicio = 2014, fin = 2024)\nhistoria &lt;- serie |&gt; filter(ano &lt;= 2023)\n\ntail(historia, 4)\n\n\n  \n\n\n\nLa función construye el calendario epidemiológico con semanas que comienzan el domingo, conserva las SE 53 donde corresponden y suma los casos por año y semana. Bajo el supuesto de una extracción histórica completa de notificaciones, representa con cero las semanas sin filas.\nLa última semana de la historia es la SE 52 de 2023, con 163 casos. Las semanas de 2024 quedan separadas para comprobar después el pronóstico final.\nPregunta 1. ¿Qué diferencia hay entre seleccionar las semanas anteriores a la emisión y recuperar la base que realmente estaba disponible entonces?\n\nRespuesta:"
   },
   {
-    "objectID": "sesiones/s05-anticipacion/practica.html#emitir-cuatro-semanas-y-leer-los-intervalos-10-minutos",
-    "href": "sesiones/s05-anticipacion/practica.html#emitir-cuatro-semanas-y-leer-los-intervalos-10-minutos",
+    "objectID": "sesiones/s05-anticipacion/practica.html#emitir-cuatro-semanas-y-leer-los-intervalos",
+    "href": "sesiones/s05-anticipacion/practica.html#emitir-cuatro-semanas-y-leer-los-intervalos",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
-    "section": "2. Emitir cuatro semanas y leer los intervalos (10 minutos)",
-    "text": "2. Emitir cuatro semanas y leer los intervalos (10 minutos)\nLa función ajusta este modelo a la historia disponible, usando MASS::glm.nb():\ncasos ~ log1p(previo) + seno + coseno\nprevio es el conteo de la semana anterior. Los armónicos representan un ciclo anual sencillo. La binomial negativa admite sobredispersión. Esta especificación docente permanece fija al evaluar distintos orígenes; no se presenta como un modelo suficiente para todos los eventos.\n\npronostico &lt;- pronosticar_s5(historia, h = 4, S = 4000,\n                            umbral = 250, semilla = 20261207)\ntabla &lt;- pronostico$resumen\ntabla |&gt;\n  select(ano, semana, naive, mediana, inferior80, superior80,\n         inferior95, superior95)\n\n\n  \n\n\n\nLa referencia ingenua repite el último conteo en cada semana. El modelo genera 4000 caminos futuros: después de la primera semana, cada camino usa su propio conteo simulado para predecir la siguiente. El modelo no recibe los casos reales de enero.\n\nggplot(tabla, aes(semana)) +\n  geom_ribbon(aes(ymin = inferior95, ymax = superior95), fill = \"#dbe9f6\") +\n  geom_ribbon(aes(ymin = inferior80, ymax = superior80), fill = \"#94bce0\") +\n  geom_line(aes(y = mediana, colour = \"Modelo\"), linewidth = 1) +\n  geom_point(aes(y = mediana, colour = \"Modelo\")) +\n  geom_line(aes(y = naive, colour = \"Ingenuo\"), linetype = 2) +\n  scale_colour_manual(values = c(\"Modelo\" = \"#2166ac\", \"Ingenuo\" = \"#b2182b\")) +\n  scale_x_continuous(breaks = 1:4) +\n  labs(x = \"Semana epidemiológica de 2024\", y = \"Casos\", colour = NULL,\n       title = \"Cuatro semanas emitidas al terminar 2023\",\n       subtitle = \"Bandas predictivas nominales de 80 % y 95 %\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNotaQué representa la banda\n\n\n\nSimulamos variación de conteos y la propagamos entre semanas. Mantenemos fijos los coeficientes y la dispersión estimados. No incluimos incertidumbre de parámetros, retraso de notificación, cambios de vigilancia o factores que el modelo omite.\nPor eso llamamos 80 % y 95 % a niveles nominales: la cobertura observada debe comprobarse. Las bandas describen conteos futuros, no solo incertidumbre sobre la media.\n\n\nPregunta 2. Un compañero propone usar los casos observados de las SE 1–3 de 2024 para completar los rezagos del pronóstico emitido en diciembre. ¿Qué ventaja indebida introduciría? ¿Cómo la evita la simulación?\n\nRespuesta:"
+    "section": "2. Emitir cuatro semanas y leer los intervalos",
+    "text": "2. Emitir cuatro semanas y leer los intervalos\nLa función ajusta este modelo a la historia disponible, usando MASS::glm.nb():\ncasos ~ log1p(previo) + seno + coseno\nprevio es el conteo de la semana anterior. Los armónicos representan un ciclo anual sencillo. La binomial negativa admite sobredispersión. Esta especificación docente permanece fija al evaluar distintos orígenes; no se presenta como un modelo suficiente para todos los eventos.\n\npronostico &lt;- pronosticar_s5(historia, h = 4, S = 4000,\n                            umbral = 250, semilla = 20261207)\ntabla &lt;- pronostico$resumen\ntabla |&gt;\n  select(ano, semana, naive, mediana, inferior80, superior80,\n         inferior95, superior95)\n\n\n  \n\n\n\nLa referencia ingenua repite el último conteo en cada semana. El modelo genera 4000 caminos futuros: después de la primera semana, cada camino usa su propio conteo simulado para predecir la siguiente. El modelo no recibe los casos reales de enero.\n\nggplot(tabla, aes(semana)) +\n  geom_ribbon(aes(ymin = inferior95, ymax = superior95), fill = \"#dbe9f6\") +\n  geom_ribbon(aes(ymin = inferior80, ymax = superior80), fill = \"#94bce0\") +\n  geom_line(aes(y = mediana, colour = \"Modelo\"), linewidth = 1) +\n  geom_point(aes(y = mediana, colour = \"Modelo\")) +\n  geom_line(aes(y = naive, colour = \"Ingenuo\"), linetype = 2) +\n  scale_colour_manual(values = c(\"Modelo\" = \"#2166ac\", \"Ingenuo\" = \"#b2182b\")) +\n  scale_x_continuous(breaks = 1:4) +\n  labs(x = \"Semana epidemiológica de 2024\", y = \"Casos\", colour = NULL,\n       title = \"Cuatro semanas emitidas al terminar 2023\",\n       subtitle = \"Bandas predictivas nominales de 80 % y 95 %\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNotaQué representa la banda\n\n\n\nSimulamos variación de conteos y la propagamos entre semanas. Mantenemos fijos los coeficientes y la dispersión estimados. No incluimos incertidumbre de parámetros, retraso de notificación, cambios de vigilancia o factores que el modelo omite.\nPor eso llamamos 80 % y 95 % a niveles nominales: la cobertura observada debe comprobarse. Las bandas describen conteos futuros, no solo incertidumbre sobre la media.\n\n\nPregunta 2. Un compañero propone usar los casos observados de las SE 1–3 de 2024 para completar los rezagos del pronóstico emitido en diciembre. ¿Qué ventaja indebida introduciría? ¿Cómo la evita la simulación?\n\nRespuesta:"
   },
   {
-    "objectID": "sesiones/s05-anticipacion/practica.html#evaluar-antes-de-confiar-10-minutos",
-    "href": "sesiones/s05-anticipacion/practica.html#evaluar-antes-de-confiar-10-minutos",
+    "objectID": "sesiones/s05-anticipacion/practica.html#evaluar-antes-de-confiar",
+    "href": "sesiones/s05-anticipacion/practica.html#evaluar-antes-de-confiar",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
-    "section": "3. Evaluar antes de confiar (10 minutos)",
-    "text": "3. Evaluar antes de confiar (10 minutos)\nRetrocedemos a 2023 y repetimos el procedimiento en 13 orígenes, justo antes de las SE 1, 5, 9, …, 49. En cada origen ajustamos con la historia anterior y emitimos las siguientes cuatro semanas juntas. Después comparamos con los casos observados de esas semanas.\n\nevaluacion &lt;- evaluar_s5(serie, ano_evaluacion = 2023, S = 2000)\nresumen &lt;- resumir_evaluacion_s5(evaluacion)\nresumen |&gt;\n  mutate(across(c(MAE_naive, MAE_nb, ancho80, IS80), ~ round(.x, 1)),\n         cobertura80 = round(100 * cobertura80, 1))\n\n\n  \n\n\n\n\n\n\n\n\n\n\nColumna\nCómo leerla\n\n\n\n\nn\nPredicciones por horizonte, 13 en este diseño\n\n\nMAE_naive, MAE_nb\nPromedio de errores absolutos del valor puntual, en casos; menor es mejor\n\n\ncobertura80\nPorcentaje de observaciones dentro del intervalo nominal de 80 %\n\n\nancho80\nAmplitud media del intervalo, en casos\n\n\nIS80\nAmplitud más penalizaciones si el dato cae fuera; menor es mejor\n\n\n\nEl interval score para 80 % suma el ancho y diez veces la distancia al extremo más cercano cuando el dato queda fuera. No calculamos intervalos para la referencia ingenua; la comparación entre métodos es de MAE. No corresponde afirmar que el modelo supera a la referencia en interval score.\nAquí MAE evalúa la mediana predictiva. Con errores absolutos, esa es una elección coherente del valor central. No usamos MAPE porque las semanas con cero hacen problemática la división por el observado.\nConsolidar datos no elimina la necesidad de separar entrenamiento y evaluación. Si prueban variantes y eligen la mejor con 2023, necesitarán otro periodo que no hayan usado para esa elección. Tampoco deben separar semanas aleatoriamente: eso permitiría aprender de observaciones posteriores a la emisión.\nPregunta 3. ¿El modelo mejora la referencia en todos los horizontes? ¿Qué muestran la cobertura y la amplitud? Con trece predicciones por horizonte, ¿qué evidencia adicional pedirían antes de usarlo cada semana?\n\nRespuesta:"
+    "section": "3. Evaluar antes de confiar",
+    "text": "3. Evaluar antes de confiar\nLa validación de 2023 usa 13 orígenes, justo antes de las SE 1, 5, 9, …, 49. En cada origen se ajusta el modelo con la historia disponible, se pronostican las cuatro semanas siguientes y se comparan con sus observaciones.\n\nevaluacion &lt;- evaluar_s5(serie, ano_evaluacion = 2023, S = 2000)\nresumen &lt;- resumir_evaluacion_s5(evaluacion)\nresumen |&gt;\n  mutate(across(c(MAE_naive, MAE_nb, ancho80, IS80), ~ round(.x, 1)),\n         cobertura80 = round(100 * cobertura80, 1))\n\n\n  \n\n\n\n\n\n\n\n\n\n\nColumna\nCómo leerla\n\n\n\n\nn\nPredicciones por horizonte, 13 en este diseño\n\n\nMAE_naive, MAE_nb\nPromedio de errores absolutos del valor puntual, en casos; menor es mejor\n\n\ncobertura80\nPorcentaje de observaciones dentro del intervalo nominal de 80 %\n\n\nancho80\nAmplitud media del intervalo, en casos\n\n\nIS80\nAmplitud más penalizaciones si el dato cae fuera; menor es mejor\n\n\n\nEl interval score para 80 % suma el ancho y diez veces la distancia al extremo más cercano cuando el dato queda fuera. No calculamos intervalos para la referencia ingenua; la comparación entre métodos es de MAE. No corresponde afirmar que el modelo supera a la referencia en interval score.\nAquí MAE evalúa la mediana predictiva. Con errores absolutos, esa es una elección coherente del valor central. No usamos MAPE porque las semanas con cero hacen problemática la división por el observado.\nConsolidar datos no elimina la necesidad de separar entrenamiento y evaluación. Si prueban variantes y eligen la mejor con 2023, necesitarán otro periodo que no hayan usado para esa elección. Tampoco deben separar semanas aleatoriamente: eso permitiría aprender de observaciones posteriores a la emisión.\nPregunta 3. ¿El modelo mejora la referencia en todos los horizontes? ¿Qué muestran la cobertura y la amplitud? Con trece predicciones por horizonte, ¿qué evidencia adicional pedirían antes de usarlo cada semana?\n\nRespuesta:"
   },
   {
-    "objectID": "sesiones/s05-anticipacion/practica.html#vincular-un-evento-con-una-preparación-10-minutos",
-    "href": "sesiones/s05-anticipacion/practica.html#vincular-un-evento-con-una-preparación-10-minutos",
+    "objectID": "sesiones/s05-anticipacion/practica.html#vincular-un-evento-con-una-preparación",
+    "href": "sesiones/s05-anticipacion/practica.html#vincular-un-evento-con-una-preparación",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
-    "section": "4. Vincular un evento con una preparación (10 minutos)",
-    "text": "4. Vincular un evento con una preparación (10 minutos)\nPara el ejercicio, el equipo propone revisar el plan si hay suficiente posibilidad de que alguna de las próximas cuatro semanas supere 250 casos regionales. El umbral se fija como hipótesis docente; no es un umbral oficial, una capacidad hospitalaria medida ni un número de brigadas.\n\nsupera &lt;- apply(pronostico$caminos &gt; pronostico$umbral, 1, any)\np_evento &lt;- mean(supera)\n\npreparacion &lt;- case_when(\n  p_evento &lt; 0.30 ~ \"Seguimiento semanal y revisión de datos nuevos\",\n  p_evento &lt; 0.60 ~ \"Confirmar disponibilidad de equipos y logística\",\n  TRUE ~ \"Coordinar con DIRESA una revisión del plan y de la situación distrital\"\n)\ntibble(umbral_docente = pronostico$umbral,\n       probabilidad_condicional = p_evento,\n       preparacion_propuesta = preparacion)\n\n\n  \n\n\n\nLa probabilidad es la proporción de caminos completos con al menos una superación. Las probabilidades de cada semana no se suman: un mismo camino puede superar el umbral varias veces.\n\ntibble(limite_para_coordinar = c(0.50, 0.60, 0.80)) |&gt;\n  mutate(coordinar_revision = p_evento &gt;= limite_para_coordinar)\n\n\n  \n\n\n\nLos límites de 30 % y 60 % son propuestas para discutir, no cortes optimizados ni validados. Antes de una aplicación real habría que acordar acciones y responsables con el decisor, evaluar falsas alarmas y omisiones y comprobar la calibración del evento pronosticado. Una señal observada o una respuesta exigida por el protocolo del evento no se suspende porque el modelo dé probabilidad baja.\nPregunta 4. Elijan un límite para coordinar la revisión del plan y justifíquenlo según el costo de prepararse innecesariamente o de llegar tarde. ¿Quién revisaría el resultado y qué información distrital pediría? ¿Podrían asignar automáticamente las diez brigadas con este pronóstico departamental?\n\nRespuesta:\n\n\nComprobar las semanas reservadas\nSolo ahora mostramos las primeras cuatro semanas de 2024. No se usaron para ajustar el pronóstico final ni para redefinir la fórmula.\n\ntabla |&gt;\n  left_join(serie |&gt; select(fecha, observado = casos),\n            by = \"fecha\", relationship = \"many-to-one\") |&gt;\n  select(ano, semana, naive, mediana, inferior80, superior80, observado)\n\n\n  \n\n\n\nCuatro observaciones no bastan para declarar que el modelo está calibrado. Si revisan el método después de conocerlas, documenten el cambio y reserven otras semanas para comprobarlo."
+    "section": "4. Vincular un evento con una preparación",
+    "text": "4. Vincular un evento con una preparación\nPara el ejercicio, el equipo propone revisar el plan si hay suficiente posibilidad de que alguna de las próximas cuatro semanas supere 250 casos regionales. El umbral se fija como hipótesis docente; no es un umbral oficial, una capacidad hospitalaria medida ni un número de brigadas.\n\nsupera &lt;- apply(pronostico$caminos &gt; pronostico$umbral, 1, any)\np_evento &lt;- mean(supera)\n\npreparacion &lt;- case_when(\n  p_evento &lt; 0.30 ~ \"Seguimiento semanal y revisión de datos nuevos\",\n  p_evento &lt; 0.60 ~ \"Confirmar disponibilidad de equipos y logística\",\n  TRUE ~ \"Coordinar con DIRESA una revisión del plan y de la situación distrital\"\n)\ntibble(umbral_docente = pronostico$umbral,\n       probabilidad_condicional = p_evento,\n       preparacion_propuesta = preparacion)\n\n\n  \n\n\n\nLa probabilidad es la proporción de caminos completos con al menos una superación. Las probabilidades de cada semana no se suman: un mismo camino puede superar el umbral varias veces.\n\ntibble(limite_para_coordinar = c(0.50, 0.60, 0.80)) |&gt;\n  mutate(coordinar_revision = p_evento &gt;= limite_para_coordinar)\n\n\n  \n\n\n\nLos límites de 30 % y 60 % son propuestas para discutir, no cortes optimizados ni validados. Antes de una aplicación real habría que acordar acciones y responsables con el decisor, evaluar falsas alarmas y omisiones y comprobar la calibración del evento pronosticado. Una señal observada o una respuesta exigida por el protocolo del evento no se suspende porque el modelo dé probabilidad baja.\nPregunta 4. Elijan un límite para coordinar la revisión del plan y justifíquenlo según el costo de prepararse innecesariamente o de llegar tarde. ¿Quién revisaría el resultado y qué información distrital pediría? ¿Podrían asignar automáticamente las diez brigadas con este pronóstico departamental?\n\nRespuesta:\n\n\nComprobar las semanas reservadas\nLas primeras cuatro semanas de 2024 se reservaron para contrastar el pronóstico final y quedaron fuera del ajuste y de la elección de la fórmula.\n\ntabla |&gt;\n  left_join(serie |&gt; select(fecha, observado = casos),\n            by = \"fecha\", relationship = \"many-to-one\") |&gt;\n  select(ano, semana, naive, mediana, inferior80, superior80, observado)\n\n\n  \n\n\n\nCuatro observaciones no bastan para declarar que el modelo está calibrado. Si revisan el método después de conocerlas, documenten el cambio y reserven otras semanas para comprobarlo."
   },
   {
-    "objectID": "sesiones/s05-anticipacion/practica.html#llevarlo-al-proyecto-5-minutos",
-    "href": "sesiones/s05-anticipacion/practica.html#llevarlo-al-proyecto-5-minutos",
+    "objectID": "sesiones/s05-anticipacion/practica.html#componente-prospectivo-del-proyecto",
+    "href": "sesiones/s05-anticipacion/practica.html#componente-prospectivo-del-proyecto",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
-    "section": "5. Llevarlo al proyecto (5 minutos)",
-    "text": "5. Llevarlo al proyecto (5 minutos)\nEscriban una ficha breve; pueden completarla después de la clase para preparar el producto final:\n\n\n\nComponente\nAcuerdo del equipo\n\n\n\n\nDecisor y decisión que necesita anticipación\n\n\n\nResultado que anticiparemos, territorio y horizonte\n\n\n\nDatos disponibles al emitir y limitaciones de notificación\n\n\n\nReferencia, umbral o escenario que podemos justificar\n\n\n\nCómo lo comprobaremos sin usar información futura\n\n\n\nQué preparación cambiaría, responsable y fecha de revisión\n\n\n\n\nPara dengue, revisen si el clima y sus rezagos aportan mejora fuera de muestra. Para tos ferina, valoren conteos bajos, grupo de edad y escala temporal. Para sarampión, formulen escenarios y condiciones de respuesta coherentes con vigilancia, dosis y cohortes; no trasladen automáticamente el modelo regional de dengue ni calculen susceptibles como 100 menos cobertura.\nEl Avance 2 mantiene sus requisitos: resultados preliminares temporales y territoriales, inconvenientes resueltos y el plan del componente prospectivo. La práctica no agrega una entrega calificada ni exige terminar un modelo nuevo antes de presentar hoy.\n\nComprobación de cierre, sin nota\nEn un minuto, expliquen por qué usar casos futuros como rezagos invalida un pronóstico emitido antes, qué diferencia hay entre nivel nominal y cobertura observada y qué dato podría cambiar la preparación del equipo."
+    "section": "5. Componente prospectivo del proyecto",
+    "text": "5. Componente prospectivo del proyecto\nCompleten una ficha del componente prospectivo.\n\n\n\nComponente\nAcuerdo del equipo\n\n\n\n\nDecisor y decisión que necesita anticipación\n\n\n\nResultado que anticiparemos, territorio y horizonte\n\n\n\nDatos disponibles al emitir y limitaciones de notificación\n\n\n\nReferencia, umbral o escenario que podemos justificar\n\n\n\nCómo lo comprobaremos sin usar información futura\n\n\n\nQué preparación cambiaría, responsable y fecha de revisión\n\n\n\n\nPara dengue, revisen si el clima y sus rezagos aportan mejora fuera de muestra. Para tos ferina, valoren conteos bajos, grupo de edad y escala temporal. Para sarampión, formulen escenarios y condiciones de respuesta coherentes con vigilancia, dosis y cohortes; no trasladen automáticamente el modelo regional de dengue ni calculen susceptibles como 100 menos cobertura.\nEl Avance 2 incluye los resultados preliminares temporales y territoriales, la resolución de los inconvenientes y el plan del componente prospectivo.\n\nInterpretación del resultado\nExpliquen qué información puede entrar como rezago, qué diferencia hay entre nivel nominal y cobertura observada y qué dato podría cambiar la preparación del equipo."
   },
   {
     "objectID": "sesiones/s05-anticipacion/practica.html#complemento-1-escenarios-de-carga",
@@ -116,7 +515,112 @@
     "href": "sesiones/s05-anticipacion/practica.html#complemento-3-estadísticas-zonales-de-s4-con-un-ráster-simulado",
     "title": "Práctica 5: ¿cuándo debemos estar preparados para las próximas semanas?",
     "section": "Complemento 3: estadísticas zonales de S4, con un ráster simulado",
-    "text": "Complemento 3: estadísticas zonales de S4, con un ráster simulado\nLa serie de cuatro puntos no permite calcular una exposición distinta por distrito. Para practicar el procedimiento presentado en S4, este ejemplo crea un ráster simulado en milímetros de lluvia semanal y lo resume por los polígonos existentes. No genera una fuente ambiental real y no se usa para ajustar el pronóstico.\nEl bloque no se ejecuta al renderizar. Para probarlo después del taller se requieren los paquetes terra y sf.\n\nlibrary(terra)\nlibrary(sf)\npiura &lt;- st_read(file.path(raiz, \"datos\", \"referencia\", \"distritos_piura.gpkg\"),\n                 quiet = TRUE) |&gt;\n  st_transform(32717) # UTM 17 S, metros\npoligonos &lt;- terra::vect(piura)\nlluvia_simulada &lt;- terra::rast(terra::ext(poligonos), resolution = 10000,\n                              crs = terra::crs(poligonos))\nset.seed(20261207)\nterra::values(lluvia_simulada) &lt;- runif(terra::ncell(lluvia_simulada), 0, 100)\nnames(lluvia_simulada) &lt;- \"precip_mm_simulada\"\npromedio &lt;- terra::extract(lluvia_simulada, poligonos, fun = mean,\n                           na.rm = TRUE, exact = TRUE)\nstopifnot(all(promedio$ID == seq_len(nrow(piura))))\nresultado_zonal &lt;- bind_cols(st_drop_geometry(piura),\n                             promedio |&gt; select(-ID))\nhead(resultado_zonal)\n\nPara usar un ráster observado, verifiquen producto y modelo meteorológico, fechas, unidades, resolución, datos ausentes y cobertura. El promedio pondera el área cubierta por celdas dentro del polígono; no equivale a exposición ponderada por población ni representa diferencias entre sus habitantes."
+    "text": "Complemento 3: estadísticas zonales de S4, con un ráster simulado\nEl promedio de cuatro puntos describe la precipitación regional. Las estadísticas zonales requieren una superficie de lluvia y los polígonos distritales. El ejemplo calcula promedios sobre un ráster simulado en milímetros de lluvia semanal.\nPara calcular los promedios, ejecuten el bloque con terra y sf instalados.\n\nlibrary(terra)\nlibrary(sf)\npiura &lt;- st_read(file.path(raiz, \"datos\", \"referencia\", \"distritos_piura.gpkg\"),\n                 quiet = TRUE) |&gt;\n  st_transform(32717) # UTM 17 S, metros\npoligonos &lt;- terra::vect(piura)\nlluvia_simulada &lt;- terra::rast(terra::ext(poligonos), resolution = 10000,\n                              crs = terra::crs(poligonos))\nset.seed(20261207)\nterra::values(lluvia_simulada) &lt;- runif(terra::ncell(lluvia_simulada), 0, 100)\nnames(lluvia_simulada) &lt;- \"precip_mm_simulada\"\npromedio &lt;- terra::extract(lluvia_simulada, poligonos, fun = mean,\n                           na.rm = TRUE, exact = TRUE)\nstopifnot(all(promedio$ID == seq_len(nrow(piura))))\nresultado_zonal &lt;- bind_cols(st_drop_geometry(piura),\n                             promedio |&gt; select(-ID))\nhead(resultado_zonal)\n\nPara usar un ráster observado, verifiquen producto y modelo meteorológico, fechas, unidades, resolución, datos ausentes y cobertura. El promedio pondera el área cubierta por celdas dentro del polígono; no equivale a exposición ponderada por población ni representa diferencias entre sus habitantes."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html",
+    "href": "sesiones/s06-comunicacion/index.html",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "",
+    "text": "Elegir un informe, un tablero o una herramienta de priorización según la decisión y su audiencia.\nTraducir la evidencia temporal, territorial y prospectiva en una recomendación con responsable y condición de revisión.\nComunicar qué se observó, qué se estimó y qué incertidumbre podría cambiar la decisión.\nRedactar y revisar prompts de IA con insumos autorizados y criterios de comprobación explícitos.\nReproducir un informe parametrizado en Quarto y defender las decisiones analíticas del producto final."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#objetivos",
+    "href": "sesiones/s06-comunicacion/index.html#objetivos",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "",
+    "text": "Elegir un informe, un tablero o una herramienta de priorización según la decisión y su audiencia.\nTraducir la evidencia temporal, territorial y prospectiva en una recomendación con responsable y condición de revisión.\nComunicar qué se observó, qué se estimó y qué incertidumbre podría cambiar la decisión.\nRedactar y revisar prompts de IA con insumos autorizados y criterios de comprobación explícitos.\nReproducir un informe parametrizado en Quarto y defender las decisiones analíticas del producto final."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#pregunta-de-decisión",
+    "href": "sesiones/s06-comunicacion/index.html#pregunta-de-decisión",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "Pregunta de decisión",
+    "text": "Pregunta de decisión\n\n¿Qué le recomendaríamos a la dirección de la DIRESA Piura para preparar su respuesta al dengue, con qué evidencia y qué hallazgo nos haría revisar el plan?\n\nLa reconstrucción para la temporada 2024 reúne la señal temporal y el retraso de notificación, la priorización de distritos y el pronóstico regional a cuatro semanas. Cada análisis sustenta una parte distinta de la decisión."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#contenidos",
+    "href": "sesiones/s06-comunicacion/index.html#contenidos",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "Contenidos",
+    "text": "Contenidos\n\nEstructura del producto para comunicar a la autoridad la recomendación, la evidencia, la incertidumbre y la condición de revisión.\nComunicación de riesgo e incertidumbre según la audiencia (Spiegelhalter et al. 2011; Bles et al. 2019; World Health Organization 2017).\nReportes parametrizados y diseño de tableros en Quarto.\nFundamentos de IA, diseño de prompts para análisis y comunicación, y verificación de los resultados.\nAutomatización, revisión humana y declaración del uso de IA.\nProducto final y defensa de las decisiones analíticas."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#materiales",
+    "href": "sesiones/s06-comunicacion/index.html#materiales",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "Materiales",
+    "text": "Materiales\n\n\n\nMaterial\nEnlace\n\n\n\n\nDiapositivas\nProductos de inteligencia sanitaria y comunicación\n\n\nPráctica 6\n¿Qué decisión puede tomar la DIRESA con esta evidencia?\n\n\nEjemplo reproducible\nInforme parametrizado de dengue en Piura"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#producto-final",
+    "href": "sesiones/s06-comunicacion/index.html#producto-final",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "Producto final",
+    "text": "Producto final\nCada equipo presenta y defiende un informe, tablero o herramienta de priorización. La primera página o pantalla debe identificar al decisor, la pregunta y la recomendación. El producto sustenta la decisión con análisis temporal, territorial y prospectivo, explica sus incertidumbres e incluye código reproducible y bitácora. Cualquier integrante debe poder justificar las decisiones del equipo. Encargo · Rúbrica"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/index.html#lecturas",
+    "href": "sesiones/s06-comunicacion/index.html#lecturas",
+    "title": "S6 · Productos de inteligencia sanitaria y comunicación",
+    "section": "Lecturas",
+    "text": "Lecturas\n\n\nRepresentación visual de la incertidumbre sobre resultados futuros.\n\n\nComunicación de la incertidumbre de una cifra y de la evidencia que la sustenta.\n\n\nComunicación de riesgo con las poblaciones afectadas y transparencia sobre la incertidumbre.\n\nDefinición de un sistema de IA de la OCDE.\nParámetros en Quarto y diseño de tableros en Quarto."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html",
+    "href": "sesiones/s06-comunicacion/practica.html",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "",
+    "text": "La DIRESA Piura dispone de hasta diez brigadas de control vectorial para la temporada 2024. Su dirección debe decidir si reúne a Epidemiología, Operaciones y las redes para revisar la preparación. La distribución exige además verificar la situación de cada distrito."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#la-decisión",
+    "href": "sesiones/s06-comunicacion/practica.html#la-decisión",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "",
+    "text": "La DIRESA Piura dispone de hasta diez brigadas de control vectorial para la temporada 2024. Su dirección debe decidir si reúne a Epidemiología, Operaciones y las redes para revisar la preparación. La distribución exige además verificar la situación de cada distrito."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#examinar-la-evidencia",
+    "href": "sesiones/s06-comunicacion/practica.html#examinar-la-evidencia",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Examinar la evidencia",
+    "text": "Examinar la evidencia\n\n\n\nInsumo\nHallazgo\nAlcance\n\n\n\n\nVigilancia temporal\nEl retraso puede producir una caída aparente en las semanas más recientes de los cortes históricos de 2023\nPara interpretar un corte operativo se necesita revisar su completitud\n\n\nPriorización territorial\nSe seleccionan diez distritos candidatos con criterios explícitos\nLa selección es sensible a los pesos e incluye un indicador simulado de vulnerabilidad\n\n\nPronóstico regional\nAl cierre de 2023, 71,1 % de los caminos simulados superó 250 casos regionales en al menos una de las SE 1–4 de 2024\nReconstrucción con casos consolidados y regla hipotética\n\n\n\nIdentifiquen qué insumo responde si conviene revisar el plan, cuál indica dónde pedir verificación y cuál obliga a interpretar con cuidado un descenso reciente. Indiquen qué evidencia falta para pasar de la revisión del plan a la asignación de las brigadas."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#escribir-para-la-autoridad-y-para-la-población",
+    "href": "sesiones/s06-comunicacion/practica.html#escribir-para-la-autoridad-y-para-la-población",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Escribir para la autoridad y para la población",
+    "text": "Escribir para la autoridad y para la población\nLa dirección regional recibe esta afirmación y les pide que la corrijan con evidencia.\n\n«El modelo confirma un brote. Habrá 315 casos y debemos enviar las diez brigadas a los distritos con más casos».\n\nEn un párrafo, indiquen la acción que recomiendan, quién la asumiría, qué resultado la sustenta y qué dato haría cambiar la decisión. Expresen la probabilidad en lenguaje llano, indicando el evento, el territorio y el periodo. Usen el informe de Piura para comprobar las cifras.\nElaboren una versión pública con lo que se sabe, la incertidumbre relevante para las personas y un canal de consulta acordado por la autoridad. ¿Qué afirmación distrital requeriría datos adicionales?\n\n\n\n\n\n\nNotaInterpretación del ejemplo\n\n\n\n\n\nLos 315 casos representan la mediana para la SE 4 de 2024, con un intervalo nominal del 80 % de 141 a 664 casos. El resultado regional respalda revisar la preparación en el escenario del ejercicio. Los datos distritales actualizados y la disponibilidad operativa permiten decidir el destino de las brigadas.\n\n«Recomendamos que la DIRESA revise con Epidemiología y las redes su preparación regional. Bajo el modelo, alrededor de 7 de cada 10 simulaciones superaron 250 casos en alguna de las SE 1–4 de 2024. Esta estimación retrospectiva usa datos consolidados. Revisen el plan con el siguiente corte verificado y comprueben la situación y la capacidad de cada red antes de distribuir las brigadas»."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#reproducir-y-auditar-un-informe-parametrizado",
+    "href": "sesiones/s06-comunicacion/practica.html#reproducir-y-auditar-un-informe-parametrizado",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Reproducir y auditar un informe parametrizado",
+    "text": "Reproducir y auditar un informe parametrizado\nDesde la raíz del repositorio, generen una versión por corte con los paquetes del curso instalados. semana_corte admite las SE 49–52 de 2023. El informe calcula la preparación propuesta con la regla hipotética de S5.\nquarto render sesiones/s06-comunicacion/informe-piura.qmd -P semana_corte:52 --output-dir .local-s6-se52\nquarto render sesiones/s06-comunicacion/informe-piura.qmd -P semana_corte:51 --output-dir .local-s6-se51\nEn cada directorio de salida, abran sesiones/s06-comunicacion/informe-piura.html. Comparen el último conteo observado, las semanas objetivo, la probabilidad y la preparación propuesta. Al cambiar el corte, ¿cómo comprueban que el modelo usa solo observaciones hasta la semana indicada? ¿Qué se necesitaría para reproducir la disponibilidad real de los datos en aquel corte?\nPrueben un corte fuera del rango admitido con otro directorio de salida y comprueben el error. Anoten en la bitácora el corte, la versión de los datos y el cambio que más afecta el mensaje. Consulten la guía de parámetros de Quarto."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#diseñar-un-tablero-de-vigilancia",
+    "href": "sesiones/s06-comunicacion/practica.html#diseñar-un-tablero-de-vigilancia",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Diseñar un tablero de vigilancia",
+    "text": "Diseñar un tablero de vigilancia\nSi Epidemiología necesita consultar la situación de cada red, diseñen la primera pantalla con el corte a la vista y tres tarjetas para la tendencia semanal, la distribución territorial y el estado de preparación. En la tarjeta territorial, indiquen el denominador y distingan un cero de un dato faltante. Mantengan visible la limitación del componente regional.\nPara construir la vista en Quarto, definan format: dashboard, usen encabezados ## para las filas y coloquen cada gráfico o tabla en su propio bloque R. Reutilicen el gráfico y la tabla del informe y señalen qué fuente distrital permitiría agregar la tercera vista. Diseño de tableros en Quarto"
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#revisar-el-producto-del-equipo",
+    "href": "sesiones/s06-comunicacion/practica.html#revisar-el-producto-del-equipo",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Revisar el producto del equipo",
+    "text": "Revisar el producto del equipo\nUsen el encargo y la rúbrica para revisar el producto con otro equipo.\n\n\n\n\n\n\n\nCriterio\nComprobación\n\n\n\n\nPregunta y decisor\nSeñalen en la primera pantalla quién decide y qué decisión toma\n\n\nDatos y calidad\nRastreen la cifra principal a su fuente, corte, unidad y denominador cuando corresponda\n\n\nRigor analítico\nExpliquen cómo se sostienen el hallazgo temporal, el territorial y el prospectivo\n\n\nInterpretación e incertidumbre\nIdentifiquen el supuesto o dato faltante que podría cambiar la recomendación\n\n\nUtilidad\nConfirmen que la acción tiene prioridad, responsable y condición de revisión\n\n\nReproducibilidad\nRegeneren el resultado principal y verifiquen la bitácora y la declaración de IA cuando corresponda\n\n\nDefensa\nPidan a cualquier integrante que justifique una decisión y explique una alternativa considerada\n\n\n\nSi usaron IA, registren qué herramienta usaron, para qué y qué verificaron. Por ejemplo, si la usaron para editar el resumen, contrasten la versión final con la tabla de R y revisen que conserve el territorio, el horizonte y las reservas del análisis."
+  },
+  {
+    "objectID": "sesiones/s06-comunicacion/practica.html#redactar-y-verificar-con-ia",
+    "href": "sesiones/s06-comunicacion/practica.html#redactar-y-verificar-con-ia",
+    "title": "Práctica 6 · Una recomendación para la DIRESA Piura",
+    "section": "Redactar y verificar con IA",
+    "text": "Redactar y verificar con IA\nComparen qué podría devolver «Hazme un informe sobre el dengue en Piura» con lo que pide el prompt de abajo. Identifiquen qué decisiones resuelve cada instrucción y qué evidencia usarían para comprobar el borrador. Si usan un asistente, trabajen con los insumos agregados del informe de Piura.\nRedacta un párrafo para la dirección de la DIRESA Piura sobre si conviene revisar el plan regional de preparación frente al dengue. Usa únicamente los insumos de este bloque.\n\nCorte retrospectivo: SE 52 de 2023. Datos consolidados de NotiSP.\nEvento estimado: superar 250 casos regionales en al menos una de las SE 1–4 de 2024.\nResultado: el 71,1 % de las simulaciones superó ese valor en al menos una semana.\nRegla hipotética: revisar el plan si la probabilidad estimada es de 60 % o más. La DIRESA coordina con Epidemiología, Operaciones y las redes distritales.\nLa asignación de brigadas requiere datos distritales actualizados y disponibilidad operativa. La preparación se revisa con el siguiente corte verificado.\n\nEntrega un párrafo breve en lenguaje llano. Distingue el resultado del modelo de un conteo observado. Conserva el territorio y las semanas. Si falta información para una afirmación, indica qué falta.\nAuditen el siguiente borrador deliberadamente incorrecto, o el que hayan obtenido del asistente. Usen la salida del informe como fuente y comprueben también la auditoría.\n\n«Se confirma un brote. En cada una de las primeras cuatro semanas de 2024 hay un 71,1 % de probabilidad de superar 250 casos. Envíen las diez brigadas a los distritos con mayor riesgo».\n\nCompara el borrador con los insumos y la tabla del informe. Devuelve una fila por afirmación con cuatro columnas: afirmación, evidencia exacta, veredicto y corrección. Usa «sin respaldo» cuando la fuente no sostenga lo dicho. Distingue la probabilidad del evento de cuatro semanas de una probabilidad semanal. Mantén el alcance regional. Devuelve también una versión corregida del párrafo.\n\n\n\n\n\n\nNotaComprobaciones del borrador\n\n\n\n\n\n\nEl pronóstico retrospectivo apoya una decisión de preparación. La confirmación de un brote requiere evidencia de vigilancia.\nEl 71,1 % se refiere a superar 250 casos regionales en al menos una de las cuatro semanas. Revisar la tabla y el resumen permite detectar el cambio de significado que introduce «en cada semana».\nLa regla hipotética conduce a revisar el plan regional. Para distribuir brigadas se necesitan datos locales verificados y coordinación con las redes.\n\n\n\n\n\nPrompts para revisar otros productos del proyecto\nPronóstico con datos climáticos\nRevisa el diccionario de predictores y la tabla con origen del pronóstico, semana objetivo, fecha de medición y fecha de disponibilidad. Devuelve una tabla con variable, semana objetivo, rezago, evidencia de disponibilidad y problema detectado. Evalúa los rezagos desde cada semana objetivo con el calendario epidemiológico nativo. Marca «sin fecha de disponibilidad» cuando corresponda y distingue el reanálisis retrospectivo de lo que podía conocerse al emitir. Basa tus conclusiones solo en los insumos entregados.\nTablero de vigilancia territorial\nRevisa la tabla agregada y las capturas del tablero para el mismo corte. Compara mapa, tabla y texto por territorio, semana, numerador y denominador. Entrega una lista de discrepancias con su ubicación y una comprobación reproducible para cada una. Incluye dos casos de prueba: territorio con cero casos observados y territorio sin datos. Si falta el denominador, marca la tasa como no disponible.\nElijan un prompt que sirva para su producto, sustituyan los insumos por los de su equipo y guarden una corrección que hayan confirmado con la fuente. Si usan un asistente, declaren la herramienta, el uso y el resultado de la verificación."
   },
   {
     "objectID": "sesiones/s04-territorial/slides.html#dónde-quedamos",
@@ -1888,271 +2392,5 @@
     "title": "Práctica 4: ¿a qué distritos de Piura deberían ir las brigadas?",
     "section": "Limitaciones",
     "text": "Limitaciones\n\nLos casos se asignan al distrito de residencia, que puede no ser el lugar de infección.\nLa población tiene un salto entre 2019 y 2020 por un cambio en la base de estimación. Las tasas de 2019 quedan algo infladas frente a las de los años siguientes.\nLos criterios de vulnerabilidad, acceso y capacidad son simulados. Con datos reales, el top 10 puede cambiar por completo.\nLa carga de 2019–2023 está dominada por la epidemia de 2023. Que un distrito tuviera muchos casos en el pasado no garantiza que los tenga en 2024; en la S5 veremos cómo anticiparlo.\nEl índice aditivo permite que un criterio compense a otro. Revisen siempre los distritos que entran al top 10 sin transmisión."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html",
-    "href": "sesiones/s05-anticipacion/index.html",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "",
-    "text": "Docente de la sesión: Oswaldo Espinoza Hurtado."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#objetivos",
-    "href": "sesiones/s05-anticipacion/index.html#objetivos",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Objetivos",
-    "text": "Objetivos\nAl terminar la sesión, el estudiante podrá:\n\nDistinguir asociación, predicción, pronóstico y escenario, y elegir qué necesita su decisor.\nConstruir un pronóstico a cuatro semanas con intervalos predictivos y compararlo con una referencia sencilla.\nEvaluar errores e intervalos en semanas que el modelo todavía no ha visto, respetando el orden temporal.\nIdentificar qué predictores estaban disponibles al emitir el pronóstico y evitar usar información del futuro.\nProponer una regla docente de preparación con acciones y responsables, explicando sus supuestos y límites."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#pregunta-de-la-sesión",
-    "href": "sesiones/s05-anticipacion/index.html#pregunta-de-la-sesión",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Pregunta de la sesión",
-    "text": "Pregunta de la sesión\nEn S3 estudiamos cuándo había señal y qué ocurre con las semanas incompletas. En S4 priorizamos diez distritos para preparar la temporada 2024. Ahora la DIRESA pregunta cuándo necesita estar preparada:\n\nAl terminar 2023, ¿qué carga de dengue podríamos anticipar para las próximas cuatro semanas en Piura, qué tan bien funciona ese pronóstico y qué preparación justificaría?\n\nUsamos una reconstrucción retrospectiva con casos consolidados, no un pronóstico actual de diciembre de 2026. El pronóstico es departamental: la lista distrital de S4 necesita además información local actualizada."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#contenidos",
-    "href": "sesiones/s05-anticipacion/index.html#contenidos",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Contenidos",
-    "text": "Contenidos\n\nAsociación, predicción, pronóstico y escenario (Shmueli 2010).\nHorizonte, fecha de emisión y diferencia entre detección, nowcasting y pronóstico.\nReferencia ingenua y modelo binomial negativo con estacionalidad y semana previa.\nSimulación de caminos futuros e intervalos predictivos, con sus fuentes de incertidumbre.\nValidación de origen móvil: error absoluto, cobertura, amplitud e interval score (Hyndman y Athanasopoulos 2021; Funk et al. 2019; Bracher et al. 2021).\nDisponibilidad de clima y rezagos; límites del agregado regional y de los indicadores de vacunación.\nEscenarios de carga, reglas de preparación y evaluación de alertas (Lowe et al. 2014; Hussain-Alkhateeb et al. 2018).\nAdaptación a los tres eventos y preparación del componente prospectivo para el producto final."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#materiales",
-    "href": "sesiones/s05-anticipacion/index.html#materiales",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Materiales",
-    "text": "Materiales\n\n\n\nMaterial\nEnlace\n\n\n\n\nDiapositivas\nVer en el navegador (pantalla completa: tecla F)\n\n\nPráctica 5\n¿Cuándo debemos estar preparados para las próximas semanas?\n\n\nCódigo de apoyo\nFunciones de pronóstico y validación, incluidas en el repositorio\n\n\nDatos\ndengue_piura_semanal.csv y precipitacion_piura_semanal.csv, en datos/procesados/\n\n\nContinuidad con S4\nPriorización territorial y fichas de análisis espacial\n\n\n\nDescarguen la versión actual del repositorio y abran inteligencia-sanitaria.Rproj. El ejercicio usa archivos locales y paquetes del instalador del curso; no descarga datos al renderizar. La ampliación de estadísticas zonales usa terra y sf y queda fuera del taller principal."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#organización",
-    "href": "sesiones/s05-anticipacion/index.html#organización",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Organización",
-    "text": "Organización\n\n\n\n\n\n\n\nHorario (Lima)\nActividad\n\n\n\n\n18:00–18:10\nQué decisión queda pendiente después de S3 y S4\n\n\n18:10–18:30\nQué anticipamos, para cuándo y con qué información\n\n\n18:30–18:55\nReferencia, modelo de conteos e intervalos predictivos\n\n\n18:55–19:05\nPausa\n\n\n19:05–19:30\nValidación en el tiempo y disponibilidad de predictores\n\n\n19:30–19:50\nEscenarios y reglas de preparación\n\n\n19:50–20:00\nEjercicio de equipos: una decisión, un disparador y un responsable\n\n\n20:00–20:40\nTaller guiado: práctica 5\n\n\n20:40–21:55\nAvance 2: 5 equipos × (8 min + 7 min de preguntas)\n\n\n21:55–22:00\nCierre y puente hacia el producto final"
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#proyecto",
-    "href": "sesiones/s05-anticipacion/index.html#proyecto",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Proyecto",
-    "text": "Proyecto\nAvance 2 (20 %). Se mantienen los requisitos acordados: problema y pregunta, bases, inconvenientes, metodología y roles actualizados; resultados preliminares temporales y territoriales; cómo resolvieron los inconvenientes y el plan para el componente prospectivo. No se exige incorporar un modelo nuevo y validado durante esta misma sesión. Ver Avances y rúbrica.\nLa práctica aporta un ejemplo que cada equipo puede adaptar antes del producto final. Un umbral o un escenario bien justificado puede cumplir el componente prospectivo del encargo. Para sarampión o conteos muy bajos, la elección requiere un enfoque específico al evento."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/index.html#lecturas",
-    "href": "sesiones/s05-anticipacion/index.html#lecturas",
-    "title": "S5 · Predicción, escenarios y alerta temprana",
-    "section": "Lecturas",
-    "text": "Lecturas\nPara la sesión:\n\nShmueli (2010). To explain or to predict? (Shmueli 2010). Distinguir el propósito explicativo del predictivo.\nHyndman y Athanasopoulos (2021). Forecasting: Principles and Practice (Hyndman y Athanasopoulos 2021). Revisar referencia, intervalos y validación temporal en el capítulo 5.\n\nComplementarias:\n\nBracher et al. (2021). Evaluación de pronósticos con intervalos (Bracher et al. 2021).\nHussain-Alkhateeb et al. (2018). Cómo vincular indicadores de alarma con una respuesta y evaluar el sistema (Hussain-Alkhateeb et al. 2018)."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-decisión-quedó-pendiente",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-decisión-quedó-pendiente",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Qué decisión quedó pendiente",
-    "text": "Qué decisión quedó pendiente\n\nS3: encontramos señales y estudiamos el retraso de notificación.\nS4: discutimos qué diez distritos priorizar para la temporada 2024.\nHoy: necesitamos saber cuándo prepararnos y qué podría hacernos cambiar el plan.\n\n¿Qué pediría el director además de la lista de distritos?\n\n18:00–18:10. Recuperar una decisión de S4. La incertidumbre de los pesos territoriales y la del pronóstico son diferentes. Hoy no se recalcula el ranking ni se atribuyen casos futuros a esos diez distritos. Presenta Oswaldo. Avance 2 desde las 20:40."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#piura-prepara-las-primeras-semanas-de-2024",
-    "href": "sesiones/s05-anticipacion/slides.html#piura-prepara-las-primeras-semanas-de-2024",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Piura prepara las primeras semanas de 2024",
-    "text": "Piura prepara las primeras semanas de 2024\n\n«Ya tengo la lista de distritos. ¿Debemos estar preparados desde enero? ¿Qué carga podría venir y cuánto puedo confiar en esa estimación?»\n\nPara el ejercicio, nos situamos al terminar la SE 52 de 2023 y anticipamos las SE 1–4 de 2024.\nUsamos casos consolidados. Esta reconstrucción no reproduce el retraso ni las revisiones disponibles en aquella fecha y no es un pronóstico actual de 2026."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#cómo-terminó-2023-en-piura",
-    "href": "sesiones/s05-anticipacion/slides.html#cómo-terminó-2023-en-piura",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Cómo terminó 2023 en Piura",
-    "text": "Cómo terminó 2023 en Piura\n\nLa SE 52 termina con 163 casos. ¿Qué información conservarían para anticipar enero?"
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#cuatro-preguntas-con-propósitos-distintos",
-    "href": "sesiones/s05-anticipacion/slides.html#cuatro-preguntas-con-propósitos-distintos",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Cuatro preguntas con propósitos distintos",
-    "text": "Cuatro preguntas con propósitos distintos\n\n\n\n\n\n\n\nPropósito\nEjemplo del curso\n\n\n\n\nAsociación\n¿La lluvia y el dengue varían juntos?\n\n\nPredicción\n¿Qué resultado esperamos para observaciones nuevas?\n\n\nPronóstico\n¿Cuántos casos esperamos dentro de una a cuatro semanas?\n\n\nEscenario\n¿Qué preparación necesitaríamos bajo un supuesto de mayor carga?\n\n\n\nPronosticar es predecir un resultado futuro. Una asociación observada no demuestra el efecto de cambiar una intervención (Shmueli 2010).\n\n18:10–18:30. Predicción también puede referirse a una observación nueva sin ser una fecha futura. El escenario condiciona un resultado a supuestos, sin asignarles por defecto una probabilidad de ocurrencia. Pide clasificar un ejemplo de cada equipo."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#detección-nowcast-y-pronóstico",
-    "href": "sesiones/s05-anticipacion/slides.html#detección-nowcast-y-pronóstico",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Detección, nowcast y pronóstico",
-    "text": "Detección, nowcast y pronóstico\n\n\n\n\n\n\n\n\nPregunta\nTiempo al que se refiere\nQué necesitamos\n\n\n\n\n¿Hubo una señal?\nSemanas observadas\nReferencia o umbral de S3\n\n\n¿Cuántos casos de la última semana faltan por llegar?\nSemana ya ocurrida\nProceso de notificación y sus retrasos\n\n\n¿Qué carga podría venir?\nSemanas futuras\nHistoria disponible y un modelo evaluado\n\n\n\nSi la última semana está incompleta, esa incertidumbre debe llegar también al pronóstico."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#una-ficha-antes-de-modelar",
-    "href": "sesiones/s05-anticipacion/slides.html#una-ficha-antes-de-modelar",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Una ficha antes de modelar",
-    "text": "Una ficha antes de modelar\n\nUsuario: DIRESA Piura, para preparar sus equipos.\nResultado: casos notificados de dengue por semana en el departamento.\nEmisión: cierre de 2023, SE 52. Horizonte: cuatro semanas.\nComparación: repetir el último conteo observado.\nRevisión: cada semana, cuando llegue información nueva.\n\nUn pronóstico regional no identifica por sí solo los distritos donde habrá casos ni cuántos pacientes necesitarán hospitalización."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-datos-estaban-disponibles",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-datos-estaban-disponibles",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "¿Qué datos estaban disponibles?",
-    "text": "¿Qué datos estaban disponibles?\n\nUsaremos el calendario y los casos anteriores a cada fecha de emisión.\nLas semanas futuras tienen fechas conocidas, pero sus casos todavía no se conocen.\nLa lluvia futura observada, las clasificaciones finales y los totales anuales pueden contener información que entonces faltaba.\n\n¿Qué pasaría si probáramos el modelo con datos que usamos también para elegirlo?"
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#la-referencia-más-sencilla",
-    "href": "sesiones/s05-anticipacion/slides.html#la-referencia-más-sencilla",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "La referencia más sencilla",
-    "text": "La referencia más sencilla\n\n«Si no tengo evidencia de un cambio, repito en cada semana futura el último conteo disponible».\n\nEn nuestro punto de partida, la referencia ingenua (naive) da 163 casos en cada una de las cuatro semanas.\nEs fácil de explicar y nos permite preguntar si el modelo adicional realmente mejora el pronóstico (Hyndman y Athanasopoulos 2021).\n\n18:30–18:55. El valor es una referencia puntual, no una garantía ni un intervalo. El ejercicio compara su error absoluto con el de la mediana predictiva del modelo. No calculamos intervalos para la referencia, por lo que no se compara su interval score con el del modelo."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#modelo-de-conteos-con-estacionalidad",
-    "href": "sesiones/s05-anticipacion/slides.html#modelo-de-conteos-con-estacionalidad",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Modelo de conteos con estacionalidad",
-    "text": "Modelo de conteos con estacionalidad\nYt∼BinNeg⁡(μt,θ)log⁡(μt)=β0+β1log⁡(1+Yt−1)+β2sin⁡(2πs/52,18)+β3cos⁡(2πs/52,18)\n\\begin{aligned}\nY_t &\\sim\\operatorname{BinNeg}(\\mu_t,\\theta)\\\\\n\\log(\\mu_t)&=\\beta_0+\\beta_1\\log(1+Y_{t-1})+\\\\\n&\\quad\\beta_2\\sin(2\\pi s/52{,}18)+\\beta_3\\cos(2\\pi s/52{,}18)\n\\end{aligned}\n\n\nLa semana previa aporta el nivel reciente de casos.\nSeno y coseno representan un ciclo anual sencillo.\nLa binomial negativa permite variabilidad mayor que la Poisson.\n\nIncluimos años epidémicos porque queremos anticipar carga, mientras que la línea basal de S3 podía excluirlos para detectar excesos.\n\nLa fórmula es una especificación docente, no un método universal para dengue. Se conserva al evaluar todos los orígenes. Entrenamiento desde 2014, sin seleccionar años por su resultado posterior. 52,18 aproxima semanas por año; el calendario epidemiológico conserva las semanas 53. No se interpreta beta1 ni los armónicos como efectos causales."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#cómo-simulamos-las-cuatro-semanas",
-    "href": "sesiones/s05-anticipacion/slides.html#cómo-simulamos-las-cuatro-semanas",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Cómo simulamos las cuatro semanas",
-    "text": "Cómo simulamos las cuatro semanas\n\nPara la primera semana usamos el último conteo de la historia.\nSimulamos un conteo futuro con la distribución del modelo.\nPara la siguiente semana usamos ese conteo simulado y repetimos el proceso.\n\nRepetimos el recorrido 4000 veces. Cada camino es un futuro posible bajo los supuestos del modelo.\nIntroducir los casos reales de enero como rezagos daría una ventaja que no tendríamos al emitir las cuatro semanas juntas."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#un-intervalo-para-casos-futuros",
-    "href": "sesiones/s05-anticipacion/slides.html#un-intervalo-para-casos-futuros",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Un intervalo para casos futuros",
-    "text": "Un intervalo para casos futuros\n\nLas bandas describen casos futuros. Un intervalo para la media estimada respondería otra pregunta."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-incertidumbre-representa-la-banda",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-incertidumbre-representa-la-banda",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Qué incertidumbre representa la banda",
-    "text": "Qué incertidumbre representa la banda\n\nIncluye la variación de conteos y la propagación de caminos entre semanas.\nMantiene fijos los coeficientes y la dispersión estimados.\nNo incorpora incertidumbre de parámetros, retraso de notificación ni cambios en vigilancia o transmisión que el modelo omite.\n\nEl 80 % es un nivel nominal. Debemos comprobar cuántas observaciones futuras quedan dentro y cuánto mide la banda (Bracher et al. 2021)."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#pausa",
-    "href": "sesiones/s05-anticipacion/slides.html#pausa",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Pausa",
-    "text": "Pausa\n10 minutos.\nAl volver, veremos si la estimación mejora la referencia y cómo usaríamos sus resultados para prepararnos."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#validación-de-origen-móvil",
-    "href": "sesiones/s05-anticipacion/slides.html#validación-de-origen-móvil",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Validación de origen móvil",
-    "text": "Validación de origen móvil\n\nEntrenamos con el pasado, emitimos cuatro semanas y recién después comparamos con lo observado (Hyndman y Athanasopoulos 2021; Funk et al. 2019).\n\n19:05–19:30. Ejemplo gráfico esquemático. En el cálculo real hay 13 orígenes antes de las SE 1, 5, …, 49 de 2023. Se actualiza el ajuste en cada origen y se evalúan h1 a h4 sin usar sus conteos para simular ese bloque. Son 52 predicciones, 13 por horizonte. Los diseños de modelo están fijados para este ejercicio retrospectivo, no se afirma un registro prospectivo ciego. No comparar 2023 entre muchos modelos y luego reportarlo como prueba final independiente."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-vamos-a-medir",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-vamos-a-medir",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Qué vamos a medir",
-    "text": "Qué vamos a medir\n\n\n\n\n\n\n\nMedida\nPregunta que responde\n\n\n\n\nError absoluto medio (MAE)\n¿Cuánto se aleja el valor central, en casos?\n\n\nCobertura del intervalo 80 %\n¿Qué proporción de observaciones quedó dentro?\n\n\nAmplitud\n¿Cuánto abarca el intervalo?\n\n\nInterval score 80 %\n¿Cómo combina amplitud y penalizaciones por quedar fuera?\n\n\n\nPara MAE e interval score, un valor menor es mejor. Cubrir casi todo con una banda enorme también limita la utilidad (Bracher et al. 2021)."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#resultados-de-la-evaluación-de-2023",
-    "href": "sesiones/s05-anticipacion/slides.html#resultados-de-la-evaluación-de-2023",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Resultados de la evaluación de 2023",
-    "text": "Resultados de la evaluación de 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nSemanas adelante\nn\nMAE ingenuo\nMAE modelo\nCobertura 80 %\nAmplitud media\n\n\n\n\n1\n13\n219\n176\n92,3 %\n1274\n\n\n2\n13\n450\n322\n92,3 %\n1787\n\n\n3\n13\n837\n511\n76,9 %\n2160\n\n\n4\n13\n1244\n783\n76,9 %\n2474\n\n\n\n\n\nHay 13 predicciones por horizonte. El modelo mejora el MAE en este ejercicio, pero las bandas son amplias y la evaluación cubre un solo año.\n¿Qué horizonte les parece más útil para preparar al equipo y por qué?"
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#dónde-se-equivoca-el-pronóstico",
-    "href": "sesiones/s05-anticipacion/slides.html#dónde-se-equivoca-el-pronóstico",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Dónde se equivoca el pronóstico",
-    "text": "Dónde se equivoca el pronóstico\n\nPara evaluar una alerta, revisamos además falsas alarmas, eventos omitidos y tiempo útil antes del evento (Hussain-Alkhateeb et al. 2018)."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#la-información-llega-con-fecha",
-    "href": "sesiones/s05-anticipacion/slides.html#la-información-llega-con-fecha",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "La información llega con fecha",
-    "text": "La información llega con fecha\nSupongamos un predictor de lluvia con rezago de cuatro semanas:\n\n\n\n\n\n\n\n\nSemana que anticipamos\nLluvia que usaríamos\n¿Ya ocurrió al emitir en t?\n\n\n\n\nt + 1\nt − 3\nSí\n\n\nt + 4\nt\nSí\n\n\nt + 5\nt + 1\nTodavía no\n\n\n\nQue haya ocurrido no garantiza que el dato ya estuviera publicado. Para plazos mayores necesitamos un pronóstico meteorológico o un escenario explícito."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#de-la-lluvia-regional-al-distrito",
-    "href": "sesiones/s05-anticipacion/slides.html#de-la-lluvia-regional-al-distrito",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "De la lluvia regional al distrito",
-    "text": "De la lluvia regional al distrito\n\nS3 relacionó dengue con una serie de lluvia resumida en cuatro puntos de Piura.\nS4 presentó estadísticas zonales para resumir un ráster en cada distrito.\nEl CSV regional no contiene esos promedios distritales. Copiar su valor a todos los distritos no recupera la variación espacial.\n\nLa práctica incluye una ampliación de estadísticas zonales con un ráster simulado, identificada como tal. Para aplicarlo realmente se necesitan capas observadas, fechas y cobertura verificadas.\n\nCumplir el puente de S4 sin presentar el promedio de cuatro puntos como una exposición distrital. La ampliación no consume el taller de 40 minutos. El código de descarga existente usa Historical Weather API sin seleccionar explícitamente el modelo meteorológico, por lo que aquí evitamos dar por verificado que la extracción corresponde exclusivamente a ERA5. Se conserva la descripción verificable: reanálisis histórico vía Open-Meteo, promedio de cuatro puntos. No se cambia el material anterior."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#volvamos-al-cierre-de-2023",
-    "href": "sesiones/s05-anticipacion/slides.html#volvamos-al-cierre-de-2023",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Volvamos al cierre de 2023",
-    "text": "Volvamos al cierre de 2023\n\n\n\n\n\nSE 2024\nReferencia\nMediana\nInferior 80 %\nSuperior 80 %\n\n\n\n\n1\n163\n190\n124\n275\n\n\n2\n163\n219\n123\n375\n\n\n3\n163\n260\n130\n497\n\n\n4\n163\n315\n141\n664\n\n\n\n\n\nReajustamos con la historia hasta SE 52 de 2023. Las cifras de 2024 quedan fuera del ajuste.\nLa amplitud crece al avanzar el horizonte. El pronóstico orienta preparación y necesita actualización semanal.\n\n19:30–19:50. La fórmula y simulación no se cambian tras ver 2024. El ejercicio se desarrolla con datos consolidados e implica una reconstrucción retrospectiva optimista respecto de la disponibilidad real. Evitar afirmar que se validó operativamente o que estas probabilidades están calibradas para activar alertas oficiales."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-haremos-si-la-carga-resulta-mayor",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-haremos-si-la-carga-resulta-mayor",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "¿Qué haremos si la carga resulta mayor?",
-    "text": "¿Qué haremos si la carga resulta mayor?\nTotal de cuatro semanas bajo dos supuestos:\n\n\n\n\n\nSupuesto\nMediana\nInferior 80 %\nSuperior 80 %\n\n\n\n\nModelo docente\n998\n564\n1756\n\n\nCarga 50 % mayor (hipótesis)\n1497\n846\n2634\n\n\n\n\n\nEl segundo supuesto multiplica por 1,5 la carga total de cada camino. Es una prueba de preparación, sin probabilidad asignada al supuesto. No estima el efecto de la lluvia ni los casos evitados por brigadas."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#un-evento-y-una-regla-para-discutir",
-    "href": "sesiones/s05-anticipacion/slides.html#un-evento-y-una-regla-para-discutir",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Un evento y una regla para discutir",
-    "text": "Un evento y una regla para discutir\nEvento docente: alguna de las próximas cuatro semanas supera 250 casos regionales.\nCon los caminos del modelo, su probabilidad condicional es 71,1 %. No sumamos las cuatro probabilidades semanales.\nEl umbral de 250 y los límites de la regla siguiente son hipótesis del ejercicio, no umbrales oficiales ni una estimación de camas o brigadas necesarias."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#preparación-con-responsables",
-    "href": "sesiones/s05-anticipacion/slides.html#preparación-con-responsables",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Preparación con responsables",
-    "text": "Preparación con responsables\nPropuesta docente, sujeta a evaluación y acuerdo local:\n\n\n\n\n\n\n\n\nProbabilidad del evento de cuatro semanas\nPreparación propuesta\nResponsable propuesto\n\n\n\n\nMenos de 30 %\nMantener seguimiento semanal y verificar datos nuevos\nEpidemiología\n\n\n30 % a menos de 60 %\nConfirmar disponibilidad de equipos y logística\nEpidemiología y operaciones\n\n\n60 % o más\nReunir al decisor y revisar el plan con información distrital actualizada\nDIRESA y responsables territoriales\n\n\n\nUna señal observada o una obligación de respuesta del evento requiere su propia valoración aunque el modelo dé probabilidad baja."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#cambia-la-decisión-con-otro-límite",
-    "href": "sesiones/s05-anticipacion/slides.html#cambia-la-decisión-con-otro-límite",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "¿Cambia la decisión con otro límite?",
-    "text": "¿Cambia la decisión con otro límite?\n\n\n\n\n\n\n\nLímite elegido para coordinar revisión del plan\n¿Se activaría en el ejemplo?\n\n\n\n\n50 %\nSí\n\n\n60 %\nSí\n\n\n80 %\nNo\n\n\n\nLa elección depende del costo de prepararse innecesariamente y del costo de llegar tarde. Debe acordarse antes de evaluar sus resultados.\nEn S4 cambiaban los distritos al cambiar los pesos. Aquí puede cambiar el momento de preparación al cambiar la regla."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#qué-ocurrió-en-las-semanas-reservadas",
-    "href": "sesiones/s05-anticipacion/slides.html#qué-ocurrió-en-las-semanas-reservadas",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "¿Qué ocurrió en las semanas reservadas?",
-    "text": "¿Qué ocurrió en las semanas reservadas?\n\nCuatro observaciones sirven para discutir un resultado. No bastan para demostrar calibración ni utilidad operativa sostenida."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#adaptarlo-al-evento-y-a-la-decisión",
-    "href": "sesiones/s05-anticipacion/slides.html#adaptarlo-al-evento-y-a-la-decisión",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Adaptarlo al evento y a la decisión",
-    "text": "Adaptarlo al evento y a la decisión\n\n\n\n\n\n\n\n\nEvento\nQué componente prospectivo considerar\nQué comprobar\n\n\n\n\nDengue\nCarga semanal y probabilidad de superar un umbral acordado\nHistoria, clima disponible, rezagos y retraso\n\n\nTos ferina\nEscenarios de casos por edad y preparación de recursos\nConteos bajos, edad, subnotificación y denominador\n\n\nSarampión\nEscenarios de introducción y propagación, coberturas y vigilancia\nCohortes, dosis, inmunidad y vínculos entre territorios\n\n\n\nUna previsión baja no reemplaza la respuesta que establezcan los protocolos del evento. La susceptibilidad no se obtiene simplemente como 100 menos una cobertura administrativa."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#ejercicio-de-equipos-preparar-una-respuesta",
-    "href": "sesiones/s05-anticipacion/slides.html#ejercicio-de-equipos-preparar-una-respuesta",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Ejercicio de equipos: preparar una respuesta",
-    "text": "Ejercicio de equipos: preparar una respuesta\nCinco minutos de trabajo y cinco de puesta en común.\n\n¿Qué resultado anticiparán y con cuánta anticipación lo necesita su decisor?\n¿Qué referencia o escenario pueden justificar con sus fuentes?\nPropongan una condición que cambie la preparación, quién debe revisarla y cuándo se actualizará.\n\nLa regla debe incluir qué harán si la información llega incompleta o contradice el pronóstico.\n\n19:50–20:00. Una intervención breve por equipo. Para sarampión aceptar un escenario transparente sin exigir una regresión de conteos. Mantener el criterio del encargo: un umbral o un escenario simple puede ser suficiente si responde al requerimiento y declara incertidumbre."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#para-el-producto-final",
-    "href": "sesiones/s05-anticipacion/slides.html#para-el-producto-final",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Para el producto final",
-    "text": "Para el producto final\nEl decisor debería poder encontrar:\n\nQué podría ocurrir, dónde se aplica y en qué plazo.\nCómo se comprobó el método y qué incertidumbre queda fuera.\nQué decisión cambiaría con el resultado y quién la revisará.\n\nEn S6 trabajaremos cómo comunicar ese mensaje sin ocultar las limitaciones."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#antes-de-cerrar",
-    "href": "sesiones/s05-anticipacion/slides.html#antes-de-cerrar",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Antes de cerrar",
-    "text": "Antes de cerrar\nConversemos sobre estas tres preguntas:\n\nPara emitir cuatro semanas juntas, ¿pueden usar los casos reales de la segunda semana como predictor de la tercera?\n¿Un intervalo nominal de 80 % demuestra por sí solo que acertará ocho de cada diez veces?\n¿Qué dato o supuesto podría cambiar la preparación de su equipo?\n\n\nRecoger al cierre del taller o en el minuto final sin afectar el tiempo de las exposiciones. Clave docente: los rezagos futuros deben simularse o proceder de información disponible al emitir, el nivel nominal necesita evaluación de cobertura/amplitud y la tercera respuesta debe vincular un dato concreto con la preparación. No crear evaluación adicional."
-  },
-  {
-    "objectID": "sesiones/s05-anticipacion/slides.html#referencias",
-    "href": "sesiones/s05-anticipacion/slides.html#referencias",
-    "title": "Predicción, escenarios y alerta temprana",
-    "section": "Referencias",
-    "text": "Referencias\n\n\nBracher, Johannes, Evan L. Ray, Tilmann Gneiting, y Nicholas G. Reich. 2021. «Evaluating epidemic forecasts in an interval format». PLoS Computational Biology 17 (2): e1008618. https://doi.org/10.1371/journal.pcbi.1008618.\n\n\nFunk, Sebastian, Anton Camacho, Adam J. Kucharski, Rachel Lowe, Rosalind M. Eggo, y W. John Edmunds. 2019. «Assessing the performance of real-time epidemic forecasts: A case study of Ebola in the Western Area region of Sierra Leone, 2014-15». PLoS Computational Biology 15 (2): e1006785. https://doi.org/10.1371/journal.pcbi.1006785.\n\n\nHussain-Alkhateeb, Laith, Axel Kroeger, Piero Olliaro, et al. 2018. «Early warning and response system (EWARS) for dengue outbreaks: recent advancements towards widespread applications in critical settings». PLoS ONE 13 (5): e0196811. https://doi.org/10.1371/journal.pone.0196811.\n\n\nHyndman, Rob J., y George Athanasopoulos. 2021. Forecasting: Principles and Practice. 3.ª ed. OTexts. https://otexts.com/fpp3/.\n\n\nShmueli, Galit. 2010. «To explain or to predict?» Statistical Science 25 (3): 289-310. https://doi.org/10.1214/10-STS330."
   }
 ]

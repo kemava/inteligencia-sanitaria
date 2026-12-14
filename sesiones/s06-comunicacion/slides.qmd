@@ -1,0 +1,191 @@
+---
+title: "Productos de inteligencia sanitaria y comunicación"
+subtitle: "Inteligencia Sanitaria · Sesión 6"
+lang: es
+format:
+  revealjs:
+    slide-number: true
+    transition: none
+    width: 1280
+    height: 720
+    preview-links: auto
+    footer: "Inteligencia Sanitaria · DEAEA, FASPA-UPCH · S6"
+bibliography: ../../references.bib
+---
+
+## La protesta por las calculadoras {.smaller}
+
+::: {.columns}
+::: {.column width="43%"}
+![](img/protesta-calculadoras-1986.png){height=420px fig-alt="Recorte de The Daily Item con una foto de docentes que llevan carteles contra el uso temprano de calculadoras."}
+:::
+
+::: {.column width="54%"}
+En 1986, un grupo de docentes protestó en Washington, D. C., contra el uso de calculadoras en primaria. Les preocupaba que se introdujeran antes de que el alumnado entendiera las operaciones.
+
+**Si usamos IA para redactar un informe, ¿qué debe seguir sabiendo explicar quien lo firma?**
+
+[Foto de AP, publicada por *The Daily Item*. [Crónica de la protesta](https://www.washingtonpost.com/archive/local/1986/04/04/math-teachers-stage-a-calculated-protest/c003ddaf-b86f-4f2b-92ca-08533f3a5896/).]{style="font-size:0.68em"}
+:::
+:::
+
+## ¿Qué es la inteligencia artificial?
+
+> **Un sistema de IA usa la información que recibe para inferir cómo producir predicciones, contenido o recomendaciones con un objetivo determinado.**
+
+La **IA generativa** produce contenido. Un modelo de lenguaje genera texto a partir de la instrucción y el contexto que recibe. [Definición de la OCDE](https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html)
+
+[John McCarthy y sus colegas usaron el término en la propuesta de 1955 para el taller de Dartmouth de 1956. [Propuesta original](https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html)]{style="font-size:0.72em"}
+
+## Una pregunta amplia deja decisiones abiertas {.smaller}
+
+![](img/captura-ia-redaccion.png){width=64% fig-alt="Captura de un chat en el que el usuario pregunta si ChatGPT puede hacer una investigación científica y recibe una lista general de tareas de apoyo."}
+
+**¿Qué tarea concreta le encargarían y con qué evidencia revisarían la respuesta?**
+
+## La decisión de la DIRESA Piura
+
+> ¿Conviene revisar el plan de preparación frente al dengue y qué información debe guiar la distribución de brigadas?
+
+**Reconstrucción retrospectiva al cierre de la SE 52 de 2023.** La dirección regional decide qué preparación autorizar. Epidemiología y las redes distritales aportan la evidencia para revisar el plan.
+
+## Tres evidencias para una decisión {.smaller}
+
+| Evidencia | Qué aporta a la decisión | Qué limita su uso |
+|---|---|---|
+| S3 · Serie temporal y retraso | Interpretar señales y pedir verificación de los cortes recientes | Una baja en las últimas semanas puede reflejar notificaciones pendientes |
+| S4 · Priorización territorial | Identificar distritos candidatos para revisar disponibilidad y necesidades | La lista cambia con los pesos y parte de la vulnerabilidad es simulada |
+| S5 · Pronóstico departamental | Revisar la preparación regional para las SE 1–4 de 2024 | La reconstrucción usa casos consolidados y su evaluación cubre un año |
+
+La asignación de brigadas requiere datos distritales vigentes y una verificación operativa con las redes.
+
+## El producto depende de la decisión {.smaller}
+
+| Si el usuario necesita… | Producto | Qué debe encontrar |
+|---|---|---|
+| Aprobar una acción o resolver una disyuntiva | Informe breve | Recomendación, evidencia, límites y condición de revisión |
+| Vigilar cambios y comparar cortes | Tablero | Periodo, territorio, indicadores comparables y datos faltantes identificados |
+| Distribuir una capacidad limitada | Herramienta de priorización | Criterios, pesos, restricciones y sensibilidad de la lista |
+| Entender un riesgo y saber cómo actuar | Mensaje público | Hallazgo comprensible, acción acordada y canal oficial de consulta |
+
+## La primera pantalla responde cuatro preguntas
+
+1. **¿Qué propone el equipo?** Identificar la acción, el responsable y el alcance.
+2. **¿Qué la justifica?** Mostrar el hallazgo que sostiene la recomendación.
+3. **¿Qué puede cambiar la conclusión?** Nombrar el dato faltante o el supuesto decisivo.
+4. **¿Cuándo se revisa?** Indicar el próximo corte o el hallazgo que obliga a reevaluar.
+
+## Mensaje para la dirección regional
+
+> Recomendamos que la DIRESA revise el plan de preparación regional con Epidemiología y las redes. Al cierre de 2023, alrededor de 7 de cada 10 escenarios simulados superaban 250 casos regionales en al menos una de las cuatro semanas siguientes. Con los datos de cada red y la disponibilidad de equipos, la DIRESA puede confirmar o modificar la lista de distritos candidatos.
+
+El cálculo es retrospectivo y los 250 casos son un umbral hipotético. La revisión debe repetirse con el siguiente corte verificado.
+
+## Observado, estimado y supuesto {.smaller}
+
+| Enunciado | Qué comunica |
+|---|---|
+| 163 notificaciones consolidadas en la SE 52 de 2023 | Conteo observado en la extracción histórica de Piura |
+| 190 casos como mediana para la SE 1 de 2024, con un intervalo predictivo nominal del 80 % de 124 a 275 | Carga semanal estimada, con un rango bajo el modelo |
+| Alrededor de 71 % de los caminos superó 250 casos en al menos una de las cuatro semanas | Probabilidad estimada de un evento regional bajo el modelo |
+| ¿Qué recursos harían falta con una carga total 50 % mayor? | Hipótesis de planificación cuyo grado de probabilidad queda abierto |
+
+## La incertidumbre que importa para decidir {.smaller}
+
+- **Magnitud.** Acompañar el valor central con un rango o una frecuencia en lenguaje llano. Conservar el evento, el lugar y el horizonte [@spiegelhalter2011].
+- **Calidad de la evidencia.** Explicar el retraso, los datos consolidados y el alcance de la evaluación. La probabilidad depende del modelo y de estos insumos [@vanderbles2019].
+- **Decisión.** Revisar qué pasa si cambia el criterio. Con un corte hipotético de 60 % se revisaría el plan. Con uno de 80 %, se mantendría la verificación logística.
+
+## Un gráfico que se pueda leer sin explicación
+
+- Etiquetar el territorio, el periodo, la unidad y la fuente.
+- Distinguir observaciones, estimaciones e intervalos con etiquetas y formas de línea. Usar el color como apoyo.
+- Indicar en el pie de figura si la consolidación tardía, la cobertura desigual o los denominadores pequeños cambian la interpretación.
+- Acompañar la figura con una frase que conecte el hallazgo con la decisión.
+
+## Un mensaje público necesita otra pregunta
+
+> «¿Qué sabemos, qué falta verificar y dónde puedo consultar información de mi distrito?»
+
+Comunicar en lenguaje directo qué afecta a la población, qué acción puede tomar y dónde confirmar la información. Acordar el mensaje con las redes, usar canales accesibles y ofrecer una vía para preguntas de la comunidad [@who2017erc].
+
+En el caso Piura, una proyección regional ayuda a explicar la preparación. El estado de cada distrito exige datos locales verificados.
+
+## Un informe parametrizado fija el alcance {.smaller}
+
+En [el informe de Piura](informe-piura.qmd), `semana_corte` controla qué observaciones entran y desde dónde empiezan las cuatro semanas del pronóstico. El gráfico, los rótulos y la recomendación se calculan a partir de ese corte.
+
+```yaml
+params:
+  semana_corte: 52
+```
+
+Con `-P semana_corte:51`, Quarto genera la versión para la SE 51. Dos informes comparables deben compartir la definición de caso, la unidad de análisis y el criterio de preparación. [Parámetros en Quarto](https://quarto.org/docs/computations/parameters.html)
+
+## Un tablero permite consultar la vigilancia {.smaller}
+
+| Componente | Información visible |
+|---|---|
+| Encabezado | Evento, territorio y corte de los datos |
+| Tendencia | Casos por semana, referencia y semanas incompletas |
+| Territorio | Tasas con denominador, casos y distritos sin datos |
+| Preparación | Resultado prospectivo, regla de revisión y responsable |
+
+En Quarto, `format: dashboard` dispone los gráficos y tablas en filas y tarjetas. Los filtros, si se usan, deben reflejarse en los títulos, totales y denominadores. [Diseño de tableros](https://quarto.org/docs/dashboards/layout.html)
+
+## Automatizar el cálculo y revisar la publicación
+
+1. Validar esquema, duplicados, cobertura del corte y denominadores.
+2. Generar tablas, gráficos y mensajes con el mismo corte de datos.
+3. Guardar la versión de la fuente, los parámetros, el código y las decisiones.
+4. Revisar el alcance de la recomendación y autorizar la difusión. Ante una falla de validación, señalarla y conservar identificada la última versión verificada.
+
+## Qué especificar en un prompt {.smaller}
+
+| Elemento | Qué escribir |
+|---|---|
+| Contexto y audiencia | Qué decisión se prepara, para quién y con qué corte |
+| Tarea | Una acción concreta, como resumir un resultado o auditar un borrador |
+| Insumos | La tabla agregada, el gráfico o el fragmento de código autorizado |
+| Límites | Los datos y supuestos que debe respetar. Cómo señalar lo que falta |
+| Entrega y comprobación | El formato y la evidencia con la que se revisará cada afirmación |
+
+## Prompt para el informe de Piura {.smaller}
+
+> Redacta un párrafo para la dirección de la DIRESA Piura que recomiende cómo preparar la respuesta regional al dengue. Usa solo estos insumos del ejercicio retrospectivo. Con corte en la SE 52 de 2023, el 71,1 % de las simulaciones supera 250 casos regionales en al menos una de las SE 1–4 de 2024. Los datos son consolidados y la regla hipotética propone revisar el plan a partir de 60 %. Incluye responsable y condición de revisión. Señala qué datos locales faltan para asignar brigadas.
+
+Contrasta el párrafo con el [informe de Piura](informe-piura.qmd). Comprueba que el 71,1 % se refiere al evento de cuatro semanas y que la acción propuesta es regional.
+
+## Prompts para revisar análisis y tableros {.smaller}
+
+| Tarea | Qué pedir a la IA | Qué comprueba el equipo |
+|---|---|---|
+| Pronóstico con clima | Revisar si cada predictor estaba disponible al emitir el pronóstico. Entregar una tabla por variable con fecha, rezago y duda pendiente | Alinear el rezago con cada semana objetivo y distinguir datos históricos reconstruidos de datos disponibles en la emisión |
+| Tablero territorial | Auditar si el mapa, la tabla y el texto conservan territorio, corte y denominador. Señalar dónde un faltante podría mostrarse como cero | Abrir un filtro con cero observado y otro sin datos. Comparar ambos con la tabla fuente |
+
+## Revisar un borrador afirmación por afirmación {.smaller}
+
+> Compara el borrador con la tabla. Por cada afirmación, devuelve la evidencia exacta, la corrección necesaria o «sin respaldo». Revisa especialmente territorio, periodo, unidad y grado de certeza.
+
+Si el borrador dice «Se confirma un brote en los distritos», la tabla solo respalda una estimación regional bajo el modelo. Corrige la frase y conserva el resultado original para que el equipo pueda cotejarlo.
+
+## Uso de IA en el producto
+
+- Puede ayudar a simplificar un texto, proponer una estructura o revisar código de presentación.
+- Usar insumos autorizados, agregados o simulados. Mantener los registros individuales en el entorno autorizado.
+- Contrastar cada cifra con la salida de R, comprobar las referencias y revisar si el texto exagera la evidencia.
+- Declarar la herramienta, el uso y la verificación. El equipo responde por las decisiones y puede explicarlas.
+
+## Defensa del producto final
+
+- ¿Qué decisión cambiaría gracias a este producto?
+- ¿Cómo verificaron el dato o supuesto que más pesa?
+- ¿Qué decisión del equipo cambiaría si se modifica el periodo, el denominador o el escenario?
+- ¿Puede otra persona regenerar la figura principal y rastrear la recomendación hasta sus fuentes?
+
+[Encargo](../../proyecto/index.qmd) · [Rúbrica](../../proyecto/rubrica.qmd) · [Práctica](practica.qmd)
+
+## Referencias {.smaller .scrollable}
+
+::: {#refs}
+:::
